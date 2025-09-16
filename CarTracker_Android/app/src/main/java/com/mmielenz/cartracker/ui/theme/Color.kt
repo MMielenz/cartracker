@@ -1,11 +1,56 @@
 package com.mmielenz.cartracker.ui.theme
 
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Color
 
-val Purple80 = Color(0xFFD0BCFF)
-val PurpleGrey80 = Color(0xFFCCC2DC)
-val Pink80 = Color(0xFFEFB8C8)
+val Black = Color(red = 37, green = 37, blue = 37, alpha = 255)
+val Gray = Color(red = 56, green = 56, blue = 56, alpha = 255)
+val White = Color(red = 255, green = 255, blue = 255, alpha = 255)
+val White2 = Color(red = 227, green = 227, blue = 227, alpha = 255)
+val LightBlue = Color(red = 32, green = 145, blue = 234, alpha = 255)
 
-val Purple40 = Color(0xFF6650a4)
-val PurpleGrey40 = Color(0xFF625b71)
-val Pink40 = Color(0xFF7D5260)
+val DarkColors = darkColorScheme(
+    primary = LightBlue,            // Buttons, aktive Elemente
+    onPrimary = White,              // Text auf Buttons
+    primaryContainer = White,       // Container z. B. für TextFields
+    onPrimaryContainer = White,
+
+    secondary = LightBlue,          // zweite Akzentfarbe
+    onSecondary = White,
+
+    background = Black,             // App-Hintergrund
+    onBackground = White,       // Standard-Text
+
+    surface = Gray,                // Cards, BottomNav
+    onSurface = White,          // Text/Icons auf surface
+
+    surfaceVariant = LightBlue,// abgesetzte Oberflächen
+    onSurfaceVariant = White,
+
+    outline = White,            // Rahmen von TextFields, OutlinedButton
+    outlineVariant = LightBlue
+)
+
+val LightColors = lightColorScheme(
+    primary = LightBlue,            // Buttons, aktive Elemente
+    onPrimary = Black,              // Text auf Buttons
+    primaryContainer = Black,       // Container z. B. für TextFields
+    onPrimaryContainer = Black,
+
+    secondary = LightBlue,          // zweite Akzentfarbe
+    onSecondary = Black,
+
+    background = White,             // App-Hintergrund
+    onBackground = Black,       // Standard-Text
+
+    surface = White2,                // Cards, BottomNav
+    onSurface = Black,          // Text/Icons auf surface
+
+    surfaceVariant = LightBlue,// abgesetzte Oberflächen
+    onSurfaceVariant = Black,
+
+    outline = Black,            // Rahmen von TextFields, OutlinedButton
+    outlineVariant = LightBlue
+)
+
