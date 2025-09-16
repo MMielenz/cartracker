@@ -1,0 +1,15 @@
+services:
+  webservice_service:
+    container_name: webservice
+    build:
+      context: ./CarTracker_Webservice
+      dockerfile: Dockerfile
+    ports:
+      - 3001:3001
+    volumes:
+      - ./CarTracker_Webservice/src:/webservice/src
+    networks:
+      - carTracker_network
+
+networks:
+  carTracker_network:
