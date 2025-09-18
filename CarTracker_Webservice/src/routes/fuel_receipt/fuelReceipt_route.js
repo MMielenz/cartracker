@@ -1,17 +1,31 @@
 import express from 'express';
+import ResponseModel from '../../../models/responseModel.js';
+import ErrorResponseModel from '../../../models/errorResponseModel.js';
 
 const fuelReceiptRoute = express.Router();
 
 const fuelReceipts = [];
 
 fuelReceiptRoute.post('/add', async (req, res) => {
-  const data = req.body;
-  fuelReceipts.push(data);
-  return res.status(200).send('Yeah');
+  try {
+    const data = req.body;
+
+    const newReceipt = {
+      car: data.car,
+      date: data.date,
+      cost: data.cost,
+      fuelAmount: data.fuelAmount,
+    };
+    fuelReceipts.push(newReceipt);
+
+    return res.status(200).send(new ResponseModel(true, 'Entry successfully added', newReceipt));
+  } catch (error) {
+    return res.status(400).send(new ErrorResponseModel(error));
+  }
 });
 
 fuelReceiptRoute.get('/getAll', async (req, res) => {
-  return res.status(200).send(fuelReceipts);
+  return res.status(200).send(new ResponseModel(true, 'Success', fuelReceipts));
 });
 
 export default fuelReceiptRoute;

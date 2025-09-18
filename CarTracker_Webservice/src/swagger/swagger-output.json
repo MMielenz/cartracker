@@ -14,9 +14,35 @@
     "/carTracker/fuelReceipt/add": {
       "post": {
         "description": "",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "car": {
+                  "example": "any"
+                },
+                "date": {
+                  "example": "any"
+                },
+                "cost": {
+                  "example": "any"
+                },
+                "fuelAmount": {
+                  "example": "any"
+                }
+              }
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
           }
         }
       }

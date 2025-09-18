@@ -14,7 +14,7 @@ const port = 3001;
 
 app.listen(port, () => {
   console.log(`Server started on Port ${port}`);
-  console.log(`http://localhost:${port}`);
+  console.log(`http://localhost:${port}/api-docs`);
 });
 
 export default app;
