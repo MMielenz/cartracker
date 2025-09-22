@@ -12,6 +12,7 @@ services:
       - carTracker_network
 
   db_service:
+    container_name: db
     image: postgres:17
     restart: always
     # set shared memory limit when using docker compose
@@ -28,10 +29,11 @@ services:
       - carTracker_network
 
   adminer_service:
+    container_name: adminer
     image: adminer:5
     restart: always
     ports:
-      - 8080:8080
+      - 3002:8080
     networks:
       - carTracker_network
 
