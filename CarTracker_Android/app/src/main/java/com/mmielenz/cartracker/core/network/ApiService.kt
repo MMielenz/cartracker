@@ -1,11 +1,14 @@
 package com.mmielenz.cartracker.core.network
 
 import com.mmielenz.cartracker.core.models.Receipt
-import com.mmielenz.cartracker.core.models.TankResponse
+import retrofit2.http.Body
 import retrofit2.http.GET
-import retrofit2.http.Path
+import retrofit2.http.POST
 
 interface ApiService {
     @GET("fuelReceipt/getAll")
-    suspend fun getReceipts(): TankResponse
+    suspend fun getReceipts(): ApiResponse<Receipt>
+
+    @POST("fuelReceipt/add")
+    suspend fun postReceipt(@Body receipt: Receipt): ApiResponse<Receipt>
 }

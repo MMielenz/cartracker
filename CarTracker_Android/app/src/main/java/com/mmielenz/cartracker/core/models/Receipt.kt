@@ -1,16 +1,11 @@
 package com.mmielenz.cartracker.core.models
 
-
-data class TankResponse(
-    val success: Boolean,
-    val message: String,
-    val data: List<Receipt>
-)
+import java.time.OffsetDateTime
 
 
 data class Receipt(
-    val car : String,
-    val date: String,
-    val cost: String,
-    val fuelAmount: String
+    val car: String,
+    val date: OffsetDateTime,
+    val cost: Double,
+    val fuelAmount: Double
 )

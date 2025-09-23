@@ -1,32 +1,91 @@
 package com.mmielenz.cartracker.feature_fuelReceipt
 
+
 import android.util.Log
+import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.mmielenz.cartracker.core.models.Receipt
 import com.mmielenz.cartracker.core.network.RetrofitClient
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
+import com.mmielenz.cartracker.core.util.ApiLog
+import com.mmielenz.cartracker.core.util.formatGerman
+import com.mmielenz.cartracker.core.util.toOffsetDateTime
 import kotlinx.coroutines.launch
 
 class FuelReceiptViewModel : ViewModel() {
+    var uiState = mutableStateOf(FuelReceiptUiState())
+        private set
 
+    private val numberRegex = Regex("^\\d*(?:[.,]\\d{1,2})?$")
 
-    private val _receipt = MutableStateFlow<Receipt?>(null)
-    val Receipt: StateFlow<Receipt?> = _receipt
+    private fun setDateUiState(newDate: Long?) {
+        val offsetDateTime = newDate.toOffsetDateTime()
+        val formatted = offsetDateTime.formatGerman()
+        uiState.value = uiState.value.copy(
+            selectedDate = newDate,
+            offsetDateTime = offsetDateTime,
+            formatted = formatted
+        )
+    }
 
-
-    fun loadData() {
+    private fun postFuelReceipt(receipt: Receipt) {
         Log.d("Api", "halloWelt")
         viewModelScope.launch {
             try {
-                val result = RetrofitClient.apiService.getReceipts()
-                _receipt.value = result.data[0];
-                Log.d("ApiResponse", "Received users: ")  // Log-Ausgabe hier
+                val result = RetrofitClient.apiService.postReceipt(receipt)
+                ApiLog("" + result.success)
             } catch (e: Exception) {
-                _receipt.value = Receipt("shit", "kacke", "fehler", "nah")
-                e.message?.let { Log.d("ApiResponse", it) }  // Log-Ausgabe hier
+                ApiLog("" + e.message)
             }
         }
+    }
+
+    fun onDateSelected(newDate: Long?) {
+        setDateUiState(newDate)
+    }
+
+    fun onCostChange(newValue: String) {
+        val costDouble = newValue.toDoubleOrNull()
+        if ((newValue.isEmpty() || newValue.matches(numberRegex)) && costDouble != null) {
+            uiState.value = uiState.value.copy(
+                costInput = newValue, cost = costDouble, costError = null
+            )
+        } else {
+            uiState.value = uiState.value.copy(
+                costInput = newValue, cost = 0.0, costError = "Ungültige Eingabe"
+            )
+        }
+    }
+
+    fun onFuelAmountChange(newValue: String) {
+        val fuelAmountDouble = newValue.toDoubleOrNull()
+        if ((newValue.isEmpty() || newValue.matches(numberRegex)) && fuelAmountDouble != null) {
+            uiState.value = uiState.value.copy(
+                fuelAmountInput = newValue, fuelAmount = fuelAmountDouble, fuelAmountError = null
+            )
+        } else {
+            uiState.value = uiState.value.copy(
+                fuelAmountInput = newValue, fuelAmount = 0.0, fuelAmountError = "Ungültige Eingabe"
+            )
+        }
+    }
+
+    fun addEntry() {
+        val currentList = uiState.value.dataEntrys
+        val newEntry = Receipt(
+            car = uiState.value.car,
+            date = uiState.value.offsetDateTime,
+            cost = uiState.value.cost,
+            fuelAmount = uiState.value.fuelAmount
+        )
+        postFuelReceipt(newEntry)
+        uiState.value = uiState.value.copy(
+            dataEntrys = currentList + newEntry,
+            cost = 0.0,
+            costInput = "",
+            fuelAmount = 0.0,
+            fuelAmountInput = ""
+        )
+        setDateUiState(System.currentTimeMillis())
     }
 }

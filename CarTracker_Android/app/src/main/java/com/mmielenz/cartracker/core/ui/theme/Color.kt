@@ -13,28 +13,6 @@ val LightBlue = Color(red = 32, green = 145, blue = 234, alpha = 255)
 
 val DarkColors = darkColorScheme(
     primary = LightBlue,            // Buttons, aktive Elemente
-    onPrimary = Black,              // Text auf Buttons
-    primaryContainer = Black,       // Container z. B. für TextFields
-    onPrimaryContainer = Black,
-
-    secondary = LightBlue,          // zweite Akzentfarbe
-    onSecondary = Black,
-
-    background = White,             // App-Hintergrund
-    onBackground = Black,       // Standard-Text
-
-    surface = White2,                // Cards, BottomNav
-    onSurface = Black,          // Text/Icons auf surface
-
-    surfaceVariant = LightBlue,// abgesetzte Oberflächen
-    onSurfaceVariant = Black,
-
-    outline = Black,            // Rahmen von TextFields, OutlinedButton
-    outlineVariant = LightBlue
-)
-
-val LightColors = lightColorScheme(
-    primary = LightBlue,            // Buttons, aktive Elemente
     onPrimary = White,              // Text auf Buttons
     primaryContainer = White,       // Container z. B. für TextFields
     onPrimaryContainer = White,
@@ -52,6 +30,28 @@ val LightColors = lightColorScheme(
     onSurfaceVariant = White,
 
     outline = White,            // Rahmen von TextFields, OutlinedButton
+    outlineVariant = LightBlue
+)
+
+val LightColors = lightColorScheme(
+    primary = LightBlue,            // Buttons, aktive Elemente
+    onPrimary = Black,              // Text auf Buttons
+    primaryContainer = Black,       // Container z. B. für TextFields
+    onPrimaryContainer = Black,
+
+    secondary = LightBlue,          // zweite Akzentfarbe
+    onSecondary = Black,
+
+    background = White,             // App-Hintergrund
+    onBackground = Black,       // Standard-Text
+
+    surface = White2,                // Cards, BottomNav
+    onSurface = Black,          // Text/Icons auf surface
+
+    surfaceVariant = LightBlue,// abgesetzte Oberflächen
+    onSurfaceVariant = Black,
+
+    outline = Black,            // Rahmen von TextFields, OutlinedButton
     outlineVariant = LightBlue
 )
 
