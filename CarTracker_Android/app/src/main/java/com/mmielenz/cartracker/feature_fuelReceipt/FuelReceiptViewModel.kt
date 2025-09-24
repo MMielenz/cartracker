@@ -42,9 +42,11 @@ class FuelReceiptViewModel : ViewModel() {
 
 
     fun onCarChange(newValue: String) {
-        uiState.value = uiState.value.copy(
-            car = newValue
-        )
+        if (newValue.length <= 100) {
+            uiState.value = uiState.value.copy(
+                car = newValue
+            )
+        }
     }
 
     fun onDateSelected(newDate: Long?) {
