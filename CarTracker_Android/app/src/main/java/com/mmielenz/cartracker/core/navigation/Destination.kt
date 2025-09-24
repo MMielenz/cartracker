@@ -4,6 +4,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AutoGraph
 import androidx.compose.material.icons.filled.DirectionsCar
 import androidx.compose.material.icons.filled.LocalGasStation
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.ui.graphics.vector.ImageVector
 
 enum class Destination(
@@ -25,13 +26,18 @@ enum class Destination(
         icon = Icons.Default.DirectionsCar,
         contentDescription = "Drive Tracker"
     ),
-    GRAPHS(
-        route = "graphs",
-        label = "Statistiken",
-        icon = Icons.Default.AutoGraph,
-        contentDescription = "Graphs"
+//    GRAPHS(
+//        route = "graphs",
+//        label = "Statistiken",
+//        icon = Icons.Default.AutoGraph,
+//        contentDescription = "Graphs"
+//    ),
+    SETTINGS(
+        route = "settings",
+        label = "Einstellungen",
+        icon = Icons.Default.Settings,
+        contentDescription = "Settings"
     ),
-
     LOGIN(route = "login", showInBottomBar = false)
 
 }

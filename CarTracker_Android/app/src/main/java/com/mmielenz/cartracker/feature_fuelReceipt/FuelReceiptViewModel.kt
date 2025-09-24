@@ -40,6 +40,13 @@ class FuelReceiptViewModel : ViewModel() {
         }
     }
 
+
+    fun onCarChange(newValue: String) {
+        uiState.value = uiState.value.copy(
+            car = newValue
+        )
+    }
+
     fun onDateSelected(newDate: Long?) {
         setDateUiState(newDate)
     }
@@ -81,6 +88,7 @@ class FuelReceiptViewModel : ViewModel() {
         postFuelReceipt(newEntry)
         uiState.value = uiState.value.copy(
             dataEntrys = currentList + newEntry,
+            car = "",
             cost = 0.0,
             costInput = "",
             fuelAmount = 0.0,

@@ -10,6 +10,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import com.mmielenz.cartracker.feature_driveTracker.DriveTrackerScreen
 import com.mmielenz.cartracker.feature_fuelReceipt.FuelReceiptScreen
+import com.mmielenz.cartracker.feature_settings.SettingsScreen
 
 @Composable
 fun AppNavHost(
@@ -31,7 +32,8 @@ fun AppNavHost(
                     Destination.LOGIN -> Text("Login")
                     Destination.FUEL_RECEIPT -> FuelReceiptScreen(modifier)
                     Destination.DRIVE_TRACKER -> DriveTrackerScreen(modifier)
-                    Destination.GRAPHS -> Text("Graphen")
+//                    Destination.GRAPHS -> Text("Graphen")
+                    Destination.SETTINGS -> SettingsScreen(modifier)
                 }
             }
         }

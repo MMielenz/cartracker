@@ -89,11 +89,12 @@ fun FuelReceiptScreen(
 
         OutlinedTextField(
             value = state.car,
-            onValueChange = { },
+            onValueChange = { viewModel.onCarChange(it) },
             modifier = Modifier
                 .fillMaxWidth(),
             label = { Text("Auto") },
-            readOnly = true,
+//            readOnly = true,
+            singleLine = true,
             enabled = true, // wichtig: damit es klickbar wirkt
             trailingIcon = {
                 Icon(
@@ -154,7 +155,7 @@ fun FuelReceiptScreen(
             onValueChange = { viewModel.onCostChange(it) },
             textLabel = "Kosten",
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-            error = state.costError
+//            error = state.costError
         )
 
         InputTextField(
@@ -162,19 +163,19 @@ fun FuelReceiptScreen(
             onValueChange = { viewModel.onFuelAmountChange(it) },
             textLabel = "Menge in Liter",
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-            error = state.fuelAmountError
+//            error = state.fuelAmountError
         )
 
 
-        LazyColumn(
-            modifier = Modifier
-                .weight(1f) // nimmt restlichen Platz ein
-                .fillMaxWidth()
-        ) {
-            items(state.dataEntrys) { currentEntry ->
-                Text(currentEntry.toString())
-            }
-        }
+//        LazyColumn(
+//            modifier = Modifier
+//                .weight(1f) // nimmt restlichen Platz ein
+//                .fillMaxWidth()
+//        ) {
+//            items(state.dataEntrys) { currentEntry ->
+//                Text(currentEntry.toString())
+//            }
+//        }
 
         Button(
             onClick = {
@@ -185,7 +186,7 @@ fun FuelReceiptScreen(
                 .fillMaxWidth()
                 .padding(horizontal = 0.dp, vertical = 15.dp)
                 .height(60.dp),
-            enabled = state.costError == null && state.fuelAmountError == null
+//            enabled = state.costError == null && state.fuelAmountError == null
         ) {
             Text("Hinzufügen")
         }
