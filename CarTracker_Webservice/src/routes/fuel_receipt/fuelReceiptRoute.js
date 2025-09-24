@@ -18,6 +18,8 @@ fuelReceiptRoute.post('/add', async (req, res) => {
     };
     fuelReceipts.push(newReceipt);
 
+    console.log(newReceipt);
+
     return res.status(200).send(new ResponseModel(true, 'Entry successfully added', newReceipt));
   } catch (error) {
     return res.status(400).send(new ErrorResponseModel(error));
