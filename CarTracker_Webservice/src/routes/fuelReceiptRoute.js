@@ -1,6 +1,6 @@
 import express from 'express';
-import ResponseModel from '../../../models/responseModel.js';
-import ErrorResponseModel from '../../../models/errorResponseModel.js';
+import ResponseModel from '../models/responseModel.js';
+import ErrorResponseModel from '../models/errorResponseModel.js';
 
 const fuelReceiptRoute = express.Router();
 
