@@ -5,5 +5,13 @@ export default (sequelize, Sequelize) => {
       primaryKey: true,
       autoIncrement: true,
     },
+    email: {
+      type: Sequelize.STRING(150),
+      allowNull: false,
+    },
+    password: {
+      type: Sequelize.STRING(150),
+      allowNull: false,
+    },
   });
 };

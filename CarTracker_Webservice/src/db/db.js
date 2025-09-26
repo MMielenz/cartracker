@@ -7,15 +7,15 @@ import User from './models/userSequelize.js';
 
 const username = 'postgres';
 const password = 'example';
-const host = '127.0.0.1';
-const database = 'CarTracker';
+const host = 'db_service';
+const database = 'carTracker';
 
 const sequelize = new Sequelize(database, username, password, {
   host: host,
-  port: 3306,
+  port: 5432,
   dialect: 'postgres',
   ssl: true,
-  logging: true,
+  logging: false,
   define: {
     timestamps: false,
   },
