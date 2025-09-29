@@ -1,17 +1,23 @@
 export default (sequelize, Sequelize) => {
-  return sequelize.define('User', {
-    id: {
-      type: Sequelize.INTEGER,
-      primaryKey: true,
-      autoIncrement: true,
+  return sequelize.define(
+    'User',
+    {
+      id: {
+        type: Sequelize.INTEGER,
+        primaryKey: true,
+        autoIncrement: true,
+      },
+      email: {
+        type: Sequelize.STRING(150),
+        allowNull: false,
+      },
+      hashedPassword: {
+        type: Sequelize.STRING(150),
+        allowNull: false,
+      },
     },
-    email: {
-      type: Sequelize.STRING(150),
-      allowNull: false,
-    },
-    password: {
-      type: Sequelize.STRING(150),
-      allowNull: false,
-    },
-  });
+    {
+      freezeTableName: true,
+    }
+  );
 };

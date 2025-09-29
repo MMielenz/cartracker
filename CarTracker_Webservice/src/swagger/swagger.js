@@ -6,6 +6,7 @@ const doc = {
     description: 'Description',
   },
   host: 'localhost:3001',
+  schemes: ['https'],
 };
 
 const outputFile = './swagger-output.json';

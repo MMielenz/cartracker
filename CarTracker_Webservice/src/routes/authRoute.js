@@ -1,40 +1,58 @@
-import crypto from 'crypto';
 import express from 'express';
+import db from '../db/db.js';
+import bcrypt from 'bcrypt';
+import jwt from 'jsonwebtoken';
+import ResponseModel from '../models/responseModel.js';
+import ErrorResponseModel from '../models/errorResponseModel.js';
 
 const authRoute = express.Router();
-const nonces = new Map();
-const sha256 = (buffer) => crypto.createHash('sha256').update(buffer).digest();
+const User = db.user;
+const JWT_SECRET = process.env.TOKEN_KEY;
 
-const users = {
-  alice: {
-    saltBase64: 'vL5xkMfprVrXf8Ns8UI0vQ==', // Beispiel-Salt (Base64)
-    verifierBase64: 'B+57c54y1mSbrqYDFvWvU4zzmHXqxJ9x9PzOq+JwsXk=', // PBKDF2 Ergebnis Base64
-  },
-};
+authRoute.post('/register', async (req, res) => {
+  try {
+    const data = req.body;
+    const hashedPassword = await bcrypt.hash(data.password, 10);
 
-authRoute.get('/challange', async (req, res) => {
-  const username = req.query.username;
-  const user = users[username];
-  if (!user) return res.status(404).json({ error: 'User not found' });
+    await db.sequelize.transaction(async (t) => {
+      const newUser = await User.create(
+        {
+          email: data.email,
+          hashedPassword: hashedPassword,
+        },
+        { transaction: t }
+      );
+    });
 
-  const nonce = crypto.randomBytes(16).toString('hex');
-  nonces.set(username, { nonce, created: Date.now() });
-
-  const storedVerifier = Buffer.from(user.verifierBase64, 'base64');
-  const proof = sha256(Buffer.concat([storedVerifier, Buffer.from(nonce, 'utf8')]));
-
-  res.json({
-    salt: user.saltBase64,
-    nonce,
-    proof: proof.toString('base64'),
-  });
+    return res.status(200).send(new ResponseModel(true, 'User registriert', {}));
+  } catch (error) {
+    return res.status(500).send(new ErrorResponseModel(error));
+  }
 });
 
-// setInterval(() => {
-//   const now = Date.now();
-//   for (const [username, { created }] of nonces.entries()) {
-//     if (now - created > 60000) nonces.delete(username);
-//   }
-// }, 30000);
+authRoute.post('/login', async (req, res) => {
+  try {
+    const data = req.body;
+
+    const result = await User.findOne({
+      attributes: ['hashedPassword'],
+      where: {
+        email: data.email,
+      },
+    });
+
+    if (result == null) {
+      console.log('kacke');
+    }
+
+    const isValid = await bcrypt.compare(data.password, result.hashedPassword);
+    if (!isValid) return res.status(401).send('Ungültiges Passwort');
+
+    const token = jwt.sign({ email: data.email }, JWT_SECRET, { expiresIn: '7d' });
+    return res.status(200).send(new ResponseModel(true, 'Authentication successful', token));
+  } catch (error) {
+    return res.status(500).send(new ErrorResponseModel(error));
+  }
+});
 
 export default authRoute;

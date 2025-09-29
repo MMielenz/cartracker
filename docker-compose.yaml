@@ -10,6 +10,8 @@ services:
       - ./CarTracker_Webservice/src:/webservice/src
     networks:
       - carTracker_network
+    env_file:
+      - ./CarTracker_Webservice/.env
 
   db_service:
     container_name: db

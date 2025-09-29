@@ -95,6 +95,9 @@ httpsCredentials/
 *.crt
 *.key
 
+#swagger
+swagger-output.json
+
 # Doku-Dateien
 doku_*.html
 
