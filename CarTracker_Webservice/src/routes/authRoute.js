@@ -49,7 +49,7 @@ authRoute.post('/login', async (req, res) => {
     if (!isValid) return res.status(401).send('Ungültiges Passwort');
 
     const token = jwt.sign({ email: data.email }, JWT_SECRET, { expiresIn: '7d' });
-    return res.status(200).send(new ResponseModel(true, 'Authentication successful', token));
+    return res.status(200).send(new ResponseModel(true, 'Authentication successful', { token: token }));
   } catch (error) {
     return res.status(500).send(new ErrorResponseModel(error));
   }

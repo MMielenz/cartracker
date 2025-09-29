@@ -8,6 +8,22 @@ import checkJwt from './middleware/checkJwt.js';
 import errorHandling from './middleware/globalErrorHandling.js';
 
 const swaggerFile = JSON.parse(fs.readFileSync('./src/swagger/swagger-output.json', 'utf-8'));
+const swaggerOptions = {
+  swaggerOptions: {
+    authAction: {
+      bearerAuth: {
+        name: 'bearerAuth',
+        schema: {
+          type: 'http',
+          scheme: 'bearer',
+          bearerFormat: 'JWT',
+        },
+        value:
+          'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFueSIsImlhdCI6MTc1OTE1NDc3NywiZXhwIjoxNzU5NzU5NTc3fQ.tAC9IK5oU-pCONkFjx2KYYnk67w1UfDQVrwhh_trDxs',
+      },
+    },
+  },
+};
 const key = fs.readFileSync('./certificates/selfsigned.key', 'utf-8');
 const cert = fs.readFileSync('./certificates/selfsigned.crt', 'utf-8');
 const options = {
@@ -19,7 +35,7 @@ const app = express();
 app.use(express.json({ limit: '120mb' }));
 app.use(checkJwt);
 app.use(errorHandling);
-app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerFile));
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerFile, swaggerOptions));
 app.use('/carTracker', routes);
 
 const server = https.createServer(options, app);

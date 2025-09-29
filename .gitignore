@@ -91,9 +91,9 @@ lerna-debug.log
 Thumbs.db
 
 # SSL Certificate
-httpsCredentials/
-*.crt
-*.key
+# httpsCredentials/
+# *.crt
+# *.key
 
 #swagger
 swagger-output.json
