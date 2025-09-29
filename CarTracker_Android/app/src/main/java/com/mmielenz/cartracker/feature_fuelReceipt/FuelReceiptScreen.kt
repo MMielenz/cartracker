@@ -65,7 +65,9 @@ import androidx.compose.material.icons.filled.DirectionsCar
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.KeyboardType
+import com.mmielenz.cartracker.core.network.RetrofitClient
 import com.mmielenz.cartracker.core.ui.components.DatePickerModal
 import com.mmielenz.cartracker.core.ui.components.HeaderLarge
 import com.mmielenz.cartracker.core.ui.components.InputTextField
@@ -73,8 +75,14 @@ import com.mmielenz.cartracker.core.ui.components.InputTextField
 @Composable
 fun FuelReceiptScreen(
     modifier: Modifier = Modifier,
-    viewModel: FuelReceiptViewModel = viewModel(),
 ) {
+    val context = LocalContext.current
+    val apiService = RetrofitClient.create(context) // Dein Retrofit mit AuthInterceptor
+
+    val viewModel: FuelReceiptViewModel = viewModel(
+        factory = FuelReceiptViewModelFactory(apiService)
+    )
+
     val state = viewModel.uiState.value
     val focusManager = LocalFocusManager.current
     var showDatePicker by remember { mutableStateOf(false) }

@@ -1,4 +1,4 @@
-package com.mmielenz.cartracker.feature_login
+package com.mmielenz.cartracker.feature_authentication
 
 import androidx.lifecycle.ViewModel
 import java.security.MessageDigest
@@ -6,7 +6,7 @@ import javax.crypto.SecretKeyFactory
 import javax.crypto.spec.PBEKeySpec
 import android.util.Base64
 
-class LoginViewModel : ViewModel() {
+class AuthenticationViewModel : ViewModel() {
     fun pbkdf2(password: String, salt: ByteArray,
                iterations: Int = 100_000, keyLen: Int = 256): ByteArray {
         val spec = PBEKeySpec(password.toCharArray(), salt, iterations, keyLen)
