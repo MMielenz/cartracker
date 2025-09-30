@@ -14,9 +14,10 @@ import com.mmielenz.cartracker.core.util.formatGerman
 import com.mmielenz.cartracker.core.util.toOffsetDateTime
 import kotlinx.coroutines.launch
 
-class FuelReceiptViewModel(
-    private val api: ApiService
-) : ViewModel() {
+class FuelReceiptViewModel : ViewModel() {
+//class FuelReceiptViewModel(
+//    private val api: ApiService
+//) : ViewModel() {
     var uiState = mutableStateOf(FuelReceiptUiState())
         private set
 
@@ -36,7 +37,7 @@ class FuelReceiptViewModel(
         Log.d("Api", "halloWelt")
         viewModelScope.launch {
             try {
-                val result = api.postReceipt(receipt)
+                val result = RetrofitClient.apiService.postReceipt(receipt)
                 ApiLog("" + result.success)
             } catch (e: Exception) {
                 ApiLog("" + e.message)
