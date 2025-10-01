@@ -19,7 +19,7 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             CarTrackerTheme {
-                BottomNavigationBar(Destination.FUEL_RECEIPT)
+                BottomNavigationBar(Destination.AUTHENTICATION)
             }
         }
     }

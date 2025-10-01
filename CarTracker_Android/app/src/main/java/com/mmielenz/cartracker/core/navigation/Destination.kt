@@ -38,6 +38,7 @@ enum class Destination(
         icon = Icons.Default.Settings,
         contentDescription = "Settings"
     ),
-    LOGIN(route = "login", showInBottomBar = false)
+//    LOGIN(route = "login", showInBottomBar = false)
+    AUTHENTICATION(route = "authentication", showInBottomBar = false)
 
 }

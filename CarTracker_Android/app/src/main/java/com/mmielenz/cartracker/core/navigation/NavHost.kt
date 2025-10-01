@@ -8,6 +8,7 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import com.mmielenz.cartracker.feature_authentication.AuthenticationScreen
 import com.mmielenz.cartracker.feature_driveTracker.DriveTrackerScreen
 import com.mmielenz.cartracker.feature_fuelReceipt.FuelReceiptScreen
 import com.mmielenz.cartracker.feature_settings.SettingsScreen
@@ -29,7 +30,7 @@ fun AppNavHost(
         Destination.entries.forEach { destination ->
             composable(destination.route) {
                 when (destination) {
-                    Destination.LOGIN -> Text("Login")
+                    Destination.AUTHENTICATION -> AuthenticationScreen(modifier)
                     Destination.FUEL_RECEIPT -> FuelReceiptScreen(modifier)
                     Destination.DRIVE_TRACKER -> DriveTrackerScreen(modifier)
 //                    Destination.GRAPHS -> Text("Graphen")
