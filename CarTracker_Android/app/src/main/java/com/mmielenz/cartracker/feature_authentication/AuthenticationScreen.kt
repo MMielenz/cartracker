@@ -67,18 +67,20 @@ fun AuthenticationScreen(
                     .weight(1f, fill = true), // <- Nimmt allen verbleibenden Platz ein
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                HeaderLarge(state.headerText)
+                HeaderLarge(state.authenticationText)
 
                 InputTextField(
                     textValue = state.email,
                     onValueChange = { viewModel.onEmailChange(it) },
                     textLabel = "E-Mail",
+                    enabled = !state.isLoading
                 )
 
                 InputTextField(
                     textValue = state.password,
                     onValueChange = { viewModel.onPasswordChange(it) },
                     textLabel = "Passwort",
+                    enabled = !state.isLoading
                 )
 
                 if (!state.showLogin) {
@@ -86,11 +88,13 @@ fun AuthenticationScreen(
                         textValue = state.password2,
                         onValueChange = { viewModel.onPassword2Change(it) },
                         textLabel = "Passwort wiederholen",
+                        enabled = !state.isLoading
                     )
                 }
 
                 TextButton(
-                    onClick = { viewModel.onChangeAuthentication() }
+                    onClick = { viewModel.onChangeAuthentication() },
+                    enabled = !state.isLoading
                 ) {
                     Text(state.changeAuthenticationText)
                 }
@@ -103,6 +107,7 @@ fun AuthenticationScreen(
                     .padding(bottom = 20.dp)
             ) {
                 Button(
+                    enabled = !state.isLoading,
                     onClick = {
                         focusManager.clearFocus()
                         viewModel.onAuthenticaion()
@@ -111,7 +116,7 @@ fun AuthenticationScreen(
                         .fillMaxWidth()
                         .height(60.dp)
                 ) {
-                    Text(state.headerText)
+                    Text(state.authenticationText)
                 }
             }
         }

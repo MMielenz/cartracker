@@ -43,7 +43,12 @@ fun AppNavHost(
                     Destination.FUEL_RECEIPT -> FuelReceiptScreen(modifier)
                     Destination.DRIVE_TRACKER -> DriveTrackerScreen(modifier)
 //                    Destination.GRAPHS -> Text("Graphen")
-                    Destination.SETTINGS -> SettingsScreen(modifier)
+                    Destination.SETTINGS -> SettingsScreen(modifier, onLogout = {
+                        navController.navigate(Destination.AUTHENTICATION.route) {
+                            popUpTo(0) // Leert den Backstack
+                            launchSingleTop = true
+                        }
+                    })
                 }
             }
         }

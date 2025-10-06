@@ -5,7 +5,7 @@ data class AuthenticationUiState(
     val isLoading: Boolean = false,
 
     val showLogin: Boolean = true,
-    val headerText: String = "Login",
+    val authenticationText: String = "Login",
     val changeAuthenticationText: String = "Noch kein Account? Hier klicken zum Registrieren",
 
     val email: String = "",
