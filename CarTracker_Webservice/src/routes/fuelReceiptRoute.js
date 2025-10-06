@@ -1,8 +1,10 @@
 import express from 'express';
 import ResponseModel from '../models/responseModel.js';
 import ErrorResponseModel from '../models/errorResponseModel.js';
+import db from '../db/db.js';
 
 const fuelReceiptRoute = express.Router();
+// const FuelReceipt = db.FuelReceipt;
 
 const fuelReceipts = [];
 

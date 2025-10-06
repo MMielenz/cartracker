@@ -5,7 +5,7 @@ const doc = {
     title: 'My API',
     description: 'Description',
   },
-  host: 'localhost:3001',
+  host: `${process.env.IP_HOST ?? 'localhost'}:${3001}`,
   schemes: ['https'],
 
   // Security Definition für Bearer Token

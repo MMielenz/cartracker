@@ -19,7 +19,7 @@ const swaggerOptions = {
           bearerFormat: 'JWT',
         },
         value:
-          'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFueSIsImlhdCI6MTc1OTE1NDc3NywiZXhwIjoxNzU5NzU5NTc3fQ.tAC9IK5oU-pCONkFjx2KYYnk67w1UfDQVrwhh_trDxs',
+          'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFueSIsImlhdCI6MTc1OTc1OTU5MCwiZXhwIjoxNzYwMzY0MzkwfQ.ty_ce9379MLP0zCD5BJM-lVyyUBDUmMsgyoum2MgUFw',
       },
     },
   },
@@ -32,6 +32,12 @@ const options = {
 };
 
 const app = express();
+app.use(
+  cors({
+    origin: true, // erlaubt alle Origins dynamisch
+    credentials: true,
+  })
+);
 app.use(express.json({ limit: '120mb' }));
 app.use(checkJwt);
 app.use(errorHandling);
@@ -43,7 +49,7 @@ const port = 3001;
 
 server.listen(port, () => {
   console.log(`Server started on Port ${port}`);
-  console.log(`https://localhost:${port}/api-docs`);
+  console.log(`https://${process.env.IP_HOST ?? 'localhost'}:${port}/api-docs`);
 });
 
 export default app;
