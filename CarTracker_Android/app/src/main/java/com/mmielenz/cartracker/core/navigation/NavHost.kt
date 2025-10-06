@@ -30,7 +30,17 @@ fun AppNavHost(
         Destination.entries.forEach { destination ->
             composable(destination.route) {
                 when (destination) {
-                    Destination.AUTHENTICATION -> AuthenticationScreen(modifier)
+                    Destination.AUTHENTICATION -> AuthenticationScreen(
+                        modifier,
+                        onLoginSuccess = {
+                            navController.navigate(Destination.FUEL_RECEIPT.route) {
+                                popUpTo(Destination.AUTHENTICATION.route) {
+                                    inclusive = true
+                                }
+                                launchSingleTop = true
+                            }
+                        })
+
                     Destination.FUEL_RECEIPT -> FuelReceiptScreen(modifier)
                     Destination.DRIVE_TRACKER -> DriveTrackerScreen(modifier)
 //                    Destination.GRAPHS -> Text("Graphen")

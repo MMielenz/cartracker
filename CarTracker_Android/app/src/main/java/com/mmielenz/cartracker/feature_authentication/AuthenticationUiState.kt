@@ -2,7 +2,7 @@ package com.mmielenz.cartracker.feature_authentication
 
 
 data class AuthenticationUiState(
-//    val isLoading: Boolean = false,
+    val isLoading: Boolean = false,
 
     val showLogin: Boolean = true,
     val headerText: String = "Login",
