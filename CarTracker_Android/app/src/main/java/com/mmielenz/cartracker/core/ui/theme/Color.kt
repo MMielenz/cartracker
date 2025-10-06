@@ -3,7 +3,6 @@ package com.mmielenz.cartracker.core.ui.theme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Color
-import com.mmielenz.cartracker.core.ui.theme.LightBlue
 
 val Black = Color(red = 37, green = 37, blue = 37, alpha = 255)
 val Gray = Color(red = 56, green = 56, blue = 56, alpha = 255)

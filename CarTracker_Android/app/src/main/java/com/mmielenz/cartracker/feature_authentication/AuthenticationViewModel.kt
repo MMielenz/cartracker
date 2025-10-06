@@ -1,12 +1,6 @@
 package com.mmielenz.cartracker.feature_authentication
 
 import android.app.Application
-import androidx.lifecycle.ViewModel
-import java.security.MessageDigest
-import javax.crypto.SecretKeyFactory
-import javax.crypto.spec.PBEKeySpec
-import android.util.Base64
-import android.util.Log
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
@@ -14,16 +8,24 @@ import com.mmielenz.cartracker.core.data.AuthManager
 import com.mmielenz.cartracker.core.models.UserCredentials
 import com.mmielenz.cartracker.core.network.RetrofitClient
 import com.mmielenz.cartracker.core.util.ApiLog
-import com.mmielenz.cartracker.feature_fuelReceipt.FuelReceiptUiState
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.launch
 
 class AuthenticationViewModel(application: Application) : AndroidViewModel(application) {
     var uiState = mutableStateOf(AuthenticationUiState())
         private set
 
+    private val _loginSuccessEvent = MutableSharedFlow<Unit>()
+    val loginSuccessEvent = _loginSuccessEvent.asSharedFlow()
     private val authManager = AuthManager(application.applicationContext)
-
     val initValues = uiState.value;
+
+
+    private fun setLoading(loading: Boolean) {
+        uiState.value = uiState.value.copy(isLoading = loading)
+    }
 
     fun onEmailChange(newValue: String) {
         uiState.value = uiState.value.copy(
@@ -47,84 +49,51 @@ class AuthenticationViewModel(application: Application) : AndroidViewModel(appli
         if (uiState.value.showLogin) {
             uiState.value = uiState.value.copy(
                 showLogin = false,
-                headerText = "Registrierung",
-                changeAuthenticationText = "Schon ein Account? Hier zum Anmelden wechseln"
+                authenticationText = "Registrierung",
+                changeAuthenticationText = "Schon ein Account? Hier klicken zum Anmelden"
             )
         } else {
             uiState.value = uiState.value.copy(
                 showLogin = true,
-                headerText = initValues.headerText,
+                authenticationText = initValues.authenticationText,
                 changeAuthenticationText = initValues.changeAuthenticationText
             )
         }
     }
-//
-//    fun setLoading(loading: Boolean) {
-//        _uiState.update { it.copy(isLoading = loading) }
-//    }
 
     fun onAuthenticaion() {
-        val credentials: UserCredentials = UserCredentials(uiState.value.email, uiState.value.password)
-//
-//        viewModelScope.launch {
-//            setLoading(true)  // Ladezustand AN
-//            try {
-//                if (uiState.value.showLogin) {
-//                    val result = RetrofitClient.apiService.login(
-//                        UserCredentials(uiState.value.email, uiState.value.password)
-//                    )
-//                    val token = result.data?.token
-//                    if (token != null) {
-//                        authManager.saveToken(token)
-//                        ApiLog("Login erfolgreich")
-//                    } else {
-//                        ApiLog("Kein Token erhalten")
-//                    }
-//                } else {
-//                    val result = RetrofitClient.apiService.register(
-//                        UserCredentials(uiState.value.email, uiState.value.password)
-//                    )
-//                    if (result.success) {
-//                        ApiLog("Registrierung erfolgreich")
-//                    } else {
-//                        ApiLog("Registrierung fehlgeschlagen")
-//                    }
-//                }
-//            } catch (e: Exception) {
-//                ApiLog("Fehler: ${e.message}")
-//            } finally {
-//                setLoading(false)  // Ladezustand AUS
-//            }
-//        }
+        val credentials = UserCredentials(uiState.value.email, uiState.value.password)
 
-        if (uiState.value.showLogin) {
-            viewModelScope.launch {
-                try {
-                    val result = RetrofitClient.apiService.login(credentials)
-                    ApiLog("" + result.success)
+        viewModelScope.launch {
+            setLoading(true)
+            delay(2000)
+            try {
+                if (uiState.value.showLogin) {
+                    val result = RetrofitClient.apiService.login(
+                        credentials
+                    )
                     val token = result.data?.token
                     if (token != null) {
                         authManager.saveToken(token)
-                        ApiLog("Login success: Token gespeichert")
+                        ApiLog("Login erfolgreich")
+                        _loginSuccessEvent.emit(Unit)
                     } else {
-                        ApiLog("Login fehlgeschlagen: Kein Token")
+                        ApiLog("Kein Token erhalten")
                     }
-                } catch (e: Exception) {
-                    ApiLog("" + e.message)
+                } else {
+                    val result = RetrofitClient.apiService.register(
+                        credentials
+                    )
+                    if (result.success) {
+                        ApiLog("Registrierung erfolgreich")
+                    } else {
+                        ApiLog("Registrierung fehlgeschlagen")
+                    }
                 }
-            }
-        } else {
-            if (uiState.value.password != uiState.value.password2) {
-                ApiLog("hell nah falsches Passwort und so")
-                return
-            }
-            viewModelScope.launch {
-                try {
-                    val result = RetrofitClient.apiService.register(credentials)
-                    ApiLog("" + result.success)
-                } catch (e: Exception) {
-                    ApiLog("" + e.message)
-                }
+            } catch (e: Exception) {
+                ApiLog("Fehler: ${e.message}")
+            } finally {
+                setLoading(false)
             }
         }
     }

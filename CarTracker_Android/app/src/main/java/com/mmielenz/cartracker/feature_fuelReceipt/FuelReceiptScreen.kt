@@ -37,13 +37,6 @@ fun FuelReceiptScreen(
     modifier: Modifier = Modifier,
     viewModel: FuelReceiptViewModel = viewModel(),
 ) {
-//    val context = LocalContext.current
-//    val apiService = RetrofitClient.create(context) // Dein Retrofit mit AuthInterceptor
-
-//    val viewModel: FuelReceiptViewModel = viewModel(
-//        factory = FuelReceiptViewModelFactory(apiService)
-//    )
-
     val state = viewModel.uiState.value
     val focusManager = LocalFocusManager.current
     var showDatePicker by remember { mutableStateOf(false) }
@@ -124,7 +117,7 @@ fun FuelReceiptScreen(
             onValueChange = { viewModel.onCostChange(it) },
             textLabel = "Kosten",
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-//            error = state.costError
+            error = state.costError
         )
 
         InputTextField(
@@ -132,19 +125,9 @@ fun FuelReceiptScreen(
             onValueChange = { viewModel.onFuelAmountChange(it) },
             textLabel = "Menge in Liter",
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-//            error = state.fuelAmountError
+            error = state.fuelAmountError
         )
 
-
-//        LazyColumn(
-//            modifier = Modifier
-//                .weight(1f) // nimmt restlichen Platz ein
-//                .fillMaxWidth()
-//        ) {
-//            items(state.dataEntrys) { currentEntry ->
-//                Text(currentEntry.toString())
-//            }
-//        }
 
         Button(
             onClick = {
@@ -155,7 +138,7 @@ fun FuelReceiptScreen(
                 .fillMaxWidth()
                 .padding(horizontal = 0.dp, vertical = 15.dp)
                 .height(60.dp),
-//            enabled = state.costError == null && state.fuelAmountError == null
+            enabled = state.costError == null && state.fuelAmountError == null
         ) {
             Text("Hinzufügen")
         }

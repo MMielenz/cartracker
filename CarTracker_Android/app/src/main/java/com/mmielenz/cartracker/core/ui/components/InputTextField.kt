@@ -10,11 +10,12 @@ import androidx.compose.ui.Modifier
 
 @Composable
 fun InputTextField(
-    textValue : String,
+    textValue: String,
     onValueChange: (String) -> Unit,
-    textLabel : String,
+    textLabel: String,
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
-    error: String? = null
+    error: String? = null,
+    enabled: Boolean = true
 ) {
     OutlinedTextField(
         value = textValue,
@@ -23,7 +24,8 @@ fun InputTextField(
         singleLine = true,
         label = { Text(textLabel) },
         keyboardOptions = keyboardOptions,
-        isError = error != null
+        isError = error != null,
+        enabled = enabled
     )
 
     if (error != null) {

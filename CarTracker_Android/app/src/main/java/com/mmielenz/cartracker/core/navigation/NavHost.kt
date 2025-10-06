@@ -2,7 +2,6 @@ package com.mmielenz.cartracker.core.navigation
 
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
@@ -30,11 +29,26 @@ fun AppNavHost(
         Destination.entries.forEach { destination ->
             composable(destination.route) {
                 when (destination) {
-                    Destination.AUTHENTICATION -> AuthenticationScreen(modifier)
+                    Destination.AUTHENTICATION -> AuthenticationScreen(
+                        modifier,
+                        onLoginSuccess = {
+                            navController.navigate(Destination.FUEL_RECEIPT.route) {
+                                popUpTo(Destination.AUTHENTICATION.route) {
+                                    inclusive = true
+                                }
+                                launchSingleTop = true
+                            }
+                        })
+
                     Destination.FUEL_RECEIPT -> FuelReceiptScreen(modifier)
                     Destination.DRIVE_TRACKER -> DriveTrackerScreen(modifier)
 //                    Destination.GRAPHS -> Text("Graphen")
-                    Destination.SETTINGS -> SettingsScreen(modifier)
+                    Destination.SETTINGS -> SettingsScreen(modifier, onLogout = {
+                        navController.navigate(Destination.AUTHENTICATION.route) {
+                            popUpTo(0) // Leert den Backstack
+                            launchSingleTop = true
+                        }
+                    })
                 }
             }
         }

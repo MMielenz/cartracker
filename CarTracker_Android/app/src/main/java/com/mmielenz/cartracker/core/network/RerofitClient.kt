@@ -9,27 +9,6 @@ import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import java.time.OffsetDateTime
 
-//object RetrofitClient {
-//    fun create(context: Context): ApiService {
-//        val gson = GsonBuilder()
-//            .registerTypeAdapter(OffsetDateTime::class.java, OffsetDateTimeAdapter())
-//            .create()
-//
-//        val authManager = AuthManager(context)
-//
-//        val okHttpClient = OkHttpClient.Builder()
-//            .addInterceptor(AuthInterceptor { authManager.getToken() })
-//            .build()
-//
-//        return Retrofit.Builder()
-//            .baseUrl("https://10.0.146.53:3001/carTracker/") // Local IP, angepasst an dein Netzwerk
-//            .addConverterFactory(GsonConverterFactory.create(gson))
-//            .client(okHttpClient)
-//            .build()
-//            .create(ApiService::class.java)
-//    }
-//}
-
 
 object RetrofitClient {
     private lateinit var authManager: AuthManager
@@ -54,7 +33,7 @@ object RetrofitClient {
             .build()
 
         Retrofit.Builder()
-            .baseUrl("http://10.0.146.53:3001/carTracker/") // Wichtig: mit abschließendem '/'
+            .baseUrl("https://10.0.146.53:3001/carTracker/") // Wichtig: mit abschließendem '/'
             .addConverterFactory(GsonConverterFactory.create(gson))
             .client(okHttpClient)
             .build()
