@@ -11,28 +11,25 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
-import androidx.navigation.compose.rememberNavController
 import com.mmielenz.cartracker.core.navigation.AppNavHost
 import com.mmielenz.cartracker.core.navigation.Destination
-import com.mmielenz.cartracker.core.ui.theme.LightBlue
 
 
 @Composable
-fun BottomNavigationBar(startDestination: Destination, modifier: Modifier = Modifier) {
-    val navController = rememberNavController()
+fun BottomNavigationBar(
+    navController: NavHostController,
+    startDestination: Destination,
+    modifier: Modifier = Modifier
+) {
 
     val navBackStackEntry = navController.currentBackStackEntryAsState()
     val currentRoute = navBackStackEntry.value?.destination?.route
-
-//    val startDestinationNavBar = Destination.FUEL_RECEIPT
-//    var selectedDestination by rememberSaveable { mutableIntStateOf(startDestinationNavBar.ordinal) }
 
     val destinationsInBar = Destination.entries.filter { it.showInBottomBar }
 
@@ -61,7 +58,6 @@ fun BottomNavigationBar(startDestination: Destination, modifier: Modifier = Modi
                                 selected = selectedIndex == index,
                                 onClick = {
                                     val now = System.currentTimeMillis()
-//                                    if (now - lastClickTime > cooldown && selectedDestination != index) {
                                     if (now - lastClickTime > cooldown) {
                                         lastClickTime = now
                                         navController.navigate(route = destination.route)
@@ -72,7 +68,6 @@ fun BottomNavigationBar(startDestination: Destination, modifier: Modifier = Modi
                                                 saveState = true
                                             }
                                         }
-//                                        selectedDestination = index
                                     }
                                 },
                                 icon = {
@@ -87,7 +82,7 @@ fun BottomNavigationBar(startDestination: Destination, modifier: Modifier = Modi
                                     destination.label?.let { Text(it) }
                                 },
                                 colors = NavigationBarItemDefaults.colors(
-                                    indicatorColor = LightBlue // Hintergrundkreis des ausgewählten Icons
+                                    indicatorColor = MaterialTheme.colorScheme.primary // Hintergrundkreis des ausgewählten Icons
                                 )
                             )
                         }

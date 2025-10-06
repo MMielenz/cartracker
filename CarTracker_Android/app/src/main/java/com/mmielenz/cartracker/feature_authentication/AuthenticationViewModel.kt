@@ -1,12 +1,6 @@
 package com.mmielenz.cartracker.feature_authentication
 
 import android.app.Application
-import androidx.lifecycle.ViewModel
-import java.security.MessageDigest
-import javax.crypto.SecretKeyFactory
-import javax.crypto.spec.PBEKeySpec
-import android.util.Base64
-import android.util.Log
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
@@ -14,12 +8,9 @@ import com.mmielenz.cartracker.core.data.AuthManager
 import com.mmielenz.cartracker.core.models.UserCredentials
 import com.mmielenz.cartracker.core.network.RetrofitClient
 import com.mmielenz.cartracker.core.util.ApiLog
-import com.mmielenz.cartracker.feature_fuelReceipt.FuelReceiptUiState
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.launch
-import okhttp3.internal.wait
 
 class AuthenticationViewModel(application: Application) : AndroidViewModel(application) {
     var uiState = mutableStateOf(AuthenticationUiState())
@@ -54,7 +45,7 @@ class AuthenticationViewModel(application: Application) : AndroidViewModel(appli
             uiState.value = uiState.value.copy(
                 showLogin = false,
                 headerText = "Registrierung",
-                changeAuthenticationText = "Schon ein Account? Hier zum Anmelden wechseln"
+                changeAuthenticationText = "Schon ein Account? Hier klicken zum Anmelden"
             )
         } else {
             uiState.value = uiState.value.copy(
@@ -71,12 +62,10 @@ class AuthenticationViewModel(application: Application) : AndroidViewModel(appli
     }
 
     fun onAuthenticaion() {
-        val credentials: UserCredentials =
-            UserCredentials(uiState.value.email, uiState.value.password)
+        val credentials = UserCredentials(uiState.value.email, uiState.value.password)
 
         viewModelScope.launch {
             setLoading(true)
-            delay(2000)
             try {
                 if (uiState.value.showLogin) {
                     val result = RetrofitClient.apiService.login(

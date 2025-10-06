@@ -4,6 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.navigation.compose.rememberNavController
 import com.mmielenz.cartracker.core.ui.components.BottomNavigationBar
 import com.mmielenz.cartracker.core.navigation.Destination
 import com.mmielenz.cartracker.core.network.RetrofitClient
@@ -17,9 +18,11 @@ class MainActivity : ComponentActivity() {
         // RetrofitClient initialisieren
         RetrofitClient.init(applicationContext)
 
+
         setContent {
             CarTrackerTheme {
-                BottomNavigationBar(Destination.AUTHENTICATION)
+                val navController = rememberNavController()
+                BottomNavigationBar(navController, Destination.AUTHENTICATION)
             }
         }
     }
