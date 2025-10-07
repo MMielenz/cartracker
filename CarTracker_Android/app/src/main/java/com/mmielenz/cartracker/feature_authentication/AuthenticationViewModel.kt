@@ -8,7 +8,6 @@ import com.mmielenz.cartracker.core.data.AuthManager
 import com.mmielenz.cartracker.core.models.UserCredentials
 import com.mmielenz.cartracker.core.network.RetrofitClient
 import com.mmielenz.cartracker.core.util.ApiLog
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.launch
@@ -19,6 +18,9 @@ class AuthenticationViewModel(application: Application) : AndroidViewModel(appli
 
     private val _loginSuccessEvent = MutableSharedFlow<Unit>()
     val loginSuccessEvent = _loginSuccessEvent.asSharedFlow()
+    private val _errorEvent = MutableSharedFlow<String>()
+    val errorEvent = _errorEvent.asSharedFlow()
+
     private val authManager = AuthManager(application.applicationContext)
     val initValues = uiState.value;
 
@@ -34,14 +36,22 @@ class AuthenticationViewModel(application: Application) : AndroidViewModel(appli
     }
 
     fun onPasswordChange(newValue: String) {
+        val passwordError =
+            if (uiState.value.showLogin || newValue == uiState.value.password2) null else "Passwörter stimmen nicht überein"
         uiState.value = uiState.value.copy(
-            password = newValue
+            password = newValue,
+            passwordError = passwordError,
+            password2Error = passwordError
         )
     }
 
     fun onPassword2Change(newValue: String) {
+        val passwordError =
+            if (newValue == uiState.value.password) null else "Passwörter stimmen nicht überein"
         uiState.value = uiState.value.copy(
-            password2 = newValue
+            password2 = newValue,
+            passwordError = passwordError,
+            password2Error = passwordError
         )
     }
 
@@ -66,28 +76,49 @@ class AuthenticationViewModel(application: Application) : AndroidViewModel(appli
 
         viewModelScope.launch {
             setLoading(true)
-            delay(2000)
             try {
                 if (uiState.value.showLogin) {
-                    val result = RetrofitClient.apiService.login(
+                    val response = RetrofitClient.apiService.login(
                         credentials
                     )
-                    val token = result.data?.token
-                    if (token != null) {
-                        authManager.saveToken(token)
-                        ApiLog("Login erfolgreich")
-                        _loginSuccessEvent.emit(Unit)
+                    if (response.isSuccessful) {
+                        val token = response.body()?.data?.token
+                        if (token != null) {
+                            ApiLog("Login erfolgreich")
+                            authManager.saveToken(token)
+                            _loginSuccessEvent.emit(Unit)
+                        } else {
+                            ApiLog("was kapput")
+                        }
                     } else {
                         ApiLog("Kein Token erhalten")
+                        when (response.code()) {
+                            401 -> _errorEvent.emit("Ungültige Anmeldedaten")
+                            500 -> _errorEvent.emit("Serverfehler, bitte später erneut versuchen")
+                            else -> _errorEvent.emit("Fehler: ${response.code()}")
+                        }
                     }
                 } else {
-                    val result = RetrofitClient.apiService.register(
+                    val response = RetrofitClient.apiService.register(
                         credentials
                     )
-                    if (result.success) {
-                        ApiLog("Registrierung erfolgreich")
+                    if (response.isSuccessful) {
+                        val token = response.body()?.data?.token
+                        if (token != null) {
+                            ApiLog("Registrierung erfolgreich")
+                            authManager.saveToken(token)
+                            _loginSuccessEvent.emit(Unit)
+                        } else {
+                            ApiLog("Registrierung fehlgeschlagen")
+                            _errorEvent.emit("Registrierung fehlgeschlagen")
+                        }
                     } else {
-                        ApiLog("Registrierung fehlgeschlagen")
+                        ApiLog("Kein Token erhalten")
+                        when (response.code()) {
+                            401 -> _errorEvent.emit("Ungültige Registrierungsdaten")
+                            500 -> _errorEvent.emit("Serverfehler, bitte später erneut versuchen")
+                            else -> _errorEvent.emit("Fehler: ${response.code()}")
+                        }
                     }
                 }
             } catch (e: Exception) {
@@ -96,5 +127,16 @@ class AuthenticationViewModel(application: Application) : AndroidViewModel(appli
                 setLoading(false)
             }
         }
+    }
+
+    // sehr ausführlich, da die Logik später noch komplexer wird
+    fun isAuthButtonEnabled(): Boolean {
+        if (uiState.value.isLoading) {
+            return false
+        }
+        if (!uiState.value.showLogin && uiState.value.passwordError != null) {
+            return false
+        }
+        return true
     }
 }

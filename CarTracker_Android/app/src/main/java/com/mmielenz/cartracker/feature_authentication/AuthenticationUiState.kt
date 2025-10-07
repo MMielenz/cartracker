@@ -9,6 +9,10 @@ data class AuthenticationUiState(
     val changeAuthenticationText: String = "Noch kein Account? Hier klicken zum Registrieren",
 
     val email: String = "",
+    val emailError: String = "",
+
     val password: String = "",
-    val password2: String = ""
+    val passwordError: String? = null,
+    val password2: String = "",
+    val password2Error: String? = null,
 )

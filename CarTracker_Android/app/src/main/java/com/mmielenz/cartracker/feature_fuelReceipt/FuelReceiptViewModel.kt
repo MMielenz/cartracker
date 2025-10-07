@@ -1,13 +1,11 @@
 package com.mmielenz.cartracker.feature_fuelReceipt
 
 
-import android.content.Context
 import android.util.Log
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.mmielenz.cartracker.core.models.Receipt
-import com.mmielenz.cartracker.core.network.ApiService
 import com.mmielenz.cartracker.core.network.RetrofitClient
 import com.mmielenz.cartracker.core.util.ApiLog
 import com.mmielenz.cartracker.core.util.formatGerman
@@ -37,8 +35,8 @@ class FuelReceiptViewModel : ViewModel() {
         Log.d("Api", "halloWelt")
         viewModelScope.launch {
             try {
-                val result = RetrofitClient.apiService.postReceipt(receipt)
-                ApiLog("" + result.success)
+                val response = RetrofitClient.apiService.postReceipt(receipt)
+                ApiLog("" + response.body()?.success)
             } catch (e: Exception) {
                 ApiLog("" + e.message)
             }
