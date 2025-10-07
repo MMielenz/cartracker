@@ -24,7 +24,8 @@ authRoute.post('/register', async (req, res) => {
       );
     });
 
-    return res.status(200).send(new ResponseModel(true, 'User registriert', {}));
+    const token = jwt.sign({ email: data.email }, JWT_SECRET, { expiresIn: '7d' });
+    return res.status(200).send(new ResponseModel(true, 'User registriert', { token: token }));
   } catch (error) {
     return res.status(500).send(new ErrorResponseModel(error));
   }
@@ -43,6 +44,7 @@ authRoute.post('/login', async (req, res) => {
 
     if (result == null) {
       console.log('kacke');
+      return res.status(401).send(new ErrorResponseModel('User was not found'));
     }
 
     const isValid = await bcrypt.compare(data.password, result.hashedPassword);
