@@ -4,8 +4,9 @@
   "type": "module",
   "main": "./src/app.js",
   "scripts": {
-    "start": "npm run swagger && nodemon ./src/app.js",
+    "start": "nodemon ./src/app.js",
     "swagger": "node ./src/swagger/swagger.js",
+    "resetDb": "node ./src/db/resetDatabase.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "author": "",

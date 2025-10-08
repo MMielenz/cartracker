@@ -6,16 +6,17 @@ import ResponseModel from '../models/responseModel.js';
 import ErrorResponseModel from '../models/errorResponseModel.js';
 
 const authRoute = express.Router();
-const User = db.user;
 const JWT_SECRET = process.env.TOKEN_KEY;
+const genToken = (id, email) => jwt.sign({ id: id, email: email }, JWT_SECRET, { expiresIn: '7d' });
 
 authRoute.post('/register', async (req, res) => {
   try {
     const data = req.body;
     const hashedPassword = await bcrypt.hash(data.password, 10);
 
+    let newUser;
     await db.sequelize.transaction(async (t) => {
-      const newUser = await User.create(
+      newUser = await db.user.create(
         {
           email: data.email,
           hashedPassword: hashedPassword,
@@ -24,7 +25,7 @@ authRoute.post('/register', async (req, res) => {
       );
     });
 
-    const token = jwt.sign({ email: data.email }, JWT_SECRET, { expiresIn: '7d' });
+    const token = genToken(newUser.id, data.email);
     return res.status(200).send(new ResponseModel(true, 'User registriert', { token: token }));
   } catch (error) {
     return res.status(500).send(new ErrorResponseModel(error));
@@ -35,8 +36,8 @@ authRoute.post('/login', async (req, res) => {
   try {
     const data = req.body;
 
-    const result = await User.findOne({
-      attributes: ['hashedPassword'],
+    const result = await db.user.findOne({
+      attributes: ['id', 'hashedPassword'],
       where: {
         email: data.email,
       },
@@ -50,7 +51,7 @@ authRoute.post('/login', async (req, res) => {
     const isValid = await bcrypt.compare(data.password, result.hashedPassword);
     if (!isValid) return res.status(401).send('Ungültiges Passwort');
 
-    const token = jwt.sign({ email: data.email }, JWT_SECRET, { expiresIn: '7d' });
+    const token = genToken(result.id, data.email);
     return res.status(200).send(new ResponseModel(true, 'Authentication successful', { token: token }));
   } catch (error) {
     return res.status(500).send(new ErrorResponseModel(error));

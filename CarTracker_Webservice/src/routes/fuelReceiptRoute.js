@@ -4,7 +4,6 @@ import ErrorResponseModel from '../models/errorResponseModel.js';
 import db from '../db/db.js';
 
 const fuelReceiptRoute = express.Router();
-// const FuelReceipt = db.FuelReceipt;
 
 const fuelReceipts = [];
 
@@ -12,24 +11,49 @@ fuelReceiptRoute.post('/add', async (req, res) => {
   try {
     const data = req.body;
 
-    const newReceipt = {
-      car: data.car,
-      date: data.date,
-      cost: data.cost,
-      fuelAmount: data.fuelAmount,
-    };
-    fuelReceipts.push(newReceipt);
+    if (req.auth.id == null) {
+      return res.status(400).send(new ErrorResponseModel('Your token is out of date'));
+    }
 
-    console.log(newReceipt);
+    let newReceipt;
+    const result = await db.sequelize.transaction(async (t) => {
+      newReceipt = await db.fuelReceipt.create(
+        {
+          id: data.id,
+          userId: req.auth.id,
+          car: data.car,
+          date: data.date,
+          cost: data.cost,
+          fuelAmount: data.fuelAmount,
+        },
+        { transaction: t }
+      );
+    });
 
     return res.status(200).send(new ResponseModel(true, 'Entry successfully added', newReceipt));
   } catch (error) {
+    console.log(error);
     return res.status(400).send(new ErrorResponseModel(error));
   }
 });
 
 fuelReceiptRoute.get('/getAll', async (req, res) => {
-  return res.status(200).send(new ResponseModel(true, 'Success', fuelReceipts));
+  try {
+    const data = req.body;
+
+    if (req.auth.id == null) {
+      return res.status(400).send(new ErrorResponseModel('Your token is out of date'));
+    }
+
+    const receipts = await db.fuelReceipt.findAll({
+      attributes: { exclude: ['userId'] },
+    });
+
+    return res.status(200).send(new ResponseModel(true, 'All receipts for the user', receipts));
+  } catch (error) {
+    console.log(error);
+    return res.status(400).send(new ErrorResponseModel(error));
+  }
 });
 
 export default fuelReceiptRoute;

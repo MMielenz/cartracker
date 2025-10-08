@@ -5,6 +5,7 @@ WORKDIR /webservice
 COPY . /webservice
 
 RUN npm install
+RUN npm run swagger
 
 EXPOSE 3001
 
