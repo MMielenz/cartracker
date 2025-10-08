@@ -1,5 +1,6 @@
 import { Sequelize } from 'sequelize';
 import User from './models/userSequelize.js';
+import FuelReceipt from './models/fuelReceiptSequelize.js';
 
 // const username = process.env.MARIADB_USERNAME;
 // const password = process.env.MARIADB_PASSWORD;
@@ -15,7 +16,7 @@ const sequelize = new Sequelize(database, username, password, {
   port: 5432,
   dialect: 'postgres',
   ssl: true,
-  logging: false,
+  // logging: false,
   define: {
     timestamps: false,
   },
@@ -31,11 +32,14 @@ db.Sequelize = Sequelize;
 db.sequelize = sequelize;
 
 // // Tables
-// db.projectProposal = ProjectProposal(sequelize, Sequelize);
-// db.attachment = Attachment(sequelize, Sequelize);
 db.user = User(sequelize, Sequelize);
+db.fuelReceipt = FuelReceipt(sequelize, Sequelize);
 // // Relations
-// db.projectProposal.hasMany(db.attachment);
-// db.attachment.belongsTo(db.projectProposal);
+db.user.hasMany(db.fuelReceipt, {
+  foreignKey: 'userId',
+});
+db.fuelReceipt.belongsTo(db.user, {
+  foreignKey: 'userId',
+});
 
 export default db;
