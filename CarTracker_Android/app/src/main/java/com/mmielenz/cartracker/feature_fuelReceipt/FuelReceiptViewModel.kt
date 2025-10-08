@@ -83,7 +83,6 @@ class FuelReceiptViewModel : ViewModel() {
     }
 
     fun addEntry() {
-        val currentList = uiState.value.dataEntrys
         val newEntry = Receipt(
             car = uiState.value.car,
             date = uiState.value.offsetDateTime,
@@ -92,7 +91,6 @@ class FuelReceiptViewModel : ViewModel() {
         )
         postFuelReceipt(newEntry)
         uiState.value = uiState.value.copy(
-            dataEntrys = currentList + newEntry,
             car = "",
             cost = 0.0,
             costInput = "",

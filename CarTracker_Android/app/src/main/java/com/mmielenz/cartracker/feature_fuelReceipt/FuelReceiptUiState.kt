@@ -20,6 +20,4 @@ data class FuelReceiptUiState(
     val fuelAmount: Double = 0.0,
     val fuelAmountInput: String = "",
     val fuelAmountError : String? = null,
-
-    val dataEntrys: List<Receipt> = listOf()
 )

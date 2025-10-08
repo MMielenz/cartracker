@@ -26,12 +26,12 @@ enum class Destination(
         icon = Icons.Default.DirectionsCar,
         contentDescription = "Drive Tracker"
     ),
-//    GRAPHS(
-//        route = "graphs",
-//        label = "Statistiken",
-//        icon = Icons.Default.AutoGraph,
-//        contentDescription = "Graphs"
-//    ),
+    GRAPHS(
+        route = "graphs",
+        label = "Statistiken",
+        icon = Icons.Default.AutoGraph,
+        contentDescription = "Graphs"
+    ),
     SETTINGS(
         route = "settings",
         label = "Einstellungen",
