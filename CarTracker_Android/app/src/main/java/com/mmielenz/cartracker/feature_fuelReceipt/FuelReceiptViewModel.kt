@@ -13,9 +13,6 @@ import com.mmielenz.cartracker.core.util.toOffsetDateTime
 import kotlinx.coroutines.launch
 
 class FuelReceiptViewModel : ViewModel() {
-//class FuelReceiptViewModel(
-//    private val api: ApiService
-//) : ViewModel() {
     var uiState = mutableStateOf(FuelReceiptUiState())
         private set
 

@@ -29,7 +29,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.text.input.KeyboardType
 import com.mmielenz.cartracker.core.ui.components.DatePickerModal
-import com.mmielenz.cartracker.core.ui.components.HeaderLarge
+import com.mmielenz.cartracker.core.ui.components.Header
 import com.mmielenz.cartracker.core.ui.components.InputTextField
 
 @Composable
@@ -47,7 +47,7 @@ fun FuelReceiptScreen(
             .padding(horizontal = 20.dp, vertical = 15.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        HeaderLarge("Tankbelegerfassung")
+        Header("Tankbelegerfassung")
 
         OutlinedTextField(
             value = state.car,

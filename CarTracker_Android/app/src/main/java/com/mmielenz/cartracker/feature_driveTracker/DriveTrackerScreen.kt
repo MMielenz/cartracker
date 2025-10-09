@@ -7,7 +7,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.mmielenz.cartracker.core.ui.components.HeaderLarge
+import com.mmielenz.cartracker.core.ui.components.Header
 
 @Composable
 fun DriveTrackerScreen(
@@ -18,5 +18,5 @@ fun DriveTrackerScreen(
             .fillMaxSize()
             .padding(horizontal = 20.dp, vertical = 15.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)
-    ) { HeaderLarge("Fahrtentracker") }
+    ) { Header("Fahrtentracker") }
 }

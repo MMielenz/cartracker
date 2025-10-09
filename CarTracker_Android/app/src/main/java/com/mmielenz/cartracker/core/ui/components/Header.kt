@@ -14,22 +14,29 @@ import androidx.compose.ui.unit.sp
 
 @SuppressLint("UnusedBoxWithConstraintsScope")
 @Composable
-fun HeaderLarge(
+fun Header(
     text: String,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    large: Boolean = true,
 ) {
     BoxWithConstraints(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 0.dp, vertical = 20.dp),
+            .padding(horizontal = 0.dp, vertical = (if (large) 20.dp else 0.dp)),
         contentAlignment = Alignment.Center
     ) {
         val maxWidth = maxWidth
 
         // z. B. proportional zur Breite
         val calculatedSize = (maxWidth.value / 10).sp // Teiler anpassen!
-        val maxSize = 40.sp  // maximale Größe, die du erlauben willst
-        val minSize = 20.sp  // minimale Größe
+
+        var maxSize = 40.sp  // maximale Größe, die du erlauben willst
+        var minSize = 20.sp  // minimale Größe
+
+        if (!large) {
+            maxSize = 25.sp
+            minSize = 15.sp
+        }
 
         val finalSize = when {
             calculatedSize < minSize -> minSize

@@ -24,7 +24,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.mmielenz.cartracker.core.ui.components.HeaderLarge
+import com.mmielenz.cartracker.core.ui.components.Header
 import com.mmielenz.cartracker.core.ui.components.InputTextField
 import com.mmielenz.cartracker.core.ui.components.LoadingIndicator
 import com.mmielenz.cartracker.core.ui.components.PasswordTextField
@@ -98,7 +98,7 @@ fun AuthenticationScreen(
                         .weight(1f, fill = true), // <- Nimmt allen verbleibenden Platz ein
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
-                    HeaderLarge(state.authenticationText)
+                    Header(state.authenticationText)
 
                     InputTextField(
                         textValue = state.email,

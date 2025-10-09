@@ -13,8 +13,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.mmielenz.cartracker.core.ui.components.HeaderLarge
-import com.mmielenz.cartracker.feature_fuelReceipt.FuelReceiptViewModel
+import com.mmielenz.cartracker.core.ui.components.Header
 import kotlinx.coroutines.flow.collectLatest
 
 @Composable
@@ -37,7 +36,7 @@ fun SettingsScreen(
             }
         }
 
-        HeaderLarge("Einstellungen")
+        Header("Einstellungen")
 
         Text(text = "Hallo ${state.email}!")
 

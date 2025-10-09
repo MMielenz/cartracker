@@ -10,7 +10,7 @@ import retrofit2.http.POST
 
 interface ApiService {
     @GET("fuelReceipt/getAll")
-    suspend fun getReceipts(): ApiResponseList<Receipt>
+    suspend fun getReceipts(): Response<ApiResponseList<Receipt>>
 
     @POST("fuelReceipt/add")
     suspend fun postReceipt(@Body receipt: Receipt): Response<ApiResponseObject<Receipt>>

@@ -3,5 +3,7 @@ package com.mmielenz.cartracker.feature_graphs
 import com.mmielenz.cartracker.core.models.Receipt
 
 data class GraphsUiState(
-    val dataEntrys: List<Receipt> = listOf()
+    val isLoading: Boolean = true,
+
+    val receipts: List<Receipt> = listOf()
 )
