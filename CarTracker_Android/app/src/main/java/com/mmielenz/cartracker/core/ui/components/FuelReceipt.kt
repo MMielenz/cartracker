@@ -1,14 +1,20 @@
 package com.mmielenz.cartracker.core.ui.components
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.mmielenz.cartracker.core.models.Receipt
 import com.mmielenz.cartracker.core.util.formatGerman
 
@@ -17,14 +23,25 @@ fun FuelReceipt(
     receipt: Receipt,
     modifier: Modifier
 ) {
-    Column(modifier = modifier.padding(bottom = 10.dp)) {
-        Row (modifier = modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center,){
-            Text(text= receipt.date.formatGerman())
-            Text(text = receipt.car)
+    val pricePerLiter = if (receipt.fuelAmount == 0.0) 0.0 else receipt.cost / receipt.fuelAmount
+    Column(
+        modifier = modifier
+            .padding(bottom = 10.dp)
+            .clip(shape = RoundedCornerShape(15.dp))
+            .background(MaterialTheme.colorScheme.primary)
+            .padding(all = 15.dp),
+        verticalArrangement = Arrangement.spacedBy(5.dp),
+    ) {
+        Row(modifier = Modifier.fillMaxWidth()) {
+            Text(
+                text = "${receipt.date.formatGerman()} - ${receipt.car}",
+                fontSize = 18.sp,
+                fontWeight = FontWeight.Bold
+            )
         }
-        Row (modifier = modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center,) {
-            Text(text= "${receipt.fuelAmount} Liter")
-            Text(text= "${receipt.cost} Euro")
+
+        Row(modifier = Modifier.fillMaxWidth()) {
+            Text(text = "${receipt.fuelAmount} Liter für ${receipt.cost} Euro (Literpreis: $pricePerLiter)")
         }
     }
 }

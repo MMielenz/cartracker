@@ -69,6 +69,16 @@ class AuthenticationViewModel(application: Application) : AndroidViewModel(appli
                 changeAuthenticationText = initValues.changeAuthenticationText
             )
         }
+        clearPasswords()
+    }
+
+    private fun clearPasswords() {
+        uiState.value = uiState.value.copy(
+            password = "",
+            passwordError = null,
+            password2 = "",
+            password2Error = null,
+        )
     }
 
     fun onAuthenticaion() {
@@ -125,6 +135,7 @@ class AuthenticationViewModel(application: Application) : AndroidViewModel(appli
                 ApiLog("Fehler: ${e.message}")
             } finally {
                 setLoading(false)
+                clearPasswords()
             }
         }
     }

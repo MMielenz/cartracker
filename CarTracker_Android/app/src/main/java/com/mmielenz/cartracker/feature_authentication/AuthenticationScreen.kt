@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.Scaffold
@@ -67,21 +66,19 @@ fun AuthenticationScreen(
             }
         }
     ) { contentPadding ->
-
         Box(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(contentPadding)
         ) {
-
             if (state.isLoading) {
                 LoadingIndicator()
             }
 
+            // Eingabefelder oben
             Column(
                 modifier = modifier
                     .fillMaxSize()
-                    .imePadding() // <- Wichtig: schiebt Inhalte nach oben, wenn Keyboard erscheint
                     .padding(horizontal = 20.dp)
                     .padding(top = 30.dp)
                     .pointerInput(Unit) {
@@ -89,70 +86,56 @@ fun AuthenticationScreen(
                             focusManager.clearFocus()
                         })
                     },
-                verticalArrangement = Arrangement.SpaceBetween
+                verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
+                Header(state.authenticationText)
 
-                // Eingabefelder oben
-                Column(
-                    modifier = Modifier
-                        .weight(1f, fill = true), // <- Nimmt allen verbleibenden Platz ein
-                    verticalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    Header(state.authenticationText)
+                InputTextField(
+                    textValue = state.email,
+                    onValueChange = { viewModel.onEmailChange(it) },
+                    textLabel = "E-Mail",
+                    enabled = !state.isLoading,
+                )
 
-                    InputTextField(
-                        textValue = state.email,
-                        onValueChange = { viewModel.onEmailChange(it) },
-                        textLabel = "E-Mail",
-                        enabled = !state.isLoading,
-                    )
+                PasswordTextField(
+                    textValue = state.password,
+                    onValueChange = { viewModel.onPasswordChange(it) },
+                    textLabel = "Passwort",
+                    enabled = !state.isLoading,
+                    error = state.passwordError
+                )
 
+                if (!state.showLogin) {
                     PasswordTextField(
-                        textValue = state.password,
-                        onValueChange = { viewModel.onPasswordChange(it) },
-                        textLabel = "Passwort",
+                        textValue = state.password2,
+                        onValueChange = { viewModel.onPassword2Change(it) },
+                        textLabel = "Passwort wiederholen",
                         enabled = !state.isLoading,
-                        error = state.passwordError
+                        error = state.password2Error
                     )
-
-                    if (!state.showLogin) {
-                        PasswordTextField(
-                            textValue = state.password2,
-                            onValueChange = { viewModel.onPassword2Change(it) },
-                            textLabel = "Passwort wiederholen",
-                            enabled = !state.isLoading,
-                            error = state.password2Error
-                        )
-                    }
-
-                    TextButton(
-                        onClick = { viewModel.onChangeAuthentication() },
-                        enabled = !state.isLoading
-                    ) {
-                        Text(state.changeAuthenticationText)
-                    }
                 }
 
-                // Button unten
-                Column(
+                TextButton(
+                    onClick = { viewModel.onChangeAuthentication() },
+                    enabled = !state.isLoading
+                ) {
+                    Text(state.changeAuthenticationText)
+                }
+
+                Button(
+                    enabled = viewModel.isAuthButtonEnabled(),
+                    onClick = {
+                        focusManager.clearFocus()
+                        viewModel.onAuthenticaion()
+                    },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(bottom = 20.dp)
+                        .height(60.dp)
                 ) {
-                    Button(
-                        enabled = viewModel.isAuthButtonEnabled(),
-                        onClick = {
-                            focusManager.clearFocus()
-                            viewModel.onAuthenticaion()
-                        },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(60.dp)
-                    ) {
-                        Text(state.authenticationText)
-                    }
+                    Text(state.authenticationText)
                 }
             }
         }
+
     }
 }
