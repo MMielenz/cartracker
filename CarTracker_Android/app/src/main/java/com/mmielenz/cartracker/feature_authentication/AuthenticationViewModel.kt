@@ -133,6 +133,7 @@ class AuthenticationViewModel(application: Application) : AndroidViewModel(appli
                 }
             } catch (e: Exception) {
                 ApiLog("Fehler: ${e.message}")
+                _errorEvent.emit("Keine Verbindung zum Server")
             } finally {
                 setLoading(false)
                 clearPasswords()
