@@ -79,6 +79,19 @@ class FuelReceiptViewModel : ViewModel() {
         }
     }
 
+    fun onKilometersChange(newValue: String) {
+        val kilometersInt = newValue.toIntOrNull()
+        if ((newValue.isEmpty() || newValue.matches(numberRegex)) && kilometersInt != null) {
+            uiState.value = uiState.value.copy(
+                kilometersInput = newValue, kilometers = kilometersInt, kilometersError = null
+            )
+        } else {
+            uiState.value = uiState.value.copy(
+                kilometersInput = newValue, kilometers = 0, kilometersError = "Ungültige Eingabe"
+            )
+        }
+    }
+
     fun addEntry() {
         val newEntry = Receipt(
             car = uiState.value.car,

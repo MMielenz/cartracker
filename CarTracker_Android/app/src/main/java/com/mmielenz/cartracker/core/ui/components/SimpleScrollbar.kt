@@ -22,6 +22,7 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.mmielenz.cartracker.core.ui.theme.LightGray
 
 
 @SuppressLint("FrequentlyChangingValue")
@@ -29,7 +30,7 @@ import androidx.compose.ui.unit.dp
 fun SimpleScrollbar(
     listState: LazyListState,
     modifier: Modifier = Modifier,
-    scrollbarColor: Color = Color.Gray.copy(alpha = 0.6f),
+    scrollbarColor: Color = MaterialTheme.colorScheme.onSurface,
     scrollbarMinHeight: Dp = 24.dp,
     scrollbarCornerRadius: Dp = 4.dp
 ) {
@@ -39,7 +40,7 @@ fun SimpleScrollbar(
     Box(
         modifier = modifier
             .clip(RoundedCornerShape(scrollbarCornerRadius))
-            .background(MaterialTheme.colorScheme.surface)
+            .background(LightGray)
             .onGloballyPositioned { coordinates ->
                 containerHeightPx = coordinates.size.height.toFloat()
             }

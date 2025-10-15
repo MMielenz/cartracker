@@ -1,8 +1,6 @@
 package com.mmielenz.cartracker.feature_fuelReceipt
 
-import com.mmielenz.cartracker.core.models.Receipt
 import com.mmielenz.cartracker.core.util.formatGerman
-import com.mmielenz.cartracker.core.util.formatIso
 import com.mmielenz.cartracker.core.util.toOffsetDateTime
 import java.time.OffsetDateTime
 
@@ -20,4 +18,8 @@ data class FuelReceiptUiState(
     val fuelAmount: Double = 0.0,
     val fuelAmountInput: String = "",
     val fuelAmountError : String? = null,
+
+    val kilometers: Int = 0,
+    val kilometersInput: String = "",
+    val kilometersError : String? = null,
 )
