@@ -7,6 +7,9 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.intl.Locale
+import androidx.compose.ui.text.intl.LocaleList
+import java.util.Locale as JavaLocale
 
 @Composable
 fun InputTextField(
@@ -17,13 +20,18 @@ fun InputTextField(
     error: String? = null,
     enabled: Boolean = true
 ) {
+    val javaLocale = JavaLocale.getDefault()
+    val localeTag = javaLocale.toLanguageTag() // z.B. "de-DE" oder "en-US"
+    val composeLocale = Locale(localeTag)
+    val localeList = LocaleList(composeLocale)
+
     OutlinedTextField(
         value = textValue,
         onValueChange = { onValueChange(it) },
         modifier = Modifier.fillMaxWidth(),
         singleLine = true,
         label = { Text(textLabel) },
-        keyboardOptions = keyboardOptions,
+        keyboardOptions = keyboardOptions.copy(hintLocales = localeList),
         isError = error != null,
         enabled = enabled
     )
