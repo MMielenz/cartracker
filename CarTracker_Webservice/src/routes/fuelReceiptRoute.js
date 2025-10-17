@@ -25,11 +25,13 @@ fuelReceiptRoute.post('/add', async (req, res) => {
           date: data.date,
           cost: data.cost,
           fuelAmount: data.fuelAmount,
+          kilometerReading: data.kilometerReading,
+          hasRefueledFully: data.hasRefueledFully,
         },
         { transaction: t }
       );
     });
-
+    console.log(newReceipt);
     return res.status(200).send(new ResponseModel(true, 'Entry successfully added', newReceipt));
   } catch (error) {
     console.log(error);
