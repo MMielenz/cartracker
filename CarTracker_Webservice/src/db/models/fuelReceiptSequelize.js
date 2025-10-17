@@ -24,6 +24,14 @@ export default (sequelize, Sequelize) => {
         type: Sequelize.FLOAT,
         allowNull: false,
       },
+      kilometerReading: {
+        type: Sequelize.INTEGER,
+        allowNull: false,
+      },
+      hasRefueledFully: {
+        type: Sequelize.BOOLEAN,
+        allowNull: false,
+      },
     },
     {
       freezeTableName: true,
