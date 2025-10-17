@@ -92,12 +92,20 @@ class FuelReceiptViewModel : ViewModel() {
         }
     }
 
+    fun onHasRefueledFully(newVale: Boolean) {
+        uiState.value = uiState.value.copy(
+            hasRefueledFully = newVale
+        )
+    }
+
     fun addEntry() {
         val newEntry = Receipt(
             car = uiState.value.car,
             date = uiState.value.offsetDateTime,
             cost = uiState.value.cost,
-            fuelAmount = uiState.value.fuelAmount
+            fuelAmount = uiState.value.fuelAmount,
+            kilometerReading = uiState.value.kilometers,
+            hasRefueledFully = uiState.value.hasRefueledFully,
         )
         postFuelReceipt(newEntry)
         uiState.value = uiState.value.copy(

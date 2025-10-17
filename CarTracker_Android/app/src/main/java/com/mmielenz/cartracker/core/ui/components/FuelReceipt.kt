@@ -13,10 +13,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.mmielenz.cartracker.core.models.Receipt
+import com.mmielenz.cartracker.core.ui.theme.FullyRefueldColor
 import com.mmielenz.cartracker.core.util.formatGerman
+import java.util.Locale
+
 
 @Composable
 fun FuelReceipt(
@@ -24,6 +29,9 @@ fun FuelReceipt(
     modifier: Modifier
 ) {
     val pricePerLiter = if (receipt.fuelAmount == 0.0) 0.0 else receipt.cost / receipt.fuelAmount
+    val formattedPricePerLiter = String.format(Locale.GERMANY, "%.3f", pricePerLiter)
+    val fullyRefueledText = if (receipt.hasRefueledFully) "- Vollgetankt" else ""
+
     Column(
         modifier = modifier
             .padding(bottom = 10.dp)
@@ -36,12 +44,30 @@ fun FuelReceipt(
             Text(
                 text = "${receipt.date.formatGerman()} - ${receipt.car}",
                 fontSize = 18.sp,
-                fontWeight = FontWeight.Bold
+                fontWeight = FontWeight.Bold,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
             )
+
+            if (receipt.hasRefueledFully) {
+                Text(
+                    text = "Vollgetankt",
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = FullyRefueldColor,
+                    modifier = Modifier.weight(1f)
+                        .padding(start = 8.dp),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    textAlign = TextAlign.End,
+                )
+            }
         }
 
         Row(modifier = Modifier.fillMaxWidth()) {
-            Text(text = "${receipt.fuelAmount} Liter für ${receipt.cost} Euro (Literpreis: $pricePerLiter)")
+            Text(text = "${receipt.fuelAmount} Liter für ${receipt.cost} Euro")
         }
+
+        Text(text = "$formattedPricePerLiter Euro pro Liter")
     }
 }

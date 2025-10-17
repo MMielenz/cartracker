@@ -12,6 +12,8 @@ val White = Color(red = 255, green = 255, blue = 255, alpha = 255)
 val White2 = Color(red = 227, green = 227, blue = 227, alpha = 255)
 val LightBlue = Color(red = 32, green = 145, blue = 234, alpha = 255)
 
+val FullyRefueldColor = Color(red = 3, green = 236, blue = 37, alpha = 255)
+
 val DarkColors = darkColorScheme(
     primary = LightBlue,            // Buttons, aktive Elemente
     onPrimary = White,              // Text auf Buttons

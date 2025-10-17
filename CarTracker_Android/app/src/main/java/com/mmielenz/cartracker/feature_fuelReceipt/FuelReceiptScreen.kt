@@ -31,6 +31,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.mmielenz.cartracker.core.ui.components.DatePickerModal
 import com.mmielenz.cartracker.core.ui.components.Header
 import com.mmielenz.cartracker.core.ui.components.InputTextField
+import com.mmielenz.cartracker.core.ui.components.SimpleCheckbox
 
 @Composable
 fun FuelReceiptScreen(
@@ -135,6 +136,11 @@ fun FuelReceiptScreen(
             error = state.kilometersError
         )
 
+        SimpleCheckbox(
+            text = "Vollgetankt:",
+            checked = state.hasRefueledFully,
+            onCheckedChange = { viewModel.onHasRefueledFully(it) },
+        )
 
         Button(
             onClick = {
@@ -143,7 +149,8 @@ fun FuelReceiptScreen(
             },
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 0.dp, vertical = 15.dp)
+//                .padding(horizontal = 0.dp, vertical = 15.dp)
+                .padding(top = 20.dp)
                 .height(60.dp),
             enabled = state.costError == null && state.fuelAmountError == null
         ) {

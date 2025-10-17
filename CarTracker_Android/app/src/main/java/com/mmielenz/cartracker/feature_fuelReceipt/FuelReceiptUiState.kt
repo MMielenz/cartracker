@@ -22,4 +22,6 @@ data class FuelReceiptUiState(
     val kilometers: Int = 0,
     val kilometersInput: String = "",
     val kilometersError : String? = null,
+
+    val hasRefueledFully: Boolean = false,
 )

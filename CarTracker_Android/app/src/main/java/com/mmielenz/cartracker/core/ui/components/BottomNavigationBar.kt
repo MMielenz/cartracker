@@ -58,7 +58,7 @@ fun BottomNavigationBar(
                                 selected = selectedIndex == index,
                                 onClick = {
                                     val now = System.currentTimeMillis()
-                                    if (now - lastClickTime > cooldown) {
+                                    if (now - lastClickTime > cooldown && destination.route != currentRoute) {
                                         lastClickTime = now
                                         navController.navigate(route = destination.route)
                                         {

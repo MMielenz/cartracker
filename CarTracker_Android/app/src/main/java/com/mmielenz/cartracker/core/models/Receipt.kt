@@ -9,5 +9,7 @@ data class Receipt(
     val car: String,
     val date: OffsetDateTime,
     val cost: Double,
-    val fuelAmount: Double
+    val fuelAmount: Double,
+    val kilometerReading: Int,
+    val hasRefueledFully: Boolean
 )
