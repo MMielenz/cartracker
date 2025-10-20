@@ -20,6 +20,7 @@ import androidx.compose.ui.unit.sp
 import com.mmielenz.cartracker.core.models.Receipt
 import com.mmielenz.cartracker.core.ui.theme.FullyRefueldColor
 import com.mmielenz.cartracker.core.util.formatGerman
+import com.mmielenz.cartracker.core.util.toStringLocale
 import java.util.Locale
 
 
@@ -29,8 +30,7 @@ fun FuelReceipt(
     modifier: Modifier
 ) {
     val pricePerLiter = if (receipt.fuelAmount == 0.0) 0.0 else receipt.cost / receipt.fuelAmount
-    val formattedPricePerLiter = String.format(Locale.GERMANY, "%.3f", pricePerLiter)
-    val fullyRefueledText = if (receipt.hasRefueledFully) "- Vollgetankt" else ""
+    val formattedPricePerLiter = String.format(Locale.getDefault(), "%.3f", pricePerLiter)
 
     Column(
         modifier = modifier
@@ -65,7 +65,7 @@ fun FuelReceipt(
         }
 
         Row(modifier = Modifier.fillMaxWidth()) {
-            Text(text = "${receipt.fuelAmount} Liter für ${receipt.cost} Euro")
+            Text(text = "${receipt.fuelAmount.toStringLocale()} Liter für ${receipt.cost.toStringLocale()} Euro")
         }
 
         Text(text = "$formattedPricePerLiter Euro pro Liter")

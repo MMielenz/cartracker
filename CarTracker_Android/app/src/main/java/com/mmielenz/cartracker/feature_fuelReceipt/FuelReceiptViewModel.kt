@@ -9,14 +9,16 @@ import com.mmielenz.cartracker.core.models.Receipt
 import com.mmielenz.cartracker.core.network.RetrofitClient
 import com.mmielenz.cartracker.core.util.ApiLog
 import com.mmielenz.cartracker.core.util.formatGerman
+import com.mmielenz.cartracker.core.util.toDoubleLocale
 import com.mmielenz.cartracker.core.util.toOffsetDateTime
+import com.mmielenz.cartracker.core.util.toStringLocale
 import kotlinx.coroutines.launch
 
 class FuelReceiptViewModel : ViewModel() {
     var uiState = mutableStateOf(FuelReceiptUiState())
         private set
 
-    private val numberRegex = Regex("^\\d*(?:[.,]\\d{1,2})?$")
+    private val numberRegex = Regex("^\\d*[.,]?\\d{0,2}\$")
 
     private fun setDateUiState(newDate: Long?) {
         val offsetDateTime = newDate.toOffsetDateTime()
@@ -40,7 +42,6 @@ class FuelReceiptViewModel : ViewModel() {
         }
     }
 
-
     fun onCarChange(newValue: String) {
         if (newValue.length <= 100) {
             uiState.value = uiState.value.copy(
@@ -54,32 +55,48 @@ class FuelReceiptViewModel : ViewModel() {
     }
 
     fun onCostChange(newValue: String) {
-        val costDouble = newValue.toDoubleOrNull()
-        if ((newValue.isEmpty() || newValue.matches(numberRegex)) && costDouble != null) {
+        if (newValue.length > 6) return
+        val costDouble = newValue.toDoubleLocale()
+        println(costDouble)
+        val validInput = newValue.isEmpty() || newValue.matches(numberRegex)
+
+        if (validInput && costDouble != null) {
             uiState.value = uiState.value.copy(
-                costInput = newValue, cost = costDouble, costError = null
+                costInput = newValue.toStringLocale(),
+                cost = costDouble,
+                costError = null
             )
         } else {
             uiState.value = uiState.value.copy(
-                costInput = newValue, cost = 0.0, costError = "Ungültige Eingabe"
+                costInput = newValue,
+                cost = 0.0,
+                costError = "Ungültige Eingabe"
             )
         }
     }
 
     fun onFuelAmountChange(newValue: String) {
-        val fuelAmountDouble = newValue.toDoubleOrNull()
-        if ((newValue.isEmpty() || newValue.matches(numberRegex)) && fuelAmountDouble != null) {
+        if (newValue.length > 6) return
+        val fuelAmountDouble = newValue.toDoubleLocale()
+        val validInput = newValue.isEmpty() || newValue.matches(numberRegex)
+
+        if (validInput && fuelAmountDouble != null) {
             uiState.value = uiState.value.copy(
-                fuelAmountInput = newValue, fuelAmount = fuelAmountDouble, fuelAmountError = null
+                fuelAmountInput = newValue.toStringLocale(),
+                fuelAmount = fuelAmountDouble,
+                fuelAmountError = null
             )
         } else {
             uiState.value = uiState.value.copy(
-                fuelAmountInput = newValue, fuelAmount = 0.0, fuelAmountError = "Ungültige Eingabe"
+                fuelAmountInput = newValue,
+                fuelAmount = 0.0,
+                fuelAmountError = "Ungültige Eingabe"
             )
         }
     }
 
     fun onKilometersChange(newValue: String) {
+        if (newValue.length > 7) return
         val kilometersInt = newValue.toIntOrNull()
         if ((newValue.isEmpty() || newValue.matches(numberRegex)) && kilometersInt != null) {
             uiState.value = uiState.value.copy(
@@ -113,7 +130,10 @@ class FuelReceiptViewModel : ViewModel() {
             cost = 0.0,
             costInput = "",
             fuelAmount = 0.0,
-            fuelAmountInput = ""
+            fuelAmountInput = "",
+            kilometers = 0,
+            kilometersInput = "",
+            hasRefueledFully = false
         )
         setDateUiState(System.currentTimeMillis())
     }

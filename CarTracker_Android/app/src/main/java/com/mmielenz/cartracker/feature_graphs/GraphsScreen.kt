@@ -1,7 +1,6 @@
 package com.mmielenz.cartracker.feature_graphs
 
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -41,8 +40,7 @@ fun GraphsScreen(
 
 
     Box(
-        modifier = Modifier
-            .fillMaxSize()
+        modifier = Modifier.fillMaxSize()
     ) {
 
         if (state.isLoading) {
@@ -66,12 +64,10 @@ fun GraphsScreen(
                 {
                     FuelReceiptsPage(state.receipts)
                 },
-                { FuelReceiptsPage(listOf()) },
+//                { FuelReceiptsPage(listOf()) },
             )
             val pagerState = rememberPagerState(
-                pageCount =
-                    { pages.size }
-            )
+                pageCount = { pages.size })
 
             HorizontalPager(
                 state = pagerState,
@@ -97,7 +93,7 @@ fun GraphsScreen(
                         modifier = Modifier
                             .padding(2.dp)
                             .clip(shape = RoundedCornerShape(4.dp))
-                            .background(color)
+//                            .background(color)
                             .height(5.dp)
                             .width(40.dp)
 //                            .size(16.dp)
