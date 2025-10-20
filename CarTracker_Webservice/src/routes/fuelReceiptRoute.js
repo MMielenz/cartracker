@@ -49,6 +49,7 @@ fuelReceiptRoute.get('/getAll', async (req, res) => {
 
     const receipts = await db.fuelReceipt.findAll({
       attributes: { exclude: ['userId'] },
+      where: { userId: req.auth.id },
     });
 
     return res.status(200).send(new ResponseModel(true, 'All receipts for the user', receipts));
