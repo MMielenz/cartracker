@@ -19,7 +19,7 @@ const swaggerOptions = {
           bearerFormat: 'JWT',
         },
         value:
-          'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFueSIsImlhdCI6MTc1OTc1OTU5MCwiZXhwIjoxNzYwMzY0MzkwfQ.ty_ce9379MLP0zCD5BJM-lVyyUBDUmMsgyoum2MgUFw',
+          'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJ0ZXN0QGdtYWlsLmNvbSIsImlhdCI6MTc2MTAzMTc5MiwiZXhwIjoxNzYxNjM2NTkyfQ.KxmY--ihcyN3L56mCOgkqc4H5ts1m04p1DOTJm-LFkQ',
       },
     },
   },
@@ -34,7 +34,7 @@ const options = {
 const app = express();
 app.use(
   cors({
-    origin: true, // erlaubt alle Origins dynamisch
+    origin: true, // allows all Origins
     credentials: true,
   })
 );

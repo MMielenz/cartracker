@@ -5,8 +5,6 @@ import db from '../db/db.js';
 
 const fuelReceiptRoute = express.Router();
 
-const fuelReceipts = [];
-
 fuelReceiptRoute.post('/add', async (req, res) => {
   try {
     const data = req.body;
@@ -50,6 +48,7 @@ fuelReceiptRoute.get('/getAll', async (req, res) => {
     const receipts = await db.fuelReceipt.findAll({
       attributes: { exclude: ['userId'] },
       where: { userId: req.auth.id },
+      order: [['date', 'DESC']],
     });
 
     return res.status(200).send(new ResponseModel(true, 'All receipts for the user', receipts));
