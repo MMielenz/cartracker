@@ -29,9 +29,6 @@ const doc = {
 const outputFile = './swagger-output.json';
 const routes = ['../app.js'];
 
-// swaggerAutogen()(outputFile, routes, doc).then(async () => {
-//   await import('../app.js');
-// });
 swaggerAutogen()(outputFile, routes, doc)
   .then(() => {
     console.log('Swagger-Dokumentation erfolgreich generiert.');
