@@ -33,9 +33,9 @@ fun BottomNavigationBar(
 
     val destinationsInBar = Destination.entries.filter { it.showInBottomBar }
 
-    // Wähle den Index basierend auf der aktuellen Route
+    // get Index of current route
     val selectedIndex = destinationsInBar.indexOfFirst { it.route == currentRoute }
-        .takeIf { it >= 0 } ?: 0  // Fallback auf 0 falls Route nicht gefunden
+        .takeIf { it >= 0 } ?: 0
 
 
     var lastClickTime by remember { mutableLongStateOf(0L) }

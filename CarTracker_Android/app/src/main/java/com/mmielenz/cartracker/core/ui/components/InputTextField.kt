@@ -21,7 +21,7 @@ fun InputTextField(
     enabled: Boolean = true
 ) {
     val javaLocale = JavaLocale.getDefault()
-    val localeTag = javaLocale.toLanguageTag() // z.B. "de-DE" oder "en-US"
+    val localeTag = javaLocale.toLanguageTag() // for example: "de-DE" or "en-US"
     val composeLocale = Locale(localeTag)
     val localeList = LocaleList(composeLocale)
 

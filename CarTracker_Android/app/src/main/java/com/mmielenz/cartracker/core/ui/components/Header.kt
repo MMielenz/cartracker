@@ -27,7 +27,6 @@ fun Header(
     ) {
         val maxWidth = maxWidth
 
-        // z. B. proportional zur Breite
         val calculatedSize = (maxWidth.value / 10).sp // Teiler anpassen!
 
         var maxSize = 40.sp  // maximale Größe, die du erlauben willst

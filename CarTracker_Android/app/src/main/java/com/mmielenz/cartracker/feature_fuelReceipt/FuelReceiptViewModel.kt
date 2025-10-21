@@ -18,7 +18,7 @@ class FuelReceiptViewModel : ViewModel() {
     var uiState = mutableStateOf(FuelReceiptUiState())
         private set
 
-    private val numberRegex = Regex("^\\d*[.,]?\\d{0,2}\$")
+    private val numberRegex = Regex("^\\d+(?:[.,]\\d{1,2})?$")
 
     private fun setDateUiState(newDate: Long?) {
         val offsetDateTime = newDate.toOffsetDateTime()
@@ -31,7 +31,7 @@ class FuelReceiptViewModel : ViewModel() {
     }
 
     private fun postFuelReceipt(receipt: Receipt) {
-        Log.d("Api", "halloWelt")
+        Log.d("Api", "Start Post Fuel Receipt")
         viewModelScope.launch {
             try {
                 val response = RetrofitClient.apiService.postReceipt(receipt)
@@ -43,7 +43,7 @@ class FuelReceiptViewModel : ViewModel() {
     }
 
     fun onCarChange(newValue: String) {
-        if (newValue.length <= 100) {
+        if (newValue.length <= 40) {
             uiState.value = uiState.value.copy(
                 car = newValue
             )
@@ -58,7 +58,7 @@ class FuelReceiptViewModel : ViewModel() {
         if (newValue.length > 6) return
         val costDouble = newValue.toDoubleLocale()
         println(costDouble)
-        val validInput = newValue.isEmpty() || newValue.matches(numberRegex)
+        val validInput = newValue.isEmpty() || newValue.toStringLocale().matches(numberRegex)
 
         if (validInput && costDouble != null) {
             uiState.value = uiState.value.copy(
@@ -68,7 +68,7 @@ class FuelReceiptViewModel : ViewModel() {
             )
         } else {
             uiState.value = uiState.value.copy(
-                costInput = newValue,
+                costInput = newValue.toStringLocale(),
                 cost = 0.0,
                 costError = "Ungültige Eingabe"
             )

@@ -13,7 +13,6 @@ import java.time.OffsetDateTime
 object RetrofitClient {
     private lateinit var authManager: AuthManager
 
-    // Initialisierung mit Context, um AuthManager zu instanziieren
     fun init(context: Context) {
         authManager = AuthManager(context)
     }
@@ -33,7 +32,7 @@ object RetrofitClient {
             .build()
 
         Retrofit.Builder()
-            .baseUrl("https://10.0.146.53:3001/carTracker/") // Wichtig: mit abschließendem '/'
+            .baseUrl("https://10.0.146.53:3001/carTracker/")
             .addConverterFactory(GsonConverterFactory.create(gson))
             .client(okHttpClient)
             .build()
