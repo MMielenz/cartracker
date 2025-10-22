@@ -44,7 +44,6 @@ authRoute.post('/login', async (req, res) => {
     });
 
     if (result == null) {
-      console.log('kacke');
       return res.status(401).send(new ErrorResponseModel('User was not found'));
     }
 
