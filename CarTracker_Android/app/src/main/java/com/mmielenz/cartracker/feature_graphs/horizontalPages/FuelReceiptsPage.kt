@@ -37,7 +37,6 @@ fun FuelReceiptsPage(
                 }
             }
 
-            // Unsere einfache Scrollbar
             SimpleScrollbar(
                 listState = listState,
                 modifier = Modifier
