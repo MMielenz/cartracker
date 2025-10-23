@@ -31,14 +31,23 @@ const db = {};
 db.Sequelize = Sequelize;
 db.sequelize = sequelize;
 
-// // Tables
+// Tables
 db.user = User(sequelize, Sequelize);
 db.fuelReceipt = FuelReceipt(sequelize, Sequelize);
-// // Relations
+db.car = Car(sequelize, Sequelize);
+// Relations
+// user - fuelReceipt
 db.user.hasMany(db.fuelReceipt, {
   foreignKey: 'userId',
 });
 db.fuelReceipt.belongsTo(db.user, {
+  foreignKey: 'userId',
+});
+// user - car
+db.user.hasMany(db.car, {
+  foreignKey: 'userId',
+});
+db.car.belongsTo(db.user, {
   foreignKey: 'userId',
 });
 
