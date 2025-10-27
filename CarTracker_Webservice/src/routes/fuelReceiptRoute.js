@@ -47,7 +47,10 @@ fuelReceiptRoute.get('/getAll', async (req, res) => {
     }
 
     const receipts = await db.fuelReceipt.findAll({
-      include: db.car,
+      include: {
+        model: db.car,
+        attributes: { exclude: ['userId'] },
+      },
       attributes: { exclude: ['userId', 'carId'] },
       where: { userId: req.auth.id },
       order: [['date', 'DESC']],
