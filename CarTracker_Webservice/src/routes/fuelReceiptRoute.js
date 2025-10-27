@@ -17,14 +17,17 @@ fuelReceiptRoute.post('/add', async (req, res) => {
     const result = await db.sequelize.transaction(async (t) => {
       newReceipt = await db.fuelReceipt.create(
         {
+          // pk
           id: data.id,
-          userId: req.auth.id,
-          car: data.car,
+          // values
           date: data.date,
           cost: data.cost,
           fuelAmount: data.fuelAmount,
           kilometerReading: data.kilometerReading,
           hasRefueledFully: data.hasRefueledFully,
+          // foreignKeys
+          userId: req.auth.id,
+          carId: data.carId,
         },
         { transaction: t }
       );
@@ -39,14 +42,16 @@ fuelReceiptRoute.post('/add', async (req, res) => {
 
 fuelReceiptRoute.get('/getAll', async (req, res) => {
   try {
-    const data = req.body;
-
     if (req.auth.id == null) {
       return res.status(400).send(new ErrorResponseModel('Your token is out of date'));
     }
 
     const receipts = await db.fuelReceipt.findAll({
-      attributes: { exclude: ['userId'] },
+      include: {
+        model: db.car,
+        attributes: { exclude: ['userId'] },
+      },
+      attributes: { exclude: ['userId', 'carId'] },
       where: { userId: req.auth.id },
       order: [['date', 'DESC']],
     });
