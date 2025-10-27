@@ -1,11 +1,15 @@
 package com.mmielenz.cartracker.feature_fuelReceipt
 
+import com.mmielenz.cartracker.core.models.Car
 import com.mmielenz.cartracker.core.util.formatGerman
 import com.mmielenz.cartracker.core.util.toOffsetDateTime
 import java.time.OffsetDateTime
 
 data class FuelReceiptUiState(
-    val car : String = "",
+    val isLoading: Boolean = true,
+
+    val car : Car? = null,
+    val cars: List<Car> = listOf(),
 
     val selectedDate: Long? = System.currentTimeMillis(),
     val offsetDateTime: OffsetDateTime = selectedDate.toOffsetDateTime(),

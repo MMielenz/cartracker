@@ -1,5 +1,6 @@
 package com.mmielenz.cartracker.core.network
 
+import com.mmielenz.cartracker.core.models.Car
 import com.mmielenz.cartracker.core.models.Jwt
 import com.mmielenz.cartracker.core.models.Receipt
 import com.mmielenz.cartracker.core.models.UserCredentials
@@ -14,6 +15,12 @@ interface ApiService {
 
     @POST("fuelReceipt/add")
     suspend fun postReceipt(@Body receipt: Receipt): Response<ApiResponseObject<Receipt>>
+
+    @GET("car/getAll")
+    suspend fun getCars(): Response<ApiResponseList<Car>>
+
+    @POST("car/add")
+    suspend fun postCar(@Body car: Car): Response<ApiResponseObject<Car>>
 
 
     @POST("auth/register")

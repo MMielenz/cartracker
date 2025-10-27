@@ -5,6 +5,7 @@ import android.util.Log
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.mmielenz.cartracker.core.models.Car
 import com.mmielenz.cartracker.core.models.Receipt
 import com.mmielenz.cartracker.core.network.RetrofitClient
 import com.mmielenz.cartracker.core.util.ApiLog
@@ -19,6 +20,10 @@ class FuelReceiptViewModel : ViewModel() {
         private set
 
     private val numberRegex = Regex("^\\d+(?:[.,]\\d{1,2})?$")
+
+    private fun setLoading(loading: Boolean) {
+        uiState.value = uiState.value.copy(isLoading = loading)
+    }
 
     private fun setDateUiState(newDate: Long?) {
         val offsetDateTime = newDate.toOffsetDateTime()
@@ -42,12 +47,10 @@ class FuelReceiptViewModel : ViewModel() {
         }
     }
 
-    fun onCarChange(newValue: String) {
-        if (newValue.length <= 40) {
+    fun onCarChange(newValue: Car?) {
             uiState.value = uiState.value.copy(
                 car = newValue
             )
-        }
     }
 
     fun onDateSelected(newDate: Long?) {
@@ -117,7 +120,8 @@ class FuelReceiptViewModel : ViewModel() {
 
     fun addEntry() {
         val newEntry = Receipt(
-            car = uiState.value.car,
+            carId = uiState.value.car?.id,
+            Car = null,
             date = uiState.value.offsetDateTime,
             cost = uiState.value.cost,
             fuelAmount = uiState.value.fuelAmount,
@@ -126,7 +130,6 @@ class FuelReceiptViewModel : ViewModel() {
         )
         postFuelReceipt(newEntry)
         uiState.value = uiState.value.copy(
-            car = "",
             cost = 0.0,
             costInput = "",
             fuelAmount = 0.0,
@@ -136,5 +139,27 @@ class FuelReceiptViewModel : ViewModel() {
             hasRefueledFully = false
         )
         setDateUiState(System.currentTimeMillis())
+    }
+
+    fun loadData() {
+        viewModelScope.launch {
+            try {
+                val response = RetrofitClient.apiService.getCars()
+                var cars: List<Car> = listOf();
+                if (response.isSuccessful) {
+                    cars = response.body()?.data!!
+                }
+                println(response)
+
+                uiState.value = uiState.value.copy(
+                    cars = cars,
+                    car = if (cars.isNotEmpty()) cars[0] else null
+                )
+            } catch (e: Exception) {
+                ApiLog("Fehler: ${e.message}")
+            } finally {
+                setLoading(false)
+            }
+        }
     }
 }

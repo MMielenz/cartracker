@@ -7,7 +7,6 @@ import androidx.lifecycle.viewModelScope
 import com.mmielenz.cartracker.core.models.Receipt
 import com.mmielenz.cartracker.core.network.RetrofitClient
 import com.mmielenz.cartracker.core.util.ApiLog
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 class GraphsViewModel : ViewModel() {
@@ -28,6 +27,7 @@ class GraphsViewModel : ViewModel() {
                     receipts = response.body()?.data!!
                 }
 
+                println(receipts[0])
                 uiState.value = uiState.value.copy(
                     receipts = receipts
                 )
@@ -37,7 +37,5 @@ class GraphsViewModel : ViewModel() {
                 setLoading(false)
             }
         }
-
-
     }
 }

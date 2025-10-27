@@ -6,10 +6,11 @@ import java.util.UUID
 
 data class Receipt(
     val id: UUID = UUID.randomUUID(),
-    val car: String,
     val date: OffsetDateTime,
     val cost: Double,
     val fuelAmount: Double,
     val kilometerReading: Int,
-    val hasRefueledFully: Boolean
+    val hasRefueledFully: Boolean,
+    val carId: UUID?,
+    val Car: Car?
 )

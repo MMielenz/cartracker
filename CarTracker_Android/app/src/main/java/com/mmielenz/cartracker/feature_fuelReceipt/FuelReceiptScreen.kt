@@ -4,6 +4,7 @@ package com.mmielenz.cartracker.feature_fuelReceipt
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.PressInteraction
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -28,9 +29,11 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.mmielenz.cartracker.core.ui.components.ChoiceBox
 import com.mmielenz.cartracker.core.ui.components.DatePickerModal
 import com.mmielenz.cartracker.core.ui.components.Header
 import com.mmielenz.cartracker.core.ui.components.InputTextField
+import com.mmielenz.cartracker.core.ui.components.LoadingIndicator
 import com.mmielenz.cartracker.core.ui.components.SimpleCheckbox
 
 @Composable
@@ -42,119 +45,116 @@ fun FuelReceiptScreen(
     val focusManager = LocalFocusManager.current
     var showDatePicker by remember { mutableStateOf(false) }
 
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-            .padding(horizontal = 20.dp, vertical = 15.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp)
-    ) {
-        Header("Tankbelegerfassung")
+    LaunchedEffect(Unit) {
+        viewModel.loadData()
+    }
 
-        OutlinedTextField(
-            value = state.car,
-            onValueChange = { viewModel.onCarChange(it) },
-            modifier = Modifier
-                .fillMaxWidth(),
-            label = { Text("Auto") },
-//            readOnly = true,
-            singleLine = true,
-            enabled = true, // wichtig: damit es klickbar wirkt
-            trailingIcon = {
-                Icon(
-                    imageVector = Icons.Default.DirectionsCar,
-                    contentDescription = "Datum auswählen"
-                )
-            },
-//            // Klick abfangen
-//            interactionSource = remember { MutableInteractionSource() }.also { source ->
-//                LaunchedEffect(source) {
-//                    source.interactions.collect { interaction ->
-//                        if (interaction is PressInteraction.Release) {
-//                            showDatePicker = true
-//                        }
-//                    }
-//                }
-//            }
-        )
+    Box(modifier = Modifier.fillMaxSize()) {
+        if (state.isLoading) {
+            LoadingIndicator()
+        }
 
-        OutlinedTextField(
-            value = state.formatted,
-            onValueChange = { },
-            modifier = Modifier
-                .fillMaxWidth(),
-            label = { Text("Datum") },
-            readOnly = true,
-            enabled = true, // wichtig: damit es klickbar wirkt
-            trailingIcon = {
-                Icon(
-                    imageVector = Icons.Default.DateRange,
-                    contentDescription = "Datum auswählen"
-                )
-            },
-            // Klick abfangen
-            interactionSource = remember { MutableInteractionSource() }.also { source ->
-                LaunchedEffect(source) {
-                    source.interactions.collect { interaction ->
-                        if (interaction is PressInteraction.Release) {
-                            showDatePicker = true
+
+        Column(
+            modifier = modifier
+                .fillMaxSize()
+                .padding(horizontal = 20.dp, vertical = 15.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            Header("Tankbelegerfassung")
+
+
+            ChoiceBox(
+                value = state.car,
+                items = state.cars,
+                onAction = { viewModel.onCarChange(it) },
+                labelText = "Auto",
+                icon = Icons.Default.DirectionsCar,
+                iconDescription = "Auto auswählen"
+            )
+
+
+            OutlinedTextField(
+                value = state.formatted,
+                onValueChange = { },
+                modifier = Modifier
+                    .fillMaxWidth(),
+                label = { Text("Datum") },
+                readOnly = true,
+                enabled = true, // wichtig: damit es klickbar wirkt
+                trailingIcon = {
+                    Icon(
+                        imageVector = Icons.Default.DateRange,
+                        contentDescription = "Datum auswählen"
+                    )
+                },
+                // Klick abfangen
+                interactionSource = remember { MutableInteractionSource() }.also { source ->
+                    LaunchedEffect(source) {
+                        source.interactions.collect { interaction ->
+                            if (interaction is PressInteraction.Release) {
+                                showDatePicker = true
+                            }
                         }
                     }
                 }
-            }
-        )
-
-        if (showDatePicker) {
-            DatePickerModal(
-                onDateSelected = { dateMillis ->
-                    viewModel.onDateSelected(dateMillis)
-                },
-                onDismiss = { showDatePicker = false }
             )
-        }
 
-        InputTextField(
-            textValue = state.costInput,
-            onValueChange = { viewModel.onCostChange(it) },
-            textLabel = "Kosten",
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-            error = state.costError
-        )
+            if (showDatePicker) {
+                DatePickerModal(
+                    onDateSelected = { dateMillis ->
+                        viewModel.onDateSelected(dateMillis)
+                    },
+                    onDismiss = { showDatePicker = false }
+                )
+            }
 
-        InputTextField(
-            textValue = state.fuelAmountInput,
-            onValueChange = { viewModel.onFuelAmountChange(it) },
-            textLabel = "Menge in Liter",
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-            error = state.fuelAmountError
-        )
+            InputTextField(
+                textValue = state.costInput,
+                onValueChange = { viewModel.onCostChange(it) },
+                textLabel = "Kosten",
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                error = state.costError
+            )
 
-        InputTextField(
-            textValue = state.kilometersInput,
-            onValueChange = { viewModel.onKilometersChange(it) },
-            textLabel = "Kilometerstand",
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-            error = state.kilometersError
-        )
+            InputTextField(
+                textValue = state.fuelAmountInput,
+                onValueChange = { viewModel.onFuelAmountChange(it) },
+                textLabel = "Menge in Liter",
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                error = state.fuelAmountError
+            )
 
-        SimpleCheckbox(
-            text = "Vollgetankt:",
-            checked = state.hasRefueledFully,
-            onCheckedChange = { viewModel.onHasRefueledFully(it) },
-        )
+            InputTextField(
+                textValue = state.kilometersInput,
+                onValueChange = { viewModel.onKilometersChange(it) },
+                textLabel = "Kilometerstand",
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                error = state.kilometersError
+            )
 
-        Button(
-            onClick = {
-                viewModel.addEntry()
-                focusManager.clearFocus()
-            },
-            modifier = Modifier
-                .fillMaxWidth()
+            SimpleCheckbox(
+                text = "Vollgetankt:",
+                checked = state.hasRefueledFully,
+                onCheckedChange = { viewModel.onHasRefueledFully(it) },
+            )
+
+            Button(
+                onClick = {
+                    viewModel.addEntry()
+                    focusManager.clearFocus()
+                },
+                modifier = Modifier
+                    .fillMaxWidth()
 //                .padding(horizontal = 0.dp, vertical = 15.dp)
-                .padding(top = 20.dp)
-                .height(60.dp),
+                    .padding(top = 20.dp)
+                    .height(60.dp),
 //            enabled = state.costError == null && state.fuelAmountError == null
-        ) {
-            Text("Hinzufügen")
+            ) {
+                Text("Hinzufügen")
+            }
         }
+
     }
+
 }

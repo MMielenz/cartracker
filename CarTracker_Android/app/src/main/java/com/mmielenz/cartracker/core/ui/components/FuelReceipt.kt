@@ -42,7 +42,7 @@ fun FuelReceipt(
     ) {
         Row(modifier = Modifier.fillMaxWidth()) {
             Text(
-                text = "${receipt.date.formatGerman()} - ${receipt.car}",
+                text = "${receipt.date.formatGerman()} - ${receipt.Car?.name}",
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
