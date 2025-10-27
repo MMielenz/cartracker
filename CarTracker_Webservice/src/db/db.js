@@ -1,6 +1,7 @@
 import { Sequelize } from 'sequelize';
 import User from './models/userSequelize.js';
 import FuelReceipt from './models/fuelReceiptSequelize.js';
+import Car from './models/carSequelize.js';
 
 // const username = process.env.MARIADB_USERNAME;
 // const password = process.env.MARIADB_PASSWORD;
@@ -35,6 +36,7 @@ db.sequelize = sequelize;
 db.user = User(sequelize, Sequelize);
 db.fuelReceipt = FuelReceipt(sequelize, Sequelize);
 db.car = Car(sequelize, Sequelize);
+
 // Relations
 // user - fuelReceipt
 db.user.hasMany(db.fuelReceipt, {
@@ -49,6 +51,13 @@ db.user.hasMany(db.car, {
 });
 db.car.belongsTo(db.user, {
   foreignKey: 'userId',
+});
+// fuelReceipt - car
+db.car.hasMany(db.fuelReceipt, {
+  foreignKey: 'carId',
+});
+db.fuelReceipt.belongsTo(db.car, {
+  foreignKey: 'carId',
 });
 
 export default db;

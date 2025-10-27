@@ -8,10 +8,6 @@ export default (sequelize, Sequelize) => {
         primaryKey: true,
         allowNull: false,
       },
-      car: {
-        type: Sequelize.STRING(120),
-        allowNull: false,
-      },
       date: {
         type: Sequelize.DATE,
         allowNull: false,

@@ -51,5 +51,3 @@ server.listen(port, () => {
   console.log(`Server started on Port ${port}`);
   console.log(`https://${process.env.IP_HOST ?? 'localhost'}:${port}/api-docs`);
 });
-
-export default app;
