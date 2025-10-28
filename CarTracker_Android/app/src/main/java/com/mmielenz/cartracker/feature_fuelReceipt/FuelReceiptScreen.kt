@@ -73,7 +73,6 @@ fun FuelReceiptScreen(
                 iconDescription = "Auto auswählen"
             )
 
-
             OutlinedTextField(
                 value = state.formatted,
                 onValueChange = { },
@@ -146,10 +145,10 @@ fun FuelReceiptScreen(
                 },
                 modifier = Modifier
                     .fillMaxWidth()
-//                .padding(horizontal = 0.dp, vertical = 15.dp)
+                    .padding(horizontal = 0.dp, vertical = 15.dp)
                     .padding(top = 20.dp)
                     .height(60.dp),
-//            enabled = state.costError == null && state.fuelAmountError == null
+                enabled = state.costError == null && state.fuelAmountError == null
             ) {
                 Text("Hinzufügen")
             }

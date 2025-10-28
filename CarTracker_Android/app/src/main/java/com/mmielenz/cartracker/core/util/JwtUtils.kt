@@ -23,4 +23,26 @@ object JwtUtils {
             null
         }
     }
+
+    fun hasValidToken(token: String?): Boolean {
+        return try {
+            if (token == null) return false
+            val parts = token.split(".")
+            if (parts.size < 2) return false
+
+            val payload = parts[1]
+            val decoder = Base64.getUrlDecoder()
+            val decodedBytes = decoder.decode(payload)
+            val json = JSONObject(String(decodedBytes))
+
+            val exp = json.optLong("exp", 0L)
+            if (exp == 0L) return false // Kein Ablaufdatum -> ungültig
+
+            val currentTime = System.currentTimeMillis() / 1000 // Sekunden
+            exp > currentTime
+        } catch (e: Exception) {
+            e.message?.let { Log.d("jwtUtils", it) }
+            false
+        }
+    }
 }

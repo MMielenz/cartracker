@@ -34,7 +34,7 @@ fun <T> ChoiceBox(
     iconDescription: String
 ) {
     var expanded by remember { mutableStateOf(false) }
-    var textFieldSize by remember { mutableStateOf(Size.Zero) } // für die Breite
+    var textFieldSize by remember { mutableStateOf(Size.Zero) }
     val density = LocalDensity.current
 
     Box {
