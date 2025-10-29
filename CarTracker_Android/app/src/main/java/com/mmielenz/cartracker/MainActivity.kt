@@ -19,6 +19,8 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+        val splashScreen = installSplashScreen()
+
         // Check if there is a token
         val authManager = AuthManager(applicationContext)
         var isChecking = true
@@ -31,27 +33,19 @@ class MainActivity : ComponentActivity() {
             isChecking = false
         }
 
-        // Splashscreen
-        installSplashScreen().apply {
-            setKeepOnScreenCondition {
-                isChecking
-            }
-            setOnExitAnimationListener { screen ->
-                val iconView = screen.iconView
+        splashScreen.setKeepOnScreenCondition { isChecking }
 
-                iconView.animate()
-                    .translationX(-iconView.width.toFloat()) // nach links
-                    .alpha(0f) // optional: fade out
-                    .setDuration(500L) // Dauer in ms
-                    .withEndAction {
-                        // SplashScreen entfernen, wenn Animation fertig
-                        screen.remove()
-                    }
-                    .start()
-            }
+        splashScreen.setOnExitAnimationListener { screen ->
+            enableEdgeToEdge()
+            val iconView = screen.iconView
+            iconView.animate()
+                .translationX(-iconView.width.toFloat())
+                .alpha(0f)
+                .setDuration(500L)
+                .withEndAction { screen.remove() }
+                .start()
         }
 
-        enableEdgeToEdge()
         // RetrofitClient initialisieren
         RetrofitClient.init(applicationContext)
 

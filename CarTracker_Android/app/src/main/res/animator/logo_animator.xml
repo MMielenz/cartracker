@@ -21,4 +21,8 @@
         android:valueTo="0.8"/>
 
 
+<!--    <propertyValuesHolder-->
+<!--        android:propertyName="x"-->
+<!--        android:valueTo="1000"/>-->
+
 </objectAnimator>
