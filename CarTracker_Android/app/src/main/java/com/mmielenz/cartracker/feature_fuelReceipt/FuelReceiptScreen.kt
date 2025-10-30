@@ -35,6 +35,7 @@ import com.mmielenz.cartracker.core.ui.components.Header
 import com.mmielenz.cartracker.core.ui.components.InputTextField
 import com.mmielenz.cartracker.core.ui.components.LoadingIndicator
 import com.mmielenz.cartracker.core.ui.components.SimpleCheckbox
+import kotlinx.coroutines.delay
 
 @Composable
 fun FuelReceiptScreen(
@@ -46,6 +47,7 @@ fun FuelReceiptScreen(
     var showDatePicker by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
+        delay(2000)
         viewModel.loadData()
     }
 
@@ -70,7 +72,8 @@ fun FuelReceiptScreen(
                 onAction = { viewModel.onCarChange(it) },
                 labelText = "Auto",
                 icon = Icons.Default.DirectionsCar,
-                iconDescription = "Auto auswählen"
+                iconDescription = "Auto auswählen",
+                enabled = !state.isLoading
             )
 
             OutlinedTextField(
@@ -80,7 +83,7 @@ fun FuelReceiptScreen(
                     .fillMaxWidth(),
                 label = { Text("Datum") },
                 readOnly = true,
-                enabled = true, // wichtig: damit es klickbar wirkt
+                enabled = !state.isLoading,
                 trailingIcon = {
                     Icon(
                         imageVector = Icons.Default.DateRange,
@@ -113,7 +116,8 @@ fun FuelReceiptScreen(
                 onValueChange = { viewModel.onCostChange(it) },
                 textLabel = "Kosten",
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                error = state.costError
+                error = state.costError,
+                enabled = !state.isLoading
             )
 
             InputTextField(
@@ -121,7 +125,8 @@ fun FuelReceiptScreen(
                 onValueChange = { viewModel.onFuelAmountChange(it) },
                 textLabel = "Menge in Liter",
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                error = state.fuelAmountError
+                error = state.fuelAmountError,
+                enabled = !state.isLoading
             )
 
             InputTextField(
@@ -129,13 +134,15 @@ fun FuelReceiptScreen(
                 onValueChange = { viewModel.onKilometersChange(it) },
                 textLabel = "Kilometerstand",
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                error = state.kilometersError
+                error = state.kilometersError,
+                enabled = !state.isLoading
             )
 
             SimpleCheckbox(
                 text = "Vollgetankt:",
                 checked = state.hasRefueledFully,
                 onCheckedChange = { viewModel.onHasRefueledFully(it) },
+                enabled = !state.isLoading
             )
 
             Button(
@@ -148,7 +155,7 @@ fun FuelReceiptScreen(
                     .padding(horizontal = 0.dp, vertical = 15.dp)
                     .padding(top = 20.dp)
                     .height(60.dp),
-                enabled = state.costError == null && state.fuelAmountError == null
+                enabled = viewModel.isButtonAddEnabled()
             ) {
                 Text("Hinzufügen")
             }

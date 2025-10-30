@@ -162,4 +162,9 @@ class FuelReceiptViewModel : ViewModel() {
             }
         }
     }
+
+    fun isButtonAddEnabled() : Boolean {
+        val state = uiState.value
+        return !(state.isLoading || state.fuelAmountError != null || state.kilometersError != null || state.costError != null)
+    }
 }

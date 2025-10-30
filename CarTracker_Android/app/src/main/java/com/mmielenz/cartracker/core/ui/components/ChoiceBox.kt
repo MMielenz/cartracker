@@ -31,7 +31,8 @@ fun <T> ChoiceBox(
     onAction: (T) -> Unit,
     labelText: String,
     icon: ImageVector,
-    iconDescription: String
+    iconDescription: String,
+    enabled: Boolean
 ) {
     var expanded by remember { mutableStateOf(false) }
     var textFieldSize by remember { mutableStateOf(Size.Zero) }
@@ -49,7 +50,7 @@ fun <T> ChoiceBox(
             label = { Text(labelText) },
             singleLine = true,
             readOnly = true,
-            enabled = true, // wichtig: damit es klickbar wirkt
+            enabled = enabled,
             trailingIcon = {
                 Icon(
                     imageVector = icon,

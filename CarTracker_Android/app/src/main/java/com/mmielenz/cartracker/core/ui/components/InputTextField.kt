@@ -1,12 +1,16 @@
 package com.mmielenz.cartracker.core.ui.components
 
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusDirection
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.intl.Locale
 import androidx.compose.ui.text.intl.LocaleList
 import java.util.Locale as JavaLocale
@@ -20,6 +24,8 @@ fun InputTextField(
     error: String? = null,
     enabled: Boolean = true
 ) {
+    val focusManager = LocalFocusManager.current
+
     val javaLocale = JavaLocale.getDefault()
     val localeTag = javaLocale.toLanguageTag() // for example: "de-DE" or "en-US"
     val composeLocale = Locale(localeTag)
@@ -31,9 +37,15 @@ fun InputTextField(
         modifier = Modifier.fillMaxWidth(),
         singleLine = true,
         label = { Text(textLabel) },
-        keyboardOptions = keyboardOptions.copy(hintLocales = localeList),
+        keyboardOptions = keyboardOptions.copy(
+            hintLocales = localeList,
+            imeAction = ImeAction.Next
+        ),
+        keyboardActions = KeyboardActions(
+            onNext = { focusManager.moveFocus((FocusDirection.Down))}
+        ),
         isError = error != null,
-        enabled = enabled
+        enabled = enabled,
     )
 
     if (error != null) {

@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -20,10 +21,10 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.mmielenz.cartracker.core.ui.components.Header
@@ -43,7 +44,6 @@ fun AuthenticationScreen(
     val focusManager = LocalFocusManager.current
 
     val snackbarHostState = remember { SnackbarHostState() }
-    val scope = rememberCoroutineScope()
 
 
     LaunchedEffect(Unit) {
@@ -116,7 +116,10 @@ fun AuthenticationScreen(
                     onValueChange = { viewModel.onPasswordChange(it) },
                     textLabel = "Passwort",
                     enabled = !state.isLoading,
-                    error = state.passwordError
+                    error = state.passwordError,
+                    keyboardOptions = KeyboardOptions(
+                        imeAction = if (state.showLogin) ImeAction.Done else ImeAction.Next
+                    )
                 )
 
                 if (!state.showLogin) {
@@ -150,6 +153,5 @@ fun AuthenticationScreen(
                 }
             }
         }
-
     }
 }
