@@ -28,6 +28,31 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
         uiState.value = uiState.value.copy(isLoading = loading)
     }
 
+
+    fun onIsAddingCar() {
+        uiState.value = uiState.value.copy(
+            isAddingCar = true
+        )
+    }
+
+    fun onCarNameInput(newValue: String) {
+        uiState.value = uiState.value.copy(
+            carName = newValue
+        )
+    }
+
+    fun onFuelTypeChange(newValue: String) {
+        uiState.value = uiState.value.copy(
+            fuelType = newValue
+        )
+    }
+
+    fun onAddCar() {
+        uiState.value = uiState.value.copy(
+            isAddingCar = false
+        )
+    }
+
     fun onLogOut() {
         viewModelScope.launch {
             setLoading(true)
@@ -36,4 +61,6 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
             setLoading(false)
         }
     }
+
+
 }

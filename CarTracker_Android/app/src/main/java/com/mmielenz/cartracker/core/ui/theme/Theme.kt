@@ -11,7 +11,6 @@ fun CarTrackerTheme(
     content: @Composable () -> Unit
 ) {
     val colorScheme = if (darkTheme) DarkColors else LightColors
-
     MaterialTheme(
         colorScheme = colorScheme,
         typography = Typography,
