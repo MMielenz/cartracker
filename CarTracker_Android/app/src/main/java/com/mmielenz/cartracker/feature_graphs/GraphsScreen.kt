@@ -42,12 +42,9 @@ fun GraphsScreen(
     Box(
         modifier = Modifier.fillMaxSize()
     ) {
-
         if (state.isLoading) {
             LoadingIndicator()
         }
-
-
 
 
         Column(

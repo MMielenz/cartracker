@@ -1,10 +1,15 @@
 package com.mmielenz.cartracker.feature_settings
 
 import android.app.Application
+import android.util.Log
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.mmielenz.cartracker.core.data.AuthManager
+import com.mmielenz.cartracker.core.models.Car
+import com.mmielenz.cartracker.core.models.FuelType
+import com.mmielenz.cartracker.core.network.RetrofitClient
+import com.mmielenz.cartracker.core.util.ApiLog
 import com.mmielenz.cartracker.core.util.JwtUtils
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
@@ -28,12 +33,48 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
         uiState.value = uiState.value.copy(isLoading = loading)
     }
 
+    private fun postCar(car: Car) {
+        Log.d("Api", "Start Post Car")
+        viewModelScope.launch {
+            try {
+                val response = RetrofitClient.apiService.postCar(car)
+                ApiLog("" + response.body()?.success)
+            } catch (e: Exception) {
+                ApiLog("" + e.message)
+            }
+        }
+    }
 
     fun onIsAddingCar() {
         uiState.value = uiState.value.copy(
             isAddingCar = true
         )
     }
+
+
+    fun loadData() {
+        viewModelScope.launch {
+            setLoading(true)
+            try {
+                val response = RetrofitClient.apiService.getCars()
+                var cars: List<Car> = listOf();
+                if (response.isSuccessful) {
+                    cars = response.body()?.data!!
+                }
+
+                uiState.value = uiState.value.copy(
+                    currentCars = cars
+                )
+            } catch (e: Exception) {
+                ApiLog("Fehler: ${e.message}")
+            } finally {
+                setLoading(false)
+            }
+        }
+    }
+
+
+
 
     fun onCarNameInput(newValue: String) {
         uiState.value = uiState.value.copy(
@@ -48,9 +89,17 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
     }
 
     fun onAddCar() {
-        uiState.value = uiState.value.copy(
-            isAddingCar = false
+        val newEntry = Car(
+            name = uiState.value.carName,
+            fuelType = if (uiState.value.fuelType == "Benzin") FuelType.PETROL else FuelType.DIESEL,
         )
+        postCar(newEntry)
+        uiState.value = uiState.value.copy(
+            isAddingCar = false,
+            carName = "",
+            fuelType = uiState.value.fuelTypes[0]
+        )
+        loadData()
     }
 
     fun onLogOut() {
