@@ -18,12 +18,13 @@ fun Header(
     text: String,
     modifier: Modifier = Modifier,
     large: Boolean = true,
+    contentAlignment: Alignment = Alignment.Center
 ) {
     BoxWithConstraints(
         modifier = modifier
             .fillMaxWidth()
             .padding(horizontal = 0.dp, vertical = (if (large) 20.dp else 0.dp)),
-        contentAlignment = Alignment.Center
+        contentAlignment = contentAlignment,
     ) {
         val maxWidth = maxWidth
 

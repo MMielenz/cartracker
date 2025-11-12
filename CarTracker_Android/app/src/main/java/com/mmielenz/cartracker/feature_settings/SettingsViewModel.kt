@@ -57,7 +57,7 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
             setLoading(true)
             try {
                 val response = RetrofitClient.apiService.getCars()
-                var cars: List<Car> = listOf();
+                var cars: List<Car> = listOf()
                 if (response.isSuccessful) {
                     cars = response.body()?.data!!
                 }

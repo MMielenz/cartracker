@@ -1,10 +1,13 @@
 package com.mmielenz.cartracker.core.ui.components
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.PressInteraction
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
@@ -21,12 +24,13 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.toSize
 
 
 @Composable
 fun <T> ChoiceBox(
-    value: T,
+    value: T?,
     items: List<T>,
     onAction: (T) -> Unit,
     labelText: String,
@@ -35,6 +39,7 @@ fun <T> ChoiceBox(
     enabled: Boolean
 ) {
     var expanded by remember { mutableStateOf(false) }
+    var showDialog by remember { mutableStateOf(false) }
     var textFieldSize by remember { mutableStateOf(Size.Zero) }
     val density = LocalDensity.current
 
@@ -62,7 +67,11 @@ fun <T> ChoiceBox(
                 LaunchedEffect(source) {
                     source.interactions.collect { interaction ->
                         if (interaction is PressInteraction.Release) {
-                            expanded = !expanded
+                            if (items.isEmpty()) {
+                                showDialog = true
+                            } else {
+                                expanded = !expanded
+                            }
                         }
                     }
                 }
@@ -83,6 +92,22 @@ fun <T> ChoiceBox(
                     }
                 )
             }
+        }
+
+        if (showDialog) {
+            AlertDialog(
+                onDismissRequest = { showDialog = false },
+                confirmButton = {
+                    Text(
+                        "OK",
+                        modifier = Modifier
+                            .padding(16.dp)
+                            .clickable { showDialog = false }
+                    )
+                },
+                title = { Text("Keine Autos vorhanden") },
+                text = { Text("Bitte legen Sie zuerst ein Auto an, bevor Sie hier eine Auswahl treffen können.\nGehen Sie dafür in den Menüpunkt 'Einstellungen'.") }
+            )
         }
     }
 }

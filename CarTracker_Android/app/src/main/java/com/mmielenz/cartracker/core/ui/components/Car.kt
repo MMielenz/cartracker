@@ -14,6 +14,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.mmielenz.cartracker.core.models.Car
+import com.mmielenz.cartracker.core.models.FuelType
 
 @Composable
 fun Car(
@@ -28,7 +29,7 @@ fun Car(
             .padding(all = 15.dp),
         ) {
         Text(
-            text = "${car.name} - ${car.fuelType}",
+            text = "${car.name} - ${if (car.fuelType == FuelType.PETROL) "Benzin" else "Diesel"}",
             fontSize = 18.sp,
             fontWeight = FontWeight.Bold,
             maxLines = 1,

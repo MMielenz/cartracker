@@ -14,6 +14,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.GasMeter
 import androidx.compose.material3.Button
@@ -42,6 +44,8 @@ fun SettingsScreen(
 ) {
     val state = viewModel.uiState.value
     val listState = rememberLazyListState()
+    val scrollState = rememberScrollState()
+
 
     LaunchedEffect(Unit) {
         viewModel.logOutEvent.collectLatest {
@@ -53,18 +57,16 @@ fun SettingsScreen(
         viewModel.loadData()
     }
 
+
     Column(
         modifier = modifier
             .fillMaxSize()
+            .verticalScroll(scrollState)
             .padding(horizontal = 20.dp, vertical = 15.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-
-
         Header("Einstellungen")
-
-        Text(text = "Hallo ${state.email}!")
-
+        Header(text = "Hallo ${state.email}!", large = false, contentAlignment = Alignment.TopStart)
 
         OutlinedCard(
             modifier = Modifier.padding(top = 40.dp),
@@ -86,7 +88,7 @@ fun SettingsScreen(
                         onValueChange = { viewModel.onCarNameInput(it) },
                         textLabel = "Bezeichnung oder Name",
 //                error = state.fuelAmountError,
-//                enabled = !state.isLoading
+                        enabled = !state.isLoading
                     )
                     ChoiceBox(
                         value = state.fuelType,
@@ -108,6 +110,7 @@ fun SettingsScreen(
                         Text("Anlegen")
                     }
                 } else {
+                    Header(text = "Ihre Autos", large = false)
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -117,7 +120,6 @@ fun SettingsScreen(
                             state = listState,
                             modifier = Modifier
                                 .padding(end = 12.dp)
-//                                .fillMaxSize()
                         ) {
                             items(state.currentCars) { currentEntry ->
                                 Car(currentEntry, Modifier.fillMaxWidth())
@@ -146,17 +148,17 @@ fun SettingsScreen(
                 }
             }
         }
+
         Button(
             onClick = {
                 viewModel.onLogOut()
             },
             modifier = Modifier
-                .padding(top = 40.dp)
                 .fillMaxWidth()
+                .padding(top = 40.dp)
                 .height(60.dp)
         ) {
             Text("Logout")
         }
     }
-
 }

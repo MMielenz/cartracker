@@ -135,7 +135,8 @@ fun FuelReceiptScreen(
                 textLabel = "Kilometerstand",
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 error = state.kilometersError,
-                enabled = !state.isLoading
+                enabled = !state.isLoading,
+                isLastField = true,
             )
 
             SimpleCheckbox(

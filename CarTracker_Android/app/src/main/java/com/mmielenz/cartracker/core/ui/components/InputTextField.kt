@@ -22,7 +22,8 @@ fun InputTextField(
     textLabel: String,
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
     error: String? = null,
-    enabled: Boolean = true
+    enabled: Boolean = true,
+    isLastField: Boolean = false
 ) {
     val focusManager = LocalFocusManager.current
 
@@ -39,10 +40,19 @@ fun InputTextField(
         label = { Text(textLabel) },
         keyboardOptions = keyboardOptions.copy(
             hintLocales = localeList,
-            imeAction = ImeAction.Next
+            imeAction = if (isLastField) ImeAction.Done else ImeAction.Next
         ),
         keyboardActions = KeyboardActions(
-            onNext = { focusManager.moveFocus((FocusDirection.Down))}
+            onNext = {
+                if (!isLastField) {
+                    focusManager.moveFocus(FocusDirection.Down)
+                }
+            },
+            onDone = {
+                if (isLastField) {
+                    focusManager.clearFocus()
+                }
+            }
         ),
         isError = error != null,
         enabled = enabled,
