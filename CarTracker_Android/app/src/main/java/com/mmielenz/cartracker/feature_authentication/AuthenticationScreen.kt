@@ -43,7 +43,6 @@ fun AuthenticationScreen(
     val state = viewModel.uiState.value
     val focusManager = LocalFocusManager.current
 
-    val snackbarHostState = remember { SnackbarHostState() }
 
 
     LaunchedEffect(Unit) {
@@ -51,6 +50,8 @@ fun AuthenticationScreen(
             onLoginSuccess()
         }
     }
+
+    val snackbarHostState = remember { SnackbarHostState() }
 
     LaunchedEffect(Unit) {
         viewModel.errorEvent.collectLatest { errorMessage ->

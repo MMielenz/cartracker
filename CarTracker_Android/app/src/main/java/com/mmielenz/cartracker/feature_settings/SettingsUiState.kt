@@ -11,6 +11,7 @@ data class SettingsUiState(
 
     val isAddingCar: Boolean = false,
     val carName: String = "",
+    val carNameError: String? = null,
     val fuelTypes: List<String> = listOf("Benzin", "Diesel"),
     val fuelType: String = fuelTypes[0],
 )

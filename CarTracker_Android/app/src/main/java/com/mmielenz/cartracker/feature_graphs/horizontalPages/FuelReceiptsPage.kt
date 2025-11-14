@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -25,25 +26,32 @@ fun FuelReceiptsPage(
     val listState = rememberLazyListState()
 
     HorizontalPage("Gespeicherte Tankbelege") {
+
+
         Box(modifier = Modifier.fillMaxSize()) {
-            LazyColumn(
-                state = listState,
-                modifier = Modifier
-                    .padding(end = 12.dp)
-                    .fillMaxSize()
-            ) {
-                items(receipts) { currentEntry ->
-                    FuelReceipt(currentEntry, Modifier.fillMaxWidth())
+            if (receipts.isEmpty()) {
+                Text("Keine Tankbelege verfügbar")
+            } else {
+                LazyColumn(
+                    state = listState,
+                    modifier = Modifier
+                        .padding(end = 12.dp)
+                        .fillMaxSize()
+                ) {
+                    items(receipts) { currentEntry ->
+                        FuelReceipt(currentEntry, Modifier.fillMaxWidth())
+                    }
                 }
+
+                SimpleScrollbar(
+                    listState = listState,
+                    modifier = Modifier
+                        .fillMaxHeight()
+                        .width(6.dp)
+                        .align(Alignment.TopEnd)
+                )
             }
 
-            SimpleScrollbar(
-                listState = listState,
-                modifier = Modifier
-                    .fillMaxHeight()
-                    .width(6.dp)
-                    .align(Alignment.TopEnd)
-            )
         }
     }
 }

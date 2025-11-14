@@ -51,10 +51,18 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
         )
     }
 
+    fun onDismissAddingCar() {
+        uiState.value = uiState.value.copy(
+            isAddingCar = false,
+            carNameError = null,
+            carName = ""
+        )
+    }
 
     fun loadData() {
         viewModelScope.launch {
             setLoading(true)
+            println("hlakdjfdsakfajdsaölkjölkjölkjfdslkjölkj")
             try {
                 val response = RetrofitClient.apiService.getCars()
                 var cars: List<Car> = listOf()
@@ -74,12 +82,19 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
     }
 
 
-
-
     fun onCarNameInput(newValue: String) {
-        uiState.value = uiState.value.copy(
-            carName = newValue
-        )
+        if (newValue.length <= 1) {
+            uiState.value = uiState.value.copy(
+                carName = newValue,
+                carNameError = "Bezeichnung ist zu kurz"
+            )
+        } else {
+            uiState.value = uiState.value.copy(
+                carName = newValue,
+                carNameError = null
+            )
+        }
+
     }
 
     fun onFuelTypeChange(newValue: String) {
@@ -110,6 +125,4 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
             setLoading(false)
         }
     }
-
-
 }

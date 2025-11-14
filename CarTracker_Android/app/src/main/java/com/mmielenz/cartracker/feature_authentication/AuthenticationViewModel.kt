@@ -20,7 +20,6 @@ class AuthenticationViewModel(application: Application) : AndroidViewModel(appli
     val loginSuccessEvent = _loginSuccessEvent.asSharedFlow()
     private val _errorEvent = MutableSharedFlow<String>()
     val errorEvent = _errorEvent.asSharedFlow()
-
     private val authManager = AuthManager(application.applicationContext)
     val initValues = uiState.value;
 

@@ -4,6 +4,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -19,6 +20,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.GasMeter
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedCard
@@ -34,6 +36,7 @@ import com.mmielenz.cartracker.core.ui.components.ChoiceBox
 import com.mmielenz.cartracker.core.ui.components.Header
 import com.mmielenz.cartracker.core.ui.components.InputTextField
 import com.mmielenz.cartracker.core.ui.components.SimpleScrollbar
+import com.mmielenz.cartracker.core.ui.theme.DismissColor
 import kotlinx.coroutines.flow.collectLatest
 
 @Composable
@@ -87,7 +90,7 @@ fun SettingsScreen(
                         textValue = state.carName,
                         onValueChange = { viewModel.onCarNameInput(it) },
                         textLabel = "Bezeichnung oder Name",
-//                error = state.fuelAmountError,
+                        error = state.carNameError,
                         enabled = !state.isLoading
                     )
                     ChoiceBox(
@@ -96,18 +99,39 @@ fun SettingsScreen(
                         onAction = { viewModel.onFuelTypeChange(it) },
                         labelText = "Kraftstoffart",
                         icon = Icons.Default.GasMeter,
-                        iconDescription = "Auto auswählen",
+                        iconDescription = "Kraftstoff auswählen",
                         enabled = !state.isLoading
                     )
-                    Button(
-                        onClick = {
-                            viewModel.onAddCar()
-                        },
+                    Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(60.dp)
+                            .padding(top = 10.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        Text("Anlegen")
+                        Button(
+                            onClick = {
+                                viewModel.onAddCar()
+                            },
+                            modifier = Modifier
+                                .height(60.dp)
+                                .weight(1f),
+                            enabled = state.carName.length > 1
+                        ) {
+                            Text("Anlegen")
+                        }
+                        Button(
+                            onClick = {
+                                viewModel.onDismissAddingCar()
+                            },
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = DismissColor,
+                            ),
+                            modifier = Modifier
+                                .height(60.dp)
+                                .weight(0.7f)
+                        ) {
+                            Text("Abrechen")
+                        }
                     }
                 } else {
                     Header(text = "Ihre Autos", large = false)
