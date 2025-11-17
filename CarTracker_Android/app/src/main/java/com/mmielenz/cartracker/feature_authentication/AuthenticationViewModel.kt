@@ -8,6 +8,8 @@ import com.mmielenz.cartracker.core.data.AuthManager
 import com.mmielenz.cartracker.core.models.UserCredentials
 import com.mmielenz.cartracker.core.network.RetrofitClient
 import com.mmielenz.cartracker.core.util.ApiLog
+import com.mmielenz.cartracker.core.util.SnackbarManager
+import com.mmielenz.cartracker.core.util.SnackbarType
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.launch
@@ -124,15 +126,25 @@ class AuthenticationViewModel(application: Application) : AndroidViewModel(appli
                     } else {
                         ApiLog("Kein Token erhalten")
                         when (response.code()) {
-                            401 -> _errorEvent.emit("Ungültige Registrierungsdaten")
-                            500 -> _errorEvent.emit("Serverfehler, bitte später erneut versuchen")
-                            else -> _errorEvent.emit("Fehler: ${response.code()}")
+                            401 -> SnackbarManager.showMessage(
+                                message = "Ungültige Registrierungsdaten",
+                                SnackbarType.Error
+                            )
+
+                            500 -> SnackbarManager.showMessage(
+                                message = "Serverfehler, bitte später erneut versuchen",
+                                SnackbarType.Error
+                            )
+
+                            else -> SnackbarManager.showMessage(
+                                message = "Fehler: ${response.code()}",
+                                SnackbarType.Error
+                            )
                         }
                     }
                 }
             } catch (e: Exception) {
-                ApiLog("Fehler: ${e.message}")
-                _errorEvent.emit("Keine Verbindung zum Server")
+                SnackbarManager.showNoServerConnection()
             } finally {
                 setLoading(false)
                 clearPasswords()
@@ -140,7 +152,6 @@ class AuthenticationViewModel(application: Application) : AndroidViewModel(appli
         }
     }
 
-    // sehr ausführlich, da die Logik später noch komplexer wird
     fun isAuthButtonEnabled(): Boolean {
         if (uiState.value.isLoading) {
             return false

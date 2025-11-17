@@ -18,7 +18,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.mmielenz.cartracker.core.models.Receipt
-import com.mmielenz.cartracker.core.ui.theme.FullyRefueldColor
+import com.mmielenz.cartracker.core.ui.theme.LightGreen
 import com.mmielenz.cartracker.core.util.formatGerman
 import com.mmielenz.cartracker.core.util.toStringLocale
 import java.util.Locale
@@ -54,7 +54,7 @@ fun FuelReceipt(
                     text = "Vollgetankt",
                     fontSize = 18.sp,
                     fontWeight = FontWeight.Bold,
-                    color = FullyRefueldColor,
+                    color = LightGreen,
                     modifier = Modifier.weight(1f)
                         .padding(start = 8.dp),
                     maxLines = 1,

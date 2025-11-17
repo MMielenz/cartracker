@@ -7,6 +7,7 @@ import androidx.lifecycle.viewModelScope
 import com.mmielenz.cartracker.core.models.Receipt
 import com.mmielenz.cartracker.core.network.RetrofitClient
 import com.mmielenz.cartracker.core.util.ApiLog
+import com.mmielenz.cartracker.core.util.SnackbarManager
 import kotlinx.coroutines.launch
 
 class GraphsViewModel : ViewModel() {
@@ -33,6 +34,7 @@ class GraphsViewModel : ViewModel() {
                 )
             } catch (e: Exception) {
                 ApiLog("Fehler: ${e.message}")
+                SnackbarManager.showNoServerConnection()
             } finally {
                 setLoading(false)
             }

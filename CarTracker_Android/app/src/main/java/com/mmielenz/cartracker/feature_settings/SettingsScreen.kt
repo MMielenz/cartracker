@@ -36,7 +36,7 @@ import com.mmielenz.cartracker.core.ui.components.ChoiceBox
 import com.mmielenz.cartracker.core.ui.components.Header
 import com.mmielenz.cartracker.core.ui.components.InputTextField
 import com.mmielenz.cartracker.core.ui.components.SimpleScrollbar
-import com.mmielenz.cartracker.core.ui.theme.DismissColor
+import com.mmielenz.cartracker.core.ui.theme.Red
 import kotlinx.coroutines.flow.collectLatest
 
 @Composable
@@ -124,7 +124,7 @@ fun SettingsScreen(
                                 viewModel.onDismissAddingCar()
                             },
                             colors = ButtonDefaults.buttonColors(
-                                containerColor = DismissColor,
+                                containerColor = Red,
                             ),
                             modifier = Modifier
                                 .height(60.dp)

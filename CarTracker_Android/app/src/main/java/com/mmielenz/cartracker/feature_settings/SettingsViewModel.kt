@@ -11,6 +11,8 @@ import com.mmielenz.cartracker.core.models.FuelType
 import com.mmielenz.cartracker.core.network.RetrofitClient
 import com.mmielenz.cartracker.core.util.ApiLog
 import com.mmielenz.cartracker.core.util.JwtUtils
+import com.mmielenz.cartracker.core.util.SnackbarManager
+import com.mmielenz.cartracker.core.util.SnackbarType
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.launch
@@ -62,18 +64,20 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
     fun loadData() {
         viewModelScope.launch {
             setLoading(true)
-            println("hlakdjfdsakfajdsaölkjölkjölkjfdslkjölkj")
             try {
                 val response = RetrofitClient.apiService.getCars()
                 var cars: List<Car> = listOf()
                 if (response.isSuccessful) {
                     cars = response.body()?.data!!
+                } else {
+                    SnackbarManager.showMessage("Autos konnten nicht geladen werden", SnackbarType.Error)
                 }
 
                 uiState.value = uiState.value.copy(
                     currentCars = cars
                 )
             } catch (e: Exception) {
+                SnackbarManager.showNoServerConnection()
                 ApiLog("Fehler: ${e.message}")
             } finally {
                 setLoading(false)

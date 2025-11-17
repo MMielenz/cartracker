@@ -36,9 +36,9 @@ object JwtUtils {
             val json = JSONObject(String(decodedBytes))
 
             val exp = json.optLong("exp", 0L)
-            if (exp == 0L) return false // Kein Ablaufdatum -> ungültig
+            if (exp == 0L) return false
 
-            val currentTime = System.currentTimeMillis() / 1000 // Sekunden
+            val currentTime = System.currentTimeMillis() / 1000 // Seconds
             exp > currentTime
         } catch (e: Exception) {
             e.message?.let { Log.d("jwtUtils", it) }

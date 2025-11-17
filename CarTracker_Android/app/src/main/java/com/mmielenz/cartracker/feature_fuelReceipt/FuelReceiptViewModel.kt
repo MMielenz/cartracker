@@ -9,6 +9,8 @@ import com.mmielenz.cartracker.core.models.Car
 import com.mmielenz.cartracker.core.models.Receipt
 import com.mmielenz.cartracker.core.network.RetrofitClient
 import com.mmielenz.cartracker.core.util.ApiLog
+import com.mmielenz.cartracker.core.util.SnackbarManager
+import com.mmielenz.cartracker.core.util.SnackbarType
 import com.mmielenz.cartracker.core.util.formatGerman
 import com.mmielenz.cartracker.core.util.toDoubleLocale
 import com.mmielenz.cartracker.core.util.toOffsetDateTime
@@ -40,17 +42,23 @@ class FuelReceiptViewModel : ViewModel() {
         viewModelScope.launch {
             try {
                 val response = RetrofitClient.apiService.postReceipt(receipt)
+                if (response.isSuccessful) {
+                    SnackbarManager.showSuccessfulAdded()
+                } else {
+                    SnackbarManager.showMessage("Fehler beim speichern", SnackbarType.Error)
+                }
                 ApiLog("" + response.body()?.success)
             } catch (e: Exception) {
+                SnackbarManager.showNoServerConnection()
                 ApiLog("" + e.message)
             }
         }
     }
 
     fun onCarChange(newValue: Car?) {
-            uiState.value = uiState.value.copy(
-                car = newValue
-            )
+        uiState.value = uiState.value.copy(
+            car = newValue
+        )
     }
 
     fun onDateSelected(newDate: Long?) {
@@ -148,6 +156,11 @@ class FuelReceiptViewModel : ViewModel() {
                 var cars: List<Car> = listOf();
                 if (response.isSuccessful) {
                     cars = response.body()?.data!!
+                } else {
+                    SnackbarManager.showMessage(
+                        "Es konnten keine Tankbelege geladen werden",
+                        SnackbarType.Error
+                    )
                 }
                 println(response)
 
@@ -156,6 +169,7 @@ class FuelReceiptViewModel : ViewModel() {
                     car = if (cars.isNotEmpty()) cars[0] else null
                 )
             } catch (e: Exception) {
+                SnackbarManager.showNoServerConnection()
                 ApiLog("Fehler: ${e.message}")
             } finally {
                 setLoading(false)
@@ -163,7 +177,7 @@ class FuelReceiptViewModel : ViewModel() {
         }
     }
 
-    fun isButtonAddEnabled() : Boolean {
+    fun isButtonAddEnabled(): Boolean {
         val state = uiState.value
         return !(state.isLoading || state.fuelAmountError != null || state.kilometersError != null || state.costError != null)
     }
