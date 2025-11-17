@@ -19,7 +19,7 @@ const swaggerOptions = {
           bearerFormat: 'JWT',
         },
         value:
-          'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJ0ZXN0QGdtYWlsLmNvbSIsImlhdCI6MTc2MTAzMTc5MiwiZXhwIjoxNzYxNjM2NTkyfQ.KxmY--ihcyN3L56mCOgkqc4H5ts1m04p1DOTJm-LFkQ',
+          'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJhbnkiLCJpYXQiOjE3NjI5NDQ3NDEsImV4cCI6MTc2MzU0OTU0MX0.UZIQ1fKPnZq4Qq1RXg24WVjFxRR8-0KMMO2F44gnWzc',
       },
     },
   },

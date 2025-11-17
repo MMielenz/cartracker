@@ -14,7 +14,7 @@ export default (sequelize, Sequelize) => {
       },
       fuelType: {
         type: Sequelize.ENUM,
-        values: ['petrol', 'diesel'],
+        values: ['PETROL', 'DIESEL'],
         allowNull: false,
       },
     },
