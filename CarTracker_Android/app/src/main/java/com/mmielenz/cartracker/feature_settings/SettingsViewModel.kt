@@ -40,8 +40,14 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
         viewModelScope.launch {
             try {
                 val response = RetrofitClient.apiService.postCar(car)
+                if (response.isSuccessful) {
+                    SnackbarManager.showSuccessfulAdded()
+                } else {
+                    SnackbarManager.showMessage("Fehler beim Speichern", SnackbarType.Error)
+                }
                 ApiLog("" + response.body()?.success)
             } catch (e: Exception) {
+                SnackbarManager.showNoServerConnection()
                 ApiLog("" + e.message)
             }
         }
@@ -61,7 +67,7 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
         )
     }
 
-    fun loadData() {
+    fun loadData(reload: Boolean = false) {
         viewModelScope.launch {
             setLoading(true)
             try {
@@ -73,9 +79,15 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
                     SnackbarManager.showMessage("Autos konnten nicht geladen werden", SnackbarType.Error)
                 }
 
-                uiState.value = uiState.value.copy(
-                    currentCars = cars
-                )
+                if (!cars.isEmpty()) {
+                    uiState.value = uiState.value.copy(
+                        currentCars = cars
+                    )
+                    if (reload) {
+                        SnackbarManager.showMessage("Autos wurden neu geladen", SnackbarType.Info)
+                    }
+                }
+
             } catch (e: Exception) {
                 SnackbarManager.showNoServerConnection()
                 ApiLog("Fehler: ${e.message}")
@@ -118,7 +130,7 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
             carName = "",
             fuelType = uiState.value.fuelTypes[0]
         )
-        loadData()
+        loadData(reload = true)
     }
 
     fun onLogOut() {
