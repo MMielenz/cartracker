@@ -23,7 +23,9 @@ class AuthenticationViewModel(application: Application) : AndroidViewModel(appli
     private val _errorEvent = MutableSharedFlow<String>()
     val errorEvent = _errorEvent.asSharedFlow()
     private val authManager = AuthManager(application.applicationContext)
-    val initValues = uiState.value;
+    private val mailRegex = Regex("\\w+@\\w+.\\w+")
+    val initValues = uiState.value
+    val allowedSpecialCaracters = "!§$%&/()=?_.€<>|"
 
 
     private fun setLoading(loading: Boolean) {
@@ -31,29 +33,63 @@ class AuthenticationViewModel(application: Application) : AndroidViewModel(appli
     }
 
     fun onEmailChange(newValue: String) {
-        uiState.value = uiState.value.copy(
-            email = newValue
-        )
+        if (newValue.matches(mailRegex)) {
+            uiState.value = uiState.value.copy(
+                email = newValue,
+                emailError = null
+            )
+        } else {
+            uiState.value = uiState.value.copy(
+                email = newValue,
+                emailError = "Ungültige Mail"
+            )
+        }
     }
 
     fun onPasswordChange(newValue: String) {
-        val passwordError =
-            if (uiState.value.showLogin || newValue == uiState.value.password2) null else "Passwörter stimmen nicht überein"
-        uiState.value = uiState.value.copy(
-            password = newValue,
-            passwordError = passwordError,
-            password2Error = passwordError
-        )
+       handlePasswordInput(newValue)
     }
 
     fun onPassword2Change(newValue: String) {
-        val passwordError =
-            if (newValue == uiState.value.password) null else "Passwörter stimmen nicht überein"
-        uiState.value = uiState.value.copy(
-            password2 = newValue,
-            passwordError = passwordError,
-            password2Error = passwordError
-        )
+        handlePasswordInput(newValue, isPassword2 = true)
+    }
+
+    private fun handlePasswordInput(newValue: String, isPassword2: Boolean = false) {
+        val state = uiState.value
+
+        var passwordError: String? = null
+        if (!state.showLogin) {
+            // todo
+            if (state.differentPasswords && state.password != state.password2) {
+                passwordError = "Passwörter stimmen nicht überein"
+            } else if (newValue.length < 6) {
+                passwordError = "Passwort ist zu kurz"
+                uiState.value = state.copy(differentPasswords = false)
+            } else if (!newValue.contains(Regex("\\d"))) {
+                passwordError = "Passwort muss eine Zahl enthalten"
+                uiState.value = state.copy(differentPasswords = false)
+            } else if (!newValue.contains(Regex("[$allowedSpecialCaracters]"))) {
+                passwordError = "Passwort muss ein Sonerzeichen enthalten: $allowedSpecialCaracters"
+                uiState.value = state.copy(differentPasswords = false)
+            } else if (state.password != state.password2) {
+                passwordError = "Passwörter stimmen nicht überein"
+                uiState.value = state.copy(differentPasswords = true)
+            }
+        }
+
+        if (isPassword2) {
+            uiState.value = state.copy(
+                password2 = newValue,
+//                passwordError = passwordError,
+                password2Error = passwordError
+            )
+        } else {
+            uiState.value = state.copy(
+                password = newValue,
+                passwordError = passwordError,
+//                password2Error = passwordError
+            )
+        }
     }
 
     fun onChangeAuthentication() {
@@ -153,12 +189,25 @@ class AuthenticationViewModel(application: Application) : AndroidViewModel(appli
     }
 
     fun isAuthButtonEnabled(): Boolean {
-        if (uiState.value.isLoading) {
+        val state = uiState.value
+        if (state.isLoading) {
             return false
         }
-        if (!uiState.value.showLogin && uiState.value.passwordError != null) {
-            return false
+
+        if (state.showLogin
+            && !state.email.isEmpty()
+            && !state.password.isEmpty()){
+            return true
         }
-        return true
+
+        if (!state.showLogin
+            && !state.email.isEmpty()
+            && !state.password.isEmpty()
+            && !state.password2.isEmpty()
+            && state.emailError == null
+            && state.passwordError == null) {
+            return true
+        }
+        return false
     }
 }

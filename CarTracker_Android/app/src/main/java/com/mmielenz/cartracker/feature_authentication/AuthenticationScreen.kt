@@ -70,6 +70,7 @@ fun AuthenticationScreen(
                 onValueChange = { viewModel.onEmailChange(it) },
                 textLabel = "E-Mail",
                 enabled = !state.isLoading,
+                error = state.emailError
             )
 
             PasswordTextField(
