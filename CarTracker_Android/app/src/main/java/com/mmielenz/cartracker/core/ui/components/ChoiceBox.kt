@@ -42,8 +42,25 @@ fun <T> ChoiceBox(
     var showDialog by remember { mutableStateOf(false) }
     var textFieldSize by remember { mutableStateOf(Size.Zero) }
     val density = LocalDensity.current
+    val interactionSource = remember { MutableInteractionSource() }
+
 
     Box {
+
+        LaunchedEffect(interactionSource, items) {
+            interactionSource.interactions.collect { interaction ->
+                if (interaction is PressInteraction.Release) {
+                    println(items.size)
+                    if (items.isEmpty()) {
+                        showDialog = true
+                    } else {
+                        expanded = !expanded
+                    }
+                }
+            }
+        }
+
+
         OutlinedTextField(
             value = value?.toString() ?: "Kein Auto vorhanden",
             onValueChange = { },
@@ -62,20 +79,7 @@ fun <T> ChoiceBox(
                     contentDescription = iconDescription
                 )
             },
-//            // Klick abfangen
-            interactionSource = remember { MutableInteractionSource() }.also { source ->
-                LaunchedEffect(source) {
-                    source.interactions.collect { interaction ->
-                        if (interaction is PressInteraction.Release) {
-                            if (items.isEmpty()) {
-                                showDialog = true
-                            } else {
-                                expanded = !expanded
-                            }
-                        }
-                    }
-                }
-            }
+          interactionSource = interactionSource
         )
 
         DropdownMenu(

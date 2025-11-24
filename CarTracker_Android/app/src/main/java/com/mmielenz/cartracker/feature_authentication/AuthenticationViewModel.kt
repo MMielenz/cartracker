@@ -20,8 +20,6 @@ class AuthenticationViewModel(application: Application) : AndroidViewModel(appli
 
     private val _loginSuccessEvent = MutableSharedFlow<Unit>()
     val loginSuccessEvent = _loginSuccessEvent.asSharedFlow()
-    private val _errorEvent = MutableSharedFlow<String>()
-    val errorEvent = _errorEvent.asSharedFlow()
     private val authManager = AuthManager(application.applicationContext)
     private val mailRegex = Regex("\\w+@\\w+.\\w+")
     val initValues = uiState.value
@@ -47,49 +45,37 @@ class AuthenticationViewModel(application: Application) : AndroidViewModel(appli
     }
 
     fun onPasswordChange(newValue: String) {
-       handlePasswordInput(newValue)
-    }
-
-    fun onPassword2Change(newValue: String) {
-        handlePasswordInput(newValue, isPassword2 = true)
-    }
-
-    private fun handlePasswordInput(newValue: String, isPassword2: Boolean = false) {
-        val state = uiState.value
-
         var passwordError: String? = null
-        if (!state.showLogin) {
-            // todo
-            if (state.differentPasswords && state.password != state.password2) {
-                passwordError = "Passwörter stimmen nicht überein"
-            } else if (newValue.length < 6) {
+        if (!uiState.value.showLogin) {
+            if (newValue.length < 8) {
                 passwordError = "Passwort ist zu kurz"
-                uiState.value = state.copy(differentPasswords = false)
             } else if (!newValue.contains(Regex("\\d"))) {
                 passwordError = "Passwort muss eine Zahl enthalten"
-                uiState.value = state.copy(differentPasswords = false)
-            } else if (!newValue.contains(Regex("[$allowedSpecialCaracters]"))) {
-                passwordError = "Passwort muss ein Sonerzeichen enthalten: $allowedSpecialCaracters"
-                uiState.value = state.copy(differentPasswords = false)
-            } else if (state.password != state.password2) {
-                passwordError = "Passwörter stimmen nicht überein"
-                uiState.value = state.copy(differentPasswords = true)
+            } else if (!newValue.contains(Regex("[a-z]"))
+                || !newValue.contains(Regex("[A-Z]"))
+            ) {
+                passwordError = "Passwort muss einen Groß- und Kleinbuchstaben enthalten"
             }
         }
 
-        if (isPassword2) {
-            uiState.value = state.copy(
-                password2 = newValue,
-//                passwordError = passwordError,
-                password2Error = passwordError
-            )
-        } else {
-            uiState.value = state.copy(
-                password = newValue,
-                passwordError = passwordError,
-//                password2Error = passwordError
-            )
+        uiState.value = uiState.value.copy(
+            password = newValue,
+            passwordError = passwordError,
+        )
+    }
+
+    fun onPassword2Change(newValue: String) {
+        var passwordError: String? = null
+        if (!uiState.value.showLogin) {
+            if (newValue != uiState.value.password) {
+                passwordError = "Passwörter stimmen nicht überein"
+            }
         }
+
+        uiState.value = uiState.value.copy(
+            password2 = newValue,
+            password2Error = passwordError
+        )
     }
 
     fun onChangeAuthentication() {
@@ -140,9 +126,20 @@ class AuthenticationViewModel(application: Application) : AndroidViewModel(appli
                     } else {
                         ApiLog("Kein Token erhalten")
                         when (response.code()) {
-                            401 -> _errorEvent.emit("Ungültige Anmeldedaten")
-                            500 -> _errorEvent.emit("Serverfehler, bitte später erneut versuchen")
-                            else -> _errorEvent.emit("Fehler: ${response.code()}")
+                            401 -> SnackbarManager.showMessage(
+                                "Ungültige Anmeldedaten",
+                                type = SnackbarType.Error
+                            )
+
+                            500 -> SnackbarManager.showMessage(
+                                "Serverfehler, bitte später erneut versuchen",
+                                type = SnackbarType.Error
+                            )
+
+                            else -> SnackbarManager.showMessage(
+                                "Fehler: ${response.code()}",
+                                type = SnackbarType.Error
+                            )
                         }
                     }
                 } else {
@@ -153,11 +150,18 @@ class AuthenticationViewModel(application: Application) : AndroidViewModel(appli
                         val token = response.body()?.data?.token
                         if (token != null) {
                             ApiLog("Registrierung erfolgreich")
+                            SnackbarManager.showMessage(
+                                "Registrierung erfolgreich",
+                                SnackbarType.Info
+                            )
                             authManager.saveToken(token)
                             _loginSuccessEvent.emit(Unit)
                         } else {
                             ApiLog("Registrierung fehlgeschlagen")
-                            _errorEvent.emit("Registrierung fehlgeschlagen")
+                            SnackbarManager.showMessage(
+                                "Registrierung fehlgeschlagen",
+                                SnackbarType.Error
+                            )
                         }
                     } else {
                         ApiLog("Kein Token erhalten")
@@ -195,8 +199,10 @@ class AuthenticationViewModel(application: Application) : AndroidViewModel(appli
         }
 
         if (state.showLogin
+            && state.emailError == null
             && !state.email.isEmpty()
-            && !state.password.isEmpty()){
+            && !state.password.isEmpty()
+        ) {
             return true
         }
 
@@ -205,7 +211,8 @@ class AuthenticationViewModel(application: Application) : AndroidViewModel(appli
             && !state.password.isEmpty()
             && !state.password2.isEmpty()
             && state.emailError == null
-            && state.passwordError == null) {
+            && state.passwordError == null
+        ) {
             return true
         }
         return false

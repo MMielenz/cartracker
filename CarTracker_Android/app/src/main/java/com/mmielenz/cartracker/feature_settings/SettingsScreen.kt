@@ -5,13 +5,11 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -35,7 +33,7 @@ import com.mmielenz.cartracker.core.ui.components.Car
 import com.mmielenz.cartracker.core.ui.components.ChoiceBox
 import com.mmielenz.cartracker.core.ui.components.Header
 import com.mmielenz.cartracker.core.ui.components.InputTextField
-import com.mmielenz.cartracker.core.ui.components.SimpleScrollbar
+import com.mmielenz.cartracker.core.ui.components.LoadingIndicator
 import com.mmielenz.cartracker.core.ui.theme.Red
 import kotlinx.coroutines.flow.collectLatest
 
@@ -60,129 +58,146 @@ fun SettingsScreen(
         viewModel.loadData()
     }
 
-
-    Column(
-        modifier = modifier
+    Box(
+        modifier = Modifier
             .fillMaxSize()
-            .verticalScroll(scrollState)
-            .padding(horizontal = 20.dp, vertical = 15.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        Header("Einstellungen")
-        Header(text = "Hallo ${state.email}!", large = false, contentAlignment = Alignment.TopStart)
+        if (state.isLoading) {
+            LoadingIndicator()
+        }
 
-        OutlinedCard(
-            modifier = Modifier.padding(top = 40.dp),
-            colors = CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.background
-            ),
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.onBackground),
+        Column(
+            modifier = modifier
+                .fillMaxSize()
+                .verticalScroll(scrollState)
+                .padding(horizontal = 20.dp, vertical = 15.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(14.dp)
+            Header("Einstellungen")
+            Header(
+                text = "Hallo ${state.email}!",
+                large = false,
+                contentAlignment = Alignment.TopStart
+            )
+
+            OutlinedCard(
+                modifier = Modifier.padding(top = 40.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.background
+                ),
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.onBackground),
             ) {
-                if (state.isAddingCar) {
-                    Header(text = "Neues Auto anlegen", large = false)
-                    InputTextField(
-                        textValue = state.carName,
-                        onValueChange = { viewModel.onCarNameInput(it) },
-                        textLabel = "Bezeichnung oder Name",
-                        error = state.carNameError,
-                        enabled = !state.isLoading
-                    )
-                    ChoiceBox(
-                        value = state.fuelType,
-                        items = state.fuelTypes,
-                        onAction = { viewModel.onFuelTypeChange(it) },
-                        labelText = "Kraftstoffart",
-                        icon = Icons.Default.GasMeter,
-                        iconDescription = "Kraftstoff auswählen",
-                        enabled = !state.isLoading
-                    )
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(top = 10.dp),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        Button(
-                            onClick = {
-                                viewModel.onAddCar()
-                            },
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(14.dp)
+                ) {
+                    if (state.isAddingCar) {
+                        Header(text = "Neues Auto anlegen", large = false)
+                        InputTextField(
+                            textValue = state.carName,
+                            onValueChange = { viewModel.onCarNameInput(it) },
+                            textLabel = "Bezeichnung oder Name",
+                            error = state.carNameError,
+                            enabled = !state.isLoading
+                        )
+                        ChoiceBox(
+                            value = state.fuelType,
+                            items = state.fuelTypes,
+                            onAction = { viewModel.onFuelTypeChange(it) },
+                            labelText = "Kraftstoffart",
+                            icon = Icons.Default.GasMeter,
+                            iconDescription = "Kraftstoff auswählen",
+                            enabled = !state.isLoading
+                        )
+                        Row(
                             modifier = Modifier
-                                .height(60.dp)
-                                .weight(1f),
-                            enabled = state.carName.length > 1
+                                .fillMaxWidth()
+                                .padding(top = 10.dp),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
-                            Text("Anlegen")
-                        }
-                        Button(
-                            onClick = {
-                                viewModel.onDismissAddingCar()
-                            },
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = Red,
-                            ),
-                            modifier = Modifier
-                                .height(60.dp)
-                                .weight(0.7f)
-                        ) {
-                            Text("Abrechen")
-                        }
-                    }
-                } else {
-                    Header(text = "Ihre Autos", large = false)
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .heightIn(max = 300.dp)
-                    ) {
-                        LazyColumn(
-                            state = listState,
-                            modifier = Modifier
-                                .padding(end = 12.dp)
-                        ) {
-                            items(state.currentCars) { currentEntry ->
-                                Car(currentEntry, Modifier.fillMaxWidth())
+                            Button(
+                                onClick = {
+                                    viewModel.onAddCar()
+                                },
+                                modifier = Modifier
+                                    .height(60.dp)
+                                    .weight(1f),
+                                enabled = state.carName.length > 1
+                            ) {
+                                Text("Anlegen")
+                            }
+                            Button(
+                                onClick = {
+                                    viewModel.onDismissAddingCar()
+                                },
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = Red,
+                                ),
+                                modifier = Modifier
+                                    .height(60.dp)
+                                    .weight(0.7f)
+                            ) {
+                                Text("Abrechen")
                             }
                         }
-                        SimpleScrollbar(
-                            listState = listState,
-                            modifier = Modifier
-                                .fillMaxHeight()
-                                .width(6.dp)
-                                .align(Alignment.TopEnd)
-                        )
-                    }
+                    } else {
+                        Header(text = "Ihre Autos", large = false)
 
-                    Button(
-                        onClick = {
-                            viewModel.onIsAddingCar()
-                        },
-                        modifier = Modifier
-                            .padding(top = 40.dp)
-                            .fillMaxWidth()
-                            .height(60.dp)
-                    ) {
-                        Text("Neues Auto anlegen")
+                        if (state.currentCars.isEmpty()) {
+                            Text("Keine Autos vorhanden")
+                        } else {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .heightIn(max = 60.dp * state.currentCars.size)
+                            ) {
+                                LazyColumn(
+                                    state = listState,
+                                    modifier = Modifier
+                                        .padding(end = 12.dp)
+                                ) {
+                                    items(state.currentCars) { currentEntry ->
+                                        Car(currentEntry, Modifier.fillMaxWidth())
+                                    }
+                                }
+//                                SimpleScrollbar(
+//                                    listState = listState,
+//                                    modifier = Modifier
+//                                        .fillMaxHeight()
+//                                        .width(6.dp)
+//                                        .align(Alignment.TopEnd)
+//                                )
+                            }
+                        }
+
+                        Button(
+                            onClick = {
+                                viewModel.onIsAddingCar()
+                            },
+                            modifier = Modifier
+                                .padding(top = 40.dp)
+                                .fillMaxWidth()
+                                .height(60.dp)
+                        ) {
+                            Text("Neues Auto anlegen")
+                        }
                     }
                 }
             }
-        }
 
-        Button(
-            onClick = {
-                viewModel.onLogOut()
-            },
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(top = 40.dp)
-                .height(60.dp)
-        ) {
-            Text("Logout")
+            Button(
+                onClick = {
+                    viewModel.onLogOut()
+                },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 40.dp)
+                    .height(60.dp)
+            ) {
+                Text("Logout")
+            }
         }
     }
 }

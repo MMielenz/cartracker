@@ -15,5 +15,4 @@ data class AuthenticationUiState(
     val passwordError: String? = null,
     val password2: String = "",
     val password2Error: String? = null,
-    val differentPasswords: Boolean = false
 )

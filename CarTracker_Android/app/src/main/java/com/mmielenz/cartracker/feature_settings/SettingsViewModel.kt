@@ -38,9 +38,11 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
     private fun postCar(car: Car) {
         Log.d("Api", "Start Post Car")
         viewModelScope.launch {
+            setLoading(true)
             try {
                 val response = RetrofitClient.apiService.postCar(car)
                 if (response.isSuccessful) {
+                    loadData(reload = true)
                     SnackbarManager.showSuccessfulAdded()
                 } else {
                     SnackbarManager.showMessage("Fehler beim Speichern", SnackbarType.Error)
@@ -50,6 +52,7 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
                 SnackbarManager.showNoServerConnection()
                 ApiLog("" + e.message)
             }
+            setLoading(false)
         }
     }
 
@@ -130,7 +133,6 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
             carName = "",
             fuelType = uiState.value.fuelTypes[0]
         )
-        loadData(reload = true)
     }
 
     fun onLogOut() {

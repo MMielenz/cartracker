@@ -29,6 +29,7 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.mmielenz.cartracker.core.models.Car
 import com.mmielenz.cartracker.core.ui.components.ChoiceBox
 import com.mmielenz.cartracker.core.ui.components.DatePickerModal
 import com.mmielenz.cartracker.core.ui.components.Header
@@ -66,14 +67,14 @@ fun FuelReceiptScreen(
             Header("Tankbelegerfassung")
 
 
-            ChoiceBox(
-                value = state.car,
-                items = state.cars,
+            ChoiceBox<Car>(
+                value = viewModel.uiState.value.car,
+                items = viewModel.uiState.value.cars,
                 onAction = { viewModel.onCarChange(it) },
                 labelText = "Auto",
                 icon = Icons.Default.DirectionsCar,
                 iconDescription = "Auto auswählen",
-                enabled = !state.isLoading
+                enabled = !viewModel.uiState.value.isLoading
             )
 
             OutlinedTextField(
