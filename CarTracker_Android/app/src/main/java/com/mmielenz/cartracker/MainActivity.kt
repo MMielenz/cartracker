@@ -74,6 +74,7 @@ class MainActivity : ComponentActivity() {
 
                 LaunchedEffect(Unit) {
                     SnackbarManager.messages.collect { msg ->
+                        snackbarHostState.currentSnackbarData?.dismiss()
                         snackbarHostState.showSnackbar(message = SnackbarMessageSerializer.toString(msg))
                     }
                 }

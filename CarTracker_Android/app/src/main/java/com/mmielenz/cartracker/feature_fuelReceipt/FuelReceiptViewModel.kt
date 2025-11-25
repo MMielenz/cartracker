@@ -40,6 +40,7 @@ class FuelReceiptViewModel : ViewModel() {
     private fun postFuelReceipt(receipt: Receipt) {
         Log.d("Api", "Start Post Fuel Receipt")
         viewModelScope.launch {
+            setLoading(true)
             try {
                 val response = RetrofitClient.apiService.postReceipt(receipt)
                 if (response.isSuccessful) {
@@ -51,6 +52,8 @@ class FuelReceiptViewModel : ViewModel() {
             } catch (e: Exception) {
                 SnackbarManager.showNoServerConnection()
                 ApiLog("" + e.message)
+            } finally {
+                setLoading(false)
             }
         }
     }
@@ -179,6 +182,19 @@ class FuelReceiptViewModel : ViewModel() {
 
     fun isButtonAddEnabled(): Boolean {
         val state = uiState.value
-        return !(state.isLoading || state.fuelAmountError != null || state.kilometersError != null || state.costError != null)
+        if (!state.isLoading
+            && state.car != null
+            && state.cost > 0.0
+            && state.costError == null
+            && state.fuelAmount > 0.0
+            && state.fuelAmountError == null
+            && state.kilometers > 0.0
+            && state.kilometersError == null
+        ) {
+            return true
+        }
+
+        return false
+
     }
 }

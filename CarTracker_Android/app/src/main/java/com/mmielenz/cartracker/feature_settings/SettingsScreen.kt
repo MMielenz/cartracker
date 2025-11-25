@@ -119,17 +119,6 @@ fun SettingsScreen(
                         ) {
                             Button(
                                 onClick = {
-                                    viewModel.onAddCar()
-                                },
-                                modifier = Modifier
-                                    .height(60.dp)
-                                    .weight(1f),
-                                enabled = state.carName.length > 1
-                            ) {
-                                Text("Anlegen")
-                            }
-                            Button(
-                                onClick = {
                                     viewModel.onDismissAddingCar()
                                 },
                                 colors = ButtonDefaults.buttonColors(
@@ -140,6 +129,17 @@ fun SettingsScreen(
                                     .weight(0.7f)
                             ) {
                                 Text("Abrechen")
+                            }
+                            Button(
+                                onClick = {
+                                    viewModel.onAddCar()
+                                },
+                                modifier = Modifier
+                                    .height(60.dp)
+                                    .weight(1f),
+                                enabled = state.carName.length > 1
+                            ) {
+                                Text("Anlegen")
                             }
                         }
                     } else {

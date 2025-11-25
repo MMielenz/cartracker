@@ -51,7 +51,6 @@ fun FuelReceiptsPage(
                         .align(Alignment.TopEnd)
                 )
             }
-
         }
     }
 }

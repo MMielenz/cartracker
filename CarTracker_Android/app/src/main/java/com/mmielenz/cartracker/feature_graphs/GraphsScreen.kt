@@ -25,6 +25,7 @@ import com.mmielenz.cartracker.core.ui.components.Header
 import com.mmielenz.cartracker.core.ui.components.LoadingIndicator
 import com.mmielenz.cartracker.core.ui.theme.LightGray
 import com.mmielenz.cartracker.feature_graphs.horizontalPages.FuelReceiptsPage
+import com.mmielenz.cartracker.feature_graphs.horizontalPages.FuelReceiptsPriceChartPage
 
 @Composable
 fun GraphsScreen(
@@ -61,7 +62,7 @@ fun GraphsScreen(
                 {
                     FuelReceiptsPage(state.receipts)
                 },
-//                { FuelReceiptsPage(listOf()) },
+                { FuelReceiptsPriceChartPage() },
             )
             val pagerState = rememberPagerState(
                 pageCount = { pages.size })

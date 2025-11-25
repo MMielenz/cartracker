@@ -71,4 +71,7 @@ dependencies {
     // Retrofit
     implementation(libs.retrofit)
     implementation(libs.converter.gson)
+
+    // Charts
+    implementation (libs.compose.charts)
 }
