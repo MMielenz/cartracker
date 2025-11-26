@@ -21,6 +21,7 @@ fun HorizontalPage(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
+                .padding(bottom = 50.dp)
         ) {
             content()
         }

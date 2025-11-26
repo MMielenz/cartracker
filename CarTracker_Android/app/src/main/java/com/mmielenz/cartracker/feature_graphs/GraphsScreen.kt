@@ -39,7 +39,6 @@ fun GraphsScreen(
     }
 
 
-
     Box(
         modifier = Modifier.fillMaxSize()
     ) {
