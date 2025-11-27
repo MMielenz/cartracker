@@ -68,13 +68,13 @@ fun FuelReceiptScreen(
 
 
             ChoiceBox<Car>(
-                value = viewModel.uiState.value.car,
-                items = viewModel.uiState.value.cars,
+                value = state.car,
+                items = state.cars,
                 onAction = { viewModel.onCarChange(it) },
                 labelText = "Auto",
                 icon = Icons.Default.DirectionsCar,
                 iconDescription = "Auto auswählen",
-                enabled = !viewModel.uiState.value.isLoading
+                enabled = !state.isLoading
             )
 
             OutlinedTextField(

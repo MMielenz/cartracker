@@ -1,6 +1,7 @@
 package com.mmielenz.cartracker.feature_graphs
 
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -52,14 +53,19 @@ fun GraphsScreen(
                 .fillMaxSize()
                 .padding(horizontal = 20.dp, vertical = 15.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
-//                    verticalArrangement = Arrangement.SpaceBetween,
         ) {
             Header("Statistiken")
 
 
             val pages: List<@Composable () -> Unit> = listOf(
                 {
-                    FuelReceiptsPage(state.receipts)
+                    FuelReceiptsPage(
+                        receipts = state.receipts,
+                        selectedCar = state.car,
+                        cars = state.cars,
+                        onCarChange = { viewModel.onCarChange(it) },
+                        enabled = !state.isLoading
+                        )
                 },
                 { FuelReceiptsPriceChartPage() },
             )
@@ -80,7 +86,6 @@ fun GraphsScreen(
                 Modifier
                     .wrapContentHeight()
                     .fillMaxWidth(),
-//                    .padding(bottom = 8.dp),
                 horizontalArrangement = Arrangement.Center
             ) {
                 repeat(pagerState.pageCount) { iteration ->
@@ -90,10 +95,9 @@ fun GraphsScreen(
                         modifier = Modifier
                             .padding(2.dp)
                             .clip(shape = RoundedCornerShape(4.dp))
-//                            .background(color)
+                            .background(color)
                             .height(5.dp)
                             .width(40.dp)
-//                            .size(16.dp)
                     )
                 }
 

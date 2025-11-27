@@ -17,6 +17,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.mmielenz.cartracker.core.models.FuelType
 import com.mmielenz.cartracker.core.models.Receipt
 import com.mmielenz.cartracker.core.ui.theme.LightGreen
 import com.mmielenz.cartracker.core.util.formatGerman
@@ -55,7 +56,8 @@ fun FuelReceipt(
                     fontSize = 18.sp,
                     fontWeight = FontWeight.Bold,
                     color = LightGreen,
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier
+                        .weight(1f)
                         .padding(start = 8.dp),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -68,6 +70,20 @@ fun FuelReceipt(
             Text(text = "${receipt.fuelAmount.toStringLocale()} Liter für ${receipt.cost.toStringLocale()} Euro")
         }
 
-        Text(text = "$formattedPricePerLiter Euro pro Liter")
+        Row(modifier = Modifier.fillMaxWidth()) {
+            Text(text = "$formattedPricePerLiter Euro pro Liter")
+
+            Text(
+                text = if (receipt.Car?.fuelType == FuelType.PETROL) "Benzin" else "Diesel",
+                fontSize = 18.sp,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(start = 8.dp),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                textAlign = TextAlign.End,
+            )
+        }
     }
 }
