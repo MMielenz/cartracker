@@ -167,9 +167,15 @@ class FuelReceiptViewModel : ViewModel() {
                 }
                 println(response)
 
+                var setCar: Car? = null
+                if (uiState.value.car != null) {
+                    setCar = uiState.value.car
+                } else if (cars.isNotEmpty()) {
+                    setCar = cars[0]
+                }
                 uiState.value = uiState.value.copy(
                     cars = cars,
-                    car = if (cars.isNotEmpty()) cars[0] else null
+                    car = setCar
                 )
             } catch (e: Exception) {
                 SnackbarManager.showNoServerConnection()

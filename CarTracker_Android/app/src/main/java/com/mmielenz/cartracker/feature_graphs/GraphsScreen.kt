@@ -60,7 +60,7 @@ fun GraphsScreen(
             val pages: List<@Composable () -> Unit> = listOf(
                 {
                     FuelReceiptsPage(
-                        receipts = state.receipts,
+                        receipts = state.filteredReceipts,
                         selectedCar = state.car,
                         cars = state.cars,
                         onCarChange = { viewModel.onCarChange(it) },

@@ -19,24 +19,44 @@ class GraphsViewModel : ViewModel() {
         uiState.value = uiState.value.copy(isLoading = loading)
     }
 
+    private fun getFilteredReceipts(filter: Car): List<Receipt> {
+        var filteredReceipts = uiState.value.receipts
+        if (filter.id != defaultCar.id) {
+            filteredReceipts = uiState.value.receipts.filter { receipt -> receipt.Car?.id == filter.id }
+        }
+        return filteredReceipts
+    }
+
     fun onCarChange(newValue: Car) {
+        val filtered = getFilteredReceipts(newValue)
         uiState.value = uiState.value.copy(
-            car = newValue
+            car = newValue,
+            filteredReceipts = filtered
         )
     }
 
     fun loadData() {
         viewModelScope.launch {
             try {
-                val response = RetrofitClient.apiService.getReceipts()
+                val receiptsResponse = RetrofitClient.apiService.getReceipts()
                 var receipts: List<Receipt> = listOf()
-                if (response.isSuccessful) {
-                    receipts = response.body()?.data!!
+                if (receiptsResponse.isSuccessful) {
+                    receipts = receiptsResponse.body()?.data!!
                 }
-
-                println(receipts[0])
                 uiState.value = uiState.value.copy(
                     receipts = receipts
+                )
+
+                val carsResponse = RetrofitClient.apiService.getCars()
+                var cars: List<Car> = listOf()
+                if (carsResponse.isSuccessful) {
+                    cars = carsResponse.body()?.data!!
+                }
+
+                val filtered = getFilteredReceipts(uiState.value.car)
+                uiState.value = uiState.value.copy(
+                    filteredReceipts = filtered,
+                    cars = listOf(defaultCar) + cars
                 )
             } catch (e: Exception) {
                 ApiLog("Fehler: ${e.message}")

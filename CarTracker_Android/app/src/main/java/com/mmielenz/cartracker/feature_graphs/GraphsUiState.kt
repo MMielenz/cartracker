@@ -5,7 +5,7 @@ import com.mmielenz.cartracker.core.models.FuelType
 import com.mmielenz.cartracker.core.models.Receipt
 import java.util.UUID
 
-private val defaultCar = Car(UUID(0L, 0L), "Alle Autos", fuelType = FuelType.PETROL)
+val defaultCar = Car(UUID(0L, 0L), "Alle Autos", fuelType = FuelType.PETROL)
 
 
 data class GraphsUiState(
@@ -13,5 +13,6 @@ data class GraphsUiState(
 
     val car: Car = defaultCar,
     val cars: List<Car> = listOf(defaultCar),
-    val receipts: List<Receipt> = listOf()
+    val receipts: List<Receipt> = listOf(),
+    val filteredReceipts: List<Receipt> = listOf()
 )
