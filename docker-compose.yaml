@@ -21,9 +21,9 @@ services:
     restart: always
     shm_size: 128mb
     environment:
-      POSTGRES-USER: postgres
-      POSTGRES_PASSWORD: example
-      POSTGRES_DB: carTracker
+      POSTGRES-USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
     volumes:
       - postgres_data:/var/lib/postgresql/data
     networks:

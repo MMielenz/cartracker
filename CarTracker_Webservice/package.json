@@ -6,10 +6,9 @@
   "scripts": {
     "start": "nodemon ./src/app.js",
     "swagger": "node ./src/swagger/swagger.js",
-    "resetDb": "node ./src/db/resetDatabase.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "resetDb": "node ./src/db/resetDatabase.js"
   },
-  "author": "",
+  "author": "Michael Mielenz",
   "license": "ISC",
   "description": "",
   "dependencies": {
@@ -24,7 +23,8 @@
     "jsonwebtoken": "^9.0.2",
     "express-jwt": "8.5.1",
     "bcrypt": "6.0.0",
-    "crypto":"^1.0.1"
+    "crypto": "^1.0.1",
+    "nodemailer": "^7.0.11"
   },
   "devDependencies": {
     "swagger-autogen": "^2.23.7"

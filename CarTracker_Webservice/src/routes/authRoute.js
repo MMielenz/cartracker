@@ -1,9 +1,12 @@
 import express from 'express';
-import db from '../db/db.js';
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
+import crypto from 'crypto';
+import db from '../db/db.js';
 import ResponseModel from '../models/responseModel.js';
 import ErrorResponseModel from '../models/errorResponseModel.js';
+import sendMail from '../nodemailer/sendMail.js';
+import { oneTimePasswordText } from '../nodemailer/mailTexts.js';
 
 const authRoute = express.Router();
 const JWT_SECRET = process.env.TOKEN_KEY;
@@ -26,7 +29,7 @@ authRoute.post('/register', async (req, res) => {
     });
 
     const token = genToken(newUser.id, data.email);
-    return res.status(200).send(new ResponseModel(true, 'User registriert', { token: token }));
+    return res.status(200).send(new ResponseModel(true, 'User registered', { token: token }));
   } catch (error) {
     return res.status(500).send(new ErrorResponseModel(error));
   }
@@ -48,13 +51,74 @@ authRoute.post('/login', async (req, res) => {
     }
 
     const isValid = await bcrypt.compare(data.password, result.hashedPassword);
-    if (!isValid) return res.status(401).send('Ungültiges Passwort');
+    if (!isValid) return res.status(401).send(new ErrorResponseModel('Invalid Password'));
 
     const token = genToken(result.id, data.email);
     return res.status(200).send(new ResponseModel(true, 'Authentication successful', { token: token }));
   } catch (error) {
     return res.status(500).send(new ErrorResponseModel(error));
   }
+});
+
+authRoute.post('/createOneTimeLogin', async (req, res) => {
+  try {
+    const data = req.body;
+
+    const oneTimePassword = crypto.randomBytes(20).toString('hex');
+    const hashedOneTimePassword = await bcrypt.hash(oneTimePassword, 10);
+
+    await db.sequelize.transaction(async (t) => {
+      const [affectedRows] = await db.user.update(
+        {
+          hashedOneTimePassword: hashedOneTimePassword
+        },
+        {
+          where: {
+            email: data.email
+          },
+          transaction: t,
+        }
+      );
+
+      if (affectedRows === 0) {
+        throw new Error("No User has been found");
+      }
+
+      // send mail
+      const subject = 'Einmalpasswort';
+      const text = oneTimePasswordText(data.email, oneTimePassword);
+      await sendMail(data.email, subject, text);
+    });
+
+    return res.status(200).send(new ResponseModel(true, 'Password generated and send', {}));
+  } catch (error) {
+    return res.status(500).send(new ErrorResponseModel(error));
+  };
+});
+
+authRoute.post('/oneTimeLogin', async (req, res) => {
+  try {
+    const data = req.body;
+
+    const result = await db.user.findOne({
+      attributes: ['id', 'hashedOneTimePassword'],
+      where: {
+        email: data.email,
+      },
+    });
+
+    if (result == null) {
+      return res.status(401).send(new ErrorResponseModel('User was not found'));
+    }
+
+    const isValid = await bcrypt.compare(data.oneTimePassword, result.hashedOneTimePassword);
+    if (!isValid) return res.status(401).send(new ErrorResponseModel('Invalid Password'));
+
+    const token = genToken(result.id, data.email);
+    return res.status(200).send(new ResponseModel(true, 'Authentication successful', { token: token }));
+  } catch (error) {
+    return res.status(500).send(new ErrorResponseModel(error));
+  };
 });
 
 export default authRoute;

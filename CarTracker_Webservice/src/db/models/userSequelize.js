@@ -10,11 +10,16 @@ export default (sequelize, Sequelize) => {
       email: {
         type: Sequelize.STRING(150),
         allowNull: false,
+        unique: true
       },
       hashedPassword: {
         type: Sequelize.STRING(150),
         allowNull: false,
       },
+      hashedOneTimePassword: {
+        type: Sequelize.STRING(60),
+        defaultValue: null,
+      }
     },
     {
       freezeTableName: true,

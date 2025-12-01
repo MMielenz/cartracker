@@ -3,14 +3,12 @@ import User from './models/userSequelize.js';
 import FuelReceipt from './models/fuelReceiptSequelize.js';
 import Car from './models/carSequelize.js';
 
-// const username = process.env.MARIADB_USERNAME;
-// const password = process.env.MARIADB_PASSWORD;
-// const host = process.env.MARIADB_HOST;
 
-const username = 'postgres';
-const password = 'example';
-const host = 'db_service';
-const database = 'carTracker';
+const host = process.env.POSTGRES_HOST;
+const username = process.env.POSTGRES_USERNAME;
+const password = process.env.POSTGRES_PASSWORD;
+const database = process.env.POSTGRES_DATABASE;
+
 
 const sequelize = new Sequelize(database, username, password, {
   host: host,
