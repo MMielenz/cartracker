@@ -21,7 +21,8 @@ class AuthenticationViewModel(application: Application) : AndroidViewModel(appli
     private val _loginSuccessEvent = MutableSharedFlow<Unit>()
     val loginSuccessEvent = _loginSuccessEvent.asSharedFlow()
     private val authManager = AuthManager(application.applicationContext)
-    private val mailRegex = Regex("\\w+@\\w+.\\w+")
+    val mailRegex = Regex("^.+@.+\\..+$")
+
     val initValues = uiState.value
     val allowedSpecialCaracters = "!§$%&/()=?_.€<>|"
 
