@@ -14,10 +14,12 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.mmielenz.cartracker.core.ui.components.Header
@@ -113,6 +115,19 @@ fun AuthenticationScreen(
             ) {
                 Text(state.authenticationText)
             }
+        }
+
+        TextButton(
+            onClick = { },
+            enabled = !state.isLoading,
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .padding(bottom = 100.dp)
+        ) {
+            Text(
+                "Passwort vergessen?\nHier klicken um das Passwort zurückzusetzen",
+                textAlign = TextAlign.Center
+            )
         }
     }
 }
