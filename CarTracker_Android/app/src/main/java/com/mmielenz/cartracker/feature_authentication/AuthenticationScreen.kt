@@ -33,7 +33,8 @@ import kotlinx.coroutines.flow.collectLatest
 fun AuthenticationScreen(
     modifier: Modifier = Modifier,
     viewModel: AuthenticationViewModel = viewModel(),
-    onLoginSuccess: () -> Unit
+    onLoginSuccess: () -> Unit,
+    onOneTimeLogin: () -> Unit,
 ) {
     val state = viewModel.uiState.value
     val focusManager = LocalFocusManager.current
@@ -118,7 +119,7 @@ fun AuthenticationScreen(
         }
 
         TextButton(
-            onClick = { },
+            onClick = { onOneTimeLogin() },
             enabled = !state.isLoading,
             modifier = Modifier
                 .align(Alignment.BottomCenter)

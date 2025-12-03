@@ -38,5 +38,6 @@ enum class Destination(
         icon = Icons.Default.Settings,
         contentDescription = "Settings"
     ),
-    AUTHENTICATION(route = "authentication", showInBottomBar = false)
+    AUTHENTICATION(route = "authentication", showInBottomBar = false),
+    ONE_TIME_LOGIN(route = "one_time_authentication", showInBottomBar = false),
 }
