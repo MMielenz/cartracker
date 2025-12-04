@@ -11,3 +11,9 @@ data class ApiResponseObject<T>(
     val message: String,
     val data: T
 )
+
+data class ApiResponseEmpty(
+    val success: Boolean,
+    val message: String,
+    val data: Unit
+)

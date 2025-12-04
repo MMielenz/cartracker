@@ -4,6 +4,7 @@ import com.mmielenz.cartracker.core.models.Car
 import com.mmielenz.cartracker.core.models.Jwt
 import com.mmielenz.cartracker.core.models.Receipt
 import com.mmielenz.cartracker.core.models.UserCredentials
+import com.mmielenz.cartracker.core.models.UserEMail
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.GET
@@ -28,4 +29,10 @@ interface ApiService {
 
     @POST("auth/login")
     suspend fun login(@Body userCredentials: UserCredentials): Response<ApiResponseObject<Jwt>>
+
+    @POST("auth/createOneTimeLogin")
+    suspend fun createOneTimeLogin(@Body userEMail: UserEMail): Response<ApiResponseEmpty>
+
+    @POST("auth/oneTimeLogin")
+    suspend fun oneTimeLogin(@Body userEMail: UserEMail): Response<ApiResponseObject<Jwt>>
 }
