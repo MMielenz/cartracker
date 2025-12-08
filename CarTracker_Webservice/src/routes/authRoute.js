@@ -64,7 +64,7 @@ authRoute.post('/createOneTimeLogin', async (req, res) => {
   try {
     const data = req.body;
 
-    const oneTimePassword = crypto.randomBytes(20).toString('hex');
+    const oneTimePassword = crypto.randomBytes(5).toString('hex');
     const hashedOneTimePassword = await bcrypt.hash(oneTimePassword, 10);
 
     await db.sequelize.transaction(async (t) => {
@@ -81,7 +81,7 @@ authRoute.post('/createOneTimeLogin', async (req, res) => {
       );
 
       if (affectedRows === 0) {
-        throw new Error("No User has been found");
+        return res.status(401).send(new ErrorResponseModel("No user has been found"))
       }
 
       // send mail
@@ -117,6 +117,46 @@ authRoute.post('/oneTimeLogin', async (req, res) => {
     const token = genToken(result.id, data.email);
     return res.status(200).send(new ResponseModel(true, 'Authentication successful', { token: token }));
   } catch (error) {
+    return res.status(500).send(new ErrorResponseModel(error));
+  };
+});
+
+authRoute.post('/setNewPassword', async (req, res) => {
+  try {
+    const data = req.body;
+    console.log(data);
+    const hashedPassword = await bcrypt.hash(data.password, 10);
+
+    let user;
+    await db.sequelize.transaction(async (t) => {
+      const [affectedRows] = await db.user.update(
+        {
+          hashedOneTimePassword: null,
+          hashedPassword: hashedPassword
+        },
+        {
+          where: {
+            email: data.email
+          },
+          transaction: t,
+        }
+      );
+
+      if (affectedRows === 0) {
+        return res.status(401).send(new ErrorResponseModel("No user has been found"))
+      }
+
+      user = await db.user.findOne(
+        {
+          where: { email: data.email }
+        }
+      );
+    });
+
+    const token = genToken(user.id, data.email);
+    return res.status(200).send(new ResponseModel(true, 'Authentication successful', { token: token }));
+  } catch (error) {
+    console.log(error);
     return res.status(500).send(new ErrorResponseModel(error));
   };
 });
