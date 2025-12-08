@@ -8,9 +8,12 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
@@ -35,6 +38,7 @@ fun OneTimeLoginScreen(
 ) {
     val state = viewModel.uiState.value
     val focusManager = LocalFocusManager.current
+    val scrollState = rememberScrollState()
 
 
     LaunchedEffect(Unit) {
@@ -44,8 +48,7 @@ fun OneTimeLoginScreen(
     }
 
     Box(
-        modifier = Modifier
-            .fillMaxSize()
+        modifier = Modifier.fillMaxSize()
     ) {
         if (state.isLoading) {
             LoadingIndicator()
@@ -54,18 +57,18 @@ fun OneTimeLoginScreen(
         Column(
             modifier = modifier
                 .fillMaxSize()
+                .verticalScroll(scrollState)
                 .padding(horizontal = 20.dp)
                 .padding(top = 30.dp)
                 .pointerInput(Unit) {
                     detectTapGestures(onTap = {
                         focusManager.clearFocus()
                     })
-                },
-            verticalArrangement = Arrangement.spacedBy(15.dp)
+                }, verticalArrangement = Arrangement.spacedBy(15.dp)
         ) {
             Header("Passwort zurücksetzen")
             Header(
-                text = "Geben Sie Ihre E-Mail ein:",
+                text = viewModel.subHeadingText(),
                 large = false,
                 contentAlignment = Alignment.CenterStart
             )
@@ -78,80 +81,84 @@ fun OneTimeLoginScreen(
                 error = state.emailError
             )
 
-            Button(
-                enabled = viewModel.isGetOneTimePasswordEnabled(),
-                onClick = {
-                    focusManager.clearFocus()
-                    viewModel.onGetOneTimePassword()
-                },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(60.dp)
-            ) {
-                Text("Eimalpasswort anfordern")
-            }
+            if (!state.isOnetimePasswordValid) {
+                if (!state.hasOneTimePassword) {
+                    Button(
+                        enabled = viewModel.isGetOneTimePasswordEnabled(), onClick = {
+                            focusManager.clearFocus()
+                            viewModel.onGetOneTimePassword()
+                        }, modifier = Modifier
+                            .fillMaxWidth()
+                            .height(60.dp)
+                    ) {
+                        Text("Einmalpasswort anfordern")
+                    }
 
+                    TextButton(
+                        onClick = {
+                            focusManager.clearFocus()
+                            viewModel.onHasAlreadyOneTimePassword()
+                        },
+                    ) {
+                        Text("Einmalpasswort schon vorhanden?")
+                    }
+                } else {
+                    PasswordTextField(
+                        textValue = state.oneTimePassword,
+                        onValueChange = { viewModel.onOneTimePasswordChange(it) },
+                        textLabel = "Einmalpasswort",
+                        enabled = !state.isLoading,
+                        error = state.oneTimePasswordError,
+                        keyboardOptions = KeyboardOptions(
+                            imeAction = ImeAction.Next
+                        )
+                    )
 
-            if (state.hasOneTimePassword) {
+                    Button(
+                        enabled = state.oneTimePasswordError == null, onClick = {
+                            focusManager.clearFocus()
+                            viewModel.onVerifyOneTimePassword()
+                        }, modifier = Modifier
+                            .fillMaxWidth()
+                            .height(60.dp)
+                    ) {
+                        Text("Eimalpasswort prüfen")
+                    }
+                }
+            } else {
                 PasswordTextField(
-                    textValue = state.oneTimePassword,
-                    onValueChange = { viewModel.onOneTimePasswordChange(it) },
-                    textLabel = "Einmalpasswort",
+                    textValue = state.password,
+                    onValueChange = { viewModel.onPasswordChange(it) },
+                    textLabel = "Neues Passwort",
                     enabled = !state.isLoading,
-                    error = state.oneTimePasswordError,
+                    error = state.passwordError,
                     keyboardOptions = KeyboardOptions(
-                        imeAction = ImeAction.Next
+                        imeAction = ImeAction.Done
                     )
                 )
 
+                PasswordTextField(
+                    textValue = state.password2,
+                    onValueChange = { viewModel.onPassword2Change(it) },
+                    textLabel = "Passwort wiederholen",
+                    enabled = !state.isLoading,
+                    error = state.password2Error
+                )
+
                 Button(
-                    enabled = state.oneTimePasswordError == null,
+                    enabled = !state.isLoading && state.passwordError == null && state.password2Error == null,
                     onClick = {
                         focusManager.clearFocus()
-                        viewModel.onVerifyOneTimePassword()
+                        viewModel.onSetNewPassword()
                     },
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(60.dp)
                 ) {
-                    Text("Eimalpasswort prüfen")
-                }
-
-
-                if (state.isOnetimePasswordValid) {
-                    PasswordTextField(
-                        textValue = state.password,
-                        onValueChange = { viewModel.onPasswordChange(it) },
-                        textLabel = "Passwort",
-                        enabled = !state.isLoading,
-                        error = state.passwordError,
-                        keyboardOptions = KeyboardOptions(
-                            imeAction =  ImeAction.Done
-                        )
-                    )
-
-                    PasswordTextField(
-                        textValue = state.password2,
-                        onValueChange = { viewModel.onPassword2Change(it) },
-                        textLabel = "Passwort wiederholen",
-                        enabled = !state.isLoading,
-                        error = state.password2Error
-                    )
-
-                    Button(
-                        enabled = viewModel.isGetOneTimePasswordEnabled(),
-                        onClick = {
-                            focusManager.clearFocus()
-                            viewModel.onGetOneTimePassword()
-                        },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(60.dp)
-                    ) {
-                        Text("Neues Passwort speichern")
-                    }
+                    Text("Neues Passwort speichern")
                 }
             }
         }
     }
 }
+
