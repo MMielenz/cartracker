@@ -1,6 +1,5 @@
 package com.mmielenz.cartracker.feature_oneTimeLogin
 
-
 data class OneTimeLoginUiState(
     val isLoading: Boolean = false,
 
@@ -12,6 +11,8 @@ data class OneTimeLoginUiState(
 
     val oneTimePassword: String = "",
     val oneTimePasswordError: String? = null,
+
+    val token: String = "",
 
     val password: String = "",
     val passwordError: String? = null,

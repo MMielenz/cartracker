@@ -100,7 +100,6 @@ fun GraphsScreen(
                             .width(40.dp)
                     )
                 }
-
             }
         }
     }
