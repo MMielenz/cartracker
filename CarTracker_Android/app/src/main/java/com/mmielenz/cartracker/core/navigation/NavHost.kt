@@ -59,7 +59,9 @@ fun AppNavHost(
                     Destination.GRAPHS -> GraphsScreen(modifier)
                     Destination.SETTINGS -> SettingsScreen(modifier, onLogout = {
                         navController.navigate(Destination.AUTHENTICATION.route) {
-                            popUpTo(0)
+                            popUpTo(navController.graph.id) {
+                                inclusive = true
+                            }
                             launchSingleTop = true
                         }
                     })

@@ -60,8 +60,8 @@ class OneTimeLoginViewModel(application: Application) : AndroidViewModel(applica
 
     fun onOneTimePasswordChange(newValue: String) {
         var passwordError: String? = null
-        if (newValue.length < 10) {
-            passwordError = "Das Einmalpasswort ist 10 Zeichen lang"
+        if (newValue.length < 12) {
+            passwordError = "Das Einmalpasswort ist 12 Zeichen lang"
         }
 
         uiState.value = uiState.value.copy(

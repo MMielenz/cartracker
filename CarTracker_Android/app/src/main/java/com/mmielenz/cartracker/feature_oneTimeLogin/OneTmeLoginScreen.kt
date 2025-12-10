@@ -73,13 +73,15 @@ fun OneTimeLoginScreen(
                 contentAlignment = Alignment.CenterStart
             )
 
-            InputTextField(
-                textValue = state.email,
-                onValueChange = { viewModel.onEmailChange(it) },
-                textLabel = "E-Mail",
-                enabled = !state.isLoading,
-                error = state.emailError
-            )
+            if (!state.isOnetimePasswordValid) {
+                InputTextField(
+                    textValue = state.email,
+                    onValueChange = { viewModel.onEmailChange(it) },
+                    textLabel = "E-Mail",
+                    enabled = !state.isLoading,
+                    error = state.emailError
+                )
+            }
 
             if (!state.isOnetimePasswordValid) {
                 if (!state.hasOneTimePassword) {
@@ -115,14 +117,19 @@ fun OneTimeLoginScreen(
                     )
 
                     Button(
-                        enabled = state.oneTimePasswordError == null, onClick = {
+                        enabled = !state.isLoading
+                                && !state.email.isEmpty()
+                                && state.emailError == null
+                                && state.oneTimePasswordError == null
+                                && !state.oneTimePassword.isEmpty(),
+                        onClick = {
                             focusManager.clearFocus()
                             viewModel.onVerifyOneTimePassword()
                         }, modifier = Modifier
                             .fillMaxWidth()
                             .height(60.dp)
                     ) {
-                        Text("Eimalpasswort prüfen")
+                        Text("Einmalpasswort prüfen")
                     }
                 }
             } else {
@@ -132,9 +139,6 @@ fun OneTimeLoginScreen(
                     textLabel = "Neues Passwort",
                     enabled = !state.isLoading,
                     error = state.passwordError,
-                    keyboardOptions = KeyboardOptions(
-                        imeAction = ImeAction.Done
-                    )
                 )
 
                 PasswordTextField(
@@ -142,11 +146,16 @@ fun OneTimeLoginScreen(
                     onValueChange = { viewModel.onPassword2Change(it) },
                     textLabel = "Passwort wiederholen",
                     enabled = !state.isLoading,
-                    error = state.password2Error
+                    error = state.password2Error,
+                    isLastField = true
                 )
 
                 Button(
-                    enabled = !state.isLoading && state.passwordError == null && state.password2Error == null,
+                    enabled = !state.isLoading
+                            && state.passwordError == null
+                            && !state.password.isEmpty()
+                            && state.password2Error == null
+                            && !state.password2.isEmpty(),
                     onClick = {
                         focusManager.clearFocus()
                         viewModel.onSetNewPassword()

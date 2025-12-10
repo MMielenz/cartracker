@@ -10,6 +10,7 @@ import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.Header
+import retrofit2.http.PATCH
 import retrofit2.http.POST
 
 interface ApiService {
@@ -38,7 +39,7 @@ interface ApiService {
     @POST("auth/oneTimeLogin")
     suspend fun oneTimeLogin(@Body credentials: OneTimeUserCredentials): Response<ApiResponseObject<Jwt>>
 
-    @POST("auth/setNewPassword")
+    @PATCH("auth/setNewPassword")
     suspend fun setNewPassword(
         @Header("Authorization") token: String,
         @Body userCredentials: UserCredentials
