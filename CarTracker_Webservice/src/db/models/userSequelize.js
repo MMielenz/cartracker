@@ -13,11 +13,11 @@ export default (sequelize, Sequelize) => {
         unique: true
       },
       hashedPassword: {
-        type: Sequelize.STRING(150),
+        type: Sequelize.STRING(180),
         allowNull: false,
       },
       hashedOneTimePassword: {
-        type: Sequelize.STRING(60),
+        type: Sequelize.STRING(70),
         defaultValue: null,
       }
     },

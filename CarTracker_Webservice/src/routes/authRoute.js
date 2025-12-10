@@ -64,9 +64,10 @@ authRoute.post('/createOneTimeLogin', async (req, res) => {
   try {
     const data = req.body;
 
-    const oneTimePassword = crypto.randomBytes(5).toString('hex');
+    const oneTimePassword = crypto.randomBytes(6).toString('hex');
     const hashedOneTimePassword = await bcrypt.hash(oneTimePassword, 10);
 
+    let noUser = false;
     await db.sequelize.transaction(async (t) => {
       const [affectedRows] = await db.user.update(
         {
@@ -81,7 +82,8 @@ authRoute.post('/createOneTimeLogin', async (req, res) => {
       );
 
       if (affectedRows === 0) {
-        return res.status(401).send(new ErrorResponseModel("No user has been found"))
+        noUser = true;
+        return;
       }
 
       // send mail
@@ -89,6 +91,7 @@ authRoute.post('/createOneTimeLogin', async (req, res) => {
       const text = oneTimePasswordText(data.email, oneTimePassword);
       await sendMail(data.email, subject, text);
     });
+    if (noUser) return res.status(401).send(new ErrorResponseModel("No user has been found"))
 
     return res.status(200).send(new ResponseModel(true, 'Password generated and send', {}));
   } catch (error) {
@@ -121,12 +124,16 @@ authRoute.post('/oneTimeLogin', async (req, res) => {
   };
 });
 
-authRoute.post('/setNewPassword', async (req, res) => {
+authRoute.patch('/setNewPassword', async (req, res) => {
   try {
     const data = req.body;
     console.log(data);
-    const hashedPassword = await bcrypt.hash(data.password, 10);
 
+    if (data.email !== req.auth.email) {
+      return res.status(401).send(new ErrorResponseModel("Invalid Token for the provided e-mail"))
+    }
+
+    const hashedPassword = await bcrypt.hash(data.password, 10);
     let user;
     await db.sequelize.transaction(async (t) => {
       const [affectedRows] = await db.user.update(
@@ -136,7 +143,7 @@ authRoute.post('/setNewPassword', async (req, res) => {
         },
         {
           where: {
-            email: data.email
+            email: req.auth.email
           },
           transaction: t,
         }
@@ -148,12 +155,12 @@ authRoute.post('/setNewPassword', async (req, res) => {
 
       user = await db.user.findOne(
         {
-          where: { email: data.email }
+          where: { email: req.auth.email }
         }
       );
     });
 
-    const token = genToken(user.id, data.email);
+    const token = genToken(user.id, req.auth.email);
     return res.status(200).send(new ResponseModel(true, 'Authentication successful', { token: token }));
   } catch (error) {
     console.log(error);
