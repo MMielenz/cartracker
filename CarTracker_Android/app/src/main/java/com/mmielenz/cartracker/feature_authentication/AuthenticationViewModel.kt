@@ -168,7 +168,7 @@ class AuthenticationViewModel(application: Application) : AndroidViewModel(appli
                         ApiLog("Kein Token erhalten")
                         when (response.code()) {
                             401 -> SnackbarManager.showMessage(
-                                message = "Ungültige Registrierungsdaten",
+                                message = "Diese E-Mail hat schon ein Konto",
                                 SnackbarType.Error
                             )
 
