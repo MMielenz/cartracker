@@ -17,6 +17,11 @@ authRoute.post('/register', async (req, res) => {
     const data = req.body;
     const hashedPassword = await bcrypt.hash(data.password, 10);
 
+    const userForMail = await db.user.findOne({ where: { email: data.email } });
+    if (userForMail != null) {
+      return res.status(401).send(new ErrorResponseModel('A User already exists for this email'));
+    }
+
     let newUser;
     await db.sequelize.transaction(async (t) => {
       newUser = await db.user.create(
