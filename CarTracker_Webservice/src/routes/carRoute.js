@@ -6,6 +6,7 @@ import db from '../db/db.js';
 const carRoute = express.Router();
 
 carRoute.post('/add', async (req, res) => {
+  // #swagger.tags = ['Car']
   try {
     const data = req.body;
 
@@ -33,6 +34,7 @@ carRoute.post('/add', async (req, res) => {
 });
 
 carRoute.get('/getAll', async (req, res) => {
+  // #swagger.tags = ['Car']
   try {
     if (req.auth.id == null) {
       return res.status(400).send(new ErrorResponseModel('Your token is out of date'));

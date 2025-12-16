@@ -13,6 +13,8 @@ const JWT_SECRET = process.env.TOKEN_KEY;
 const genToken = (id, email) => jwt.sign({ id: id, email: email }, JWT_SECRET, { expiresIn: '7d' });
 
 authRoute.post('/register', async (req, res) => {
+  // #swagger.tags = ['Authentication']
+  // #swagger.security = []
   try {
     const data = req.body;
 
@@ -41,6 +43,8 @@ authRoute.post('/register', async (req, res) => {
 });
 
 authRoute.post('/login', async (req, res) => {
+  // #swagger.tags = ['Authentication']
+  // #swagger.security = []
   try {
     const data = req.body;
 
@@ -66,6 +70,8 @@ authRoute.post('/login', async (req, res) => {
 });
 
 authRoute.post('/createOneTimeLogin', async (req, res) => {
+  // #swagger.tags = ['Authentication']
+  // #swagger.security = []
   try {
     const data = req.body;
 
@@ -105,6 +111,8 @@ authRoute.post('/createOneTimeLogin', async (req, res) => {
 });
 
 authRoute.post('/oneTimeLogin', async (req, res) => {
+  // #swagger.tags = ['Authentication']
+  // #swagger.security = []
   try {
     const data = req.body;
 
@@ -119,6 +127,10 @@ authRoute.post('/oneTimeLogin', async (req, res) => {
       return res.status(401).send(new ErrorResponseModel('User was not found'));
     }
 
+    if (result.hashedOneTimePassword == null) {
+      return res.status(401).send(new ErrorResponseModel('The User has no one time password'));
+    }
+
     const isValid = await bcrypt.compare(data.oneTimePassword, result.hashedOneTimePassword);
     if (!isValid) return res.status(401).send(new ErrorResponseModel('Invalid Password'));
 
@@ -130,6 +142,7 @@ authRoute.post('/oneTimeLogin', async (req, res) => {
 });
 
 authRoute.patch('/setNewPassword', async (req, res) => {
+  // #swagger.tags = ['Authentication']
   try {
     const data = req.body;
 

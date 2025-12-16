@@ -2,11 +2,17 @@ import swaggerAutogen from 'swagger-autogen';
 
 const doc = {
   info: {
-    title: 'My API',
-    description: 'Description',
+    title: 'Cartracker API',
+    description: 'This API handels authentication and database operations for the CarTracker-App',
   },
   host: `${process.env.IP_HOST ?? 'localhost'}:${3001}`,
   schemes: ['https'],
+
+  tags: [
+    { name: 'Authentication', description: 'Authentication endpoints' },
+    { name: 'Car', description: 'Car related endpoints' },
+    { name: 'FuelReceipt', description: 'Fuel receipt management' }
+  ],
 
   // Security Definition for Bearer Token
   securityDefinitions: {
