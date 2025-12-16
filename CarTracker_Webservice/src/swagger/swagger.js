@@ -7,6 +7,7 @@ const doc = {
   },
   host: `${process.env.IP_HOST ?? 'localhost'}:${3001}`,
   schemes: ['https'],
+  basePath: '/carTracker',
 
   tags: [
     { name: 'Authentication', description: 'Authentication endpoints' },
