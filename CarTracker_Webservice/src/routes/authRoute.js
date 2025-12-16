@@ -15,25 +15,25 @@ const genToken = (id, email) => jwt.sign({ id: id, email: email }, JWT_SECRET, {
 authRoute.post('/register', async (req, res) => {
   try {
     const data = req.body;
-    const hashedPassword = await bcrypt.hash(data.password, 10);
 
     const userForMail = await db.user.findOne({ where: { email: data.email } });
     if (userForMail != null) {
       return res.status(401).send(new ErrorResponseModel('A User already exists for this email'));
     }
+    const hashedPassword = await bcrypt.hash(data.password, 10);
 
-    let newUser;
-    await db.sequelize.transaction(async (t) => {
-      newUser = await db.user.create(
+    const result = await db.sequelize.transaction(async (t) => {
+      const newUser = await db.user.create(
         {
           email: data.email,
           hashedPassword: hashedPassword,
         },
         { transaction: t }
       );
+      return newUser;
     });
 
-    const token = genToken(newUser.id, data.email);
+    const token = genToken(result.id, data.email);
     return res.status(200).send(new ResponseModel(true, 'User registered', { token: token }));
   } catch (error) {
     return res.status(500).send(new ErrorResponseModel(error));
@@ -72,8 +72,7 @@ authRoute.post('/createOneTimeLogin', async (req, res) => {
     const oneTimePassword = crypto.randomBytes(6).toString('hex');
     const hashedOneTimePassword = await bcrypt.hash(oneTimePassword, 10);
 
-    let noUser = false;
-    await db.sequelize.transaction(async (t) => {
+    const result = await db.sequelize.transaction(async (t) => {
       const [affectedRows] = await db.user.update(
         {
           hashedOneTimePassword: hashedOneTimePassword
@@ -87,16 +86,17 @@ authRoute.post('/createOneTimeLogin', async (req, res) => {
       );
 
       if (affectedRows === 0) {
-        noUser = true;
-        return;
+        return false;
       }
 
       // send mail
       const subject = 'Einmalpasswort';
       const text = oneTimePasswordText(data.email, oneTimePassword);
       await sendMail(data.email, subject, text);
+      return true;
     });
-    if (noUser) return res.status(401).send(new ErrorResponseModel("No user has been found"))
+
+    if (!result) return res.status(401).send(new ErrorResponseModel("No user has been found"))
 
     return res.status(200).send(new ResponseModel(true, 'Password generated and send', {}));
   } catch (error) {
@@ -132,15 +132,13 @@ authRoute.post('/oneTimeLogin', async (req, res) => {
 authRoute.patch('/setNewPassword', async (req, res) => {
   try {
     const data = req.body;
-    console.log(data);
 
     if (data.email !== req.auth.email) {
       return res.status(401).send(new ErrorResponseModel("Invalid Token for the provided e-mail"))
     }
-
     const hashedPassword = await bcrypt.hash(data.password, 10);
-    let user;
-    await db.sequelize.transaction(async (t) => {
+
+    const result = await db.sequelize.transaction(async (t) => {
       const [affectedRows] = await db.user.update(
         {
           hashedOneTimePassword: null,
@@ -155,20 +153,21 @@ authRoute.patch('/setNewPassword', async (req, res) => {
       );
 
       if (affectedRows === 0) {
-        return res.status(401).send(new ErrorResponseModel("No user has been found"))
+        return false;
+
       }
 
-      user = await db.user.findOne(
+      return await db.user.findOne(
         {
           where: { email: req.auth.email }
         }
       );
     });
+    if (!result) return res.status(401).send(new ErrorResponseModel("No user has been found"));
 
-    const token = genToken(user.id, req.auth.email);
+    const token = genToken(result.id, req.auth.email);
     return res.status(200).send(new ResponseModel(true, 'Authentication successful', { token: token }));
   } catch (error) {
-    console.log(error);
     return res.status(500).send(new ErrorResponseModel(error));
   };
 });

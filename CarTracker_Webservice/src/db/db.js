@@ -15,7 +15,7 @@ const sequelize = new Sequelize(database, username, password, {
   port: 5432,
   dialect: 'postgres',
   ssl: true,
-  // logging: false,
+  logging: false,
   define: {
     timestamps: false,
   },

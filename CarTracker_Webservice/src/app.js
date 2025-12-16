@@ -1,9 +1,9 @@
 import express from 'express';
-import routes from './routes/routes.js';
 import swaggerUi from 'swagger-ui-express';
 import cors from 'cors';
 import fs from 'fs';
 import https from 'https';
+import routes from './routes/routes.js';
 import checkJwt from './middleware/checkJwt.js';
 import errorHandling from './middleware/globalErrorHandling.js';
 

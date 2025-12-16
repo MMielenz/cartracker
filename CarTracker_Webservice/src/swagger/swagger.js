@@ -8,17 +8,16 @@ const doc = {
   host: `${process.env.IP_HOST ?? 'localhost'}:${3001}`,
   schemes: ['https'],
 
-  // Security Definition für Bearer Token
+  // Security Definition for Bearer Token
   securityDefinitions: {
     bearerAuth: {
-      type: 'apiKey', // apiKey für Header Auth
-      name: 'Authorization', // Header-Name
-      in: 'header', // im Header
+      type: 'apiKey',
+      name: 'Authorization', // Headertype
+      in: 'header',
       description: 'Bearer token im Format: Bearer <token>',
     },
   },
 
-  // Global setzen, dass alle Endpunkte den Bearer Token brauchen
   security: [
     {
       bearerAuth: [],
@@ -31,10 +30,10 @@ const routes = ['../app.js'];
 
 swaggerAutogen()(outputFile, routes, doc)
   .then(() => {
-    console.log('Swagger-Dokumentation erfolgreich generiert.');
+    console.log('Swagger documentation successfully generated.');
     process.exit(0);
   })
   .catch((err) => {
-    console.error('Fehler bei der Swagger-Generierung:', err);
+    console.error('Error with generating the swagger-doc:', err);
     process.exit(1);
   });

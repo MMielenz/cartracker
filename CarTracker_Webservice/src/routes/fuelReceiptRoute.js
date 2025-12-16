@@ -13,9 +13,8 @@ fuelReceiptRoute.post('/add', async (req, res) => {
       return res.status(400).send(new ErrorResponseModel('Your token is out of date'));
     }
 
-    let newReceipt;
     const result = await db.sequelize.transaction(async (t) => {
-      newReceipt = await db.fuelReceipt.create(
+      const newReceipt = await db.fuelReceipt.create(
         {
           // pk
           id: data.id,
@@ -31,11 +30,10 @@ fuelReceiptRoute.post('/add', async (req, res) => {
         },
         { transaction: t }
       );
+      return newReceipt;
     });
-    console.log(newReceipt);
-    return res.status(200).send(new ResponseModel(true, 'Entry successfully added', newReceipt));
+    return res.status(200).send(new ResponseModel(true, 'Entry successfully added', result));
   } catch (error) {
-    console.log(error);
     return res.status(400).send(new ErrorResponseModel(error));
   }
 });
@@ -58,7 +56,6 @@ fuelReceiptRoute.get('/getAll', async (req, res) => {
 
     return res.status(200).send(new ResponseModel(true, 'All receipts for the user', receipts));
   } catch (error) {
-    console.log(error);
     return res.status(400).send(new ErrorResponseModel(error));
   }
 });
