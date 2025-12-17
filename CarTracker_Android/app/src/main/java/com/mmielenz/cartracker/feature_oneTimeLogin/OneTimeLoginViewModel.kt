@@ -9,7 +9,6 @@ import com.mmielenz.cartracker.core.models.OneTimeUserCredentials
 import com.mmielenz.cartracker.core.models.UserCredentials
 import com.mmielenz.cartracker.core.models.UserEMail
 import com.mmielenz.cartracker.core.network.RetrofitClient
-import com.mmielenz.cartracker.core.util.ApiLog
 import com.mmielenz.cartracker.core.util.SnackbarManager
 import com.mmielenz.cartracker.core.util.SnackbarType
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -24,9 +23,6 @@ class OneTimeLoginViewModel(application: Application) : AndroidViewModel(applica
     val loginSuccessEvent = _loginSuccessEvent.asSharedFlow()
     private val authManager = AuthManager(application.applicationContext)
     val mailRegex = Regex("^.+@.+\\..+$")
-
-    val initValues = uiState.value
-    val allowedSpecialCaracters = "!§$%&/()=?_.€<>|"
 
 
     private fun setLoading(loading: Boolean) {
@@ -236,7 +232,6 @@ class OneTimeLoginViewModel(application: Application) : AndroidViewModel(applica
                         )
                     }
                 } else {
-                    ApiLog("Kein Token erhalten")
                     when (response.code()) {
                         401 -> SnackbarManager.showMessage(
                             message = "Ungültige Daten",

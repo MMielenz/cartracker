@@ -7,7 +7,6 @@ import androidx.lifecycle.viewModelScope
 import com.mmielenz.cartracker.core.data.AuthManager
 import com.mmielenz.cartracker.core.models.UserCredentials
 import com.mmielenz.cartracker.core.network.RetrofitClient
-import com.mmielenz.cartracker.core.util.ApiLog
 import com.mmielenz.cartracker.core.util.SnackbarManager
 import com.mmielenz.cartracker.core.util.SnackbarType
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -24,12 +23,21 @@ class AuthenticationViewModel(application: Application) : AndroidViewModel(appli
     val mailRegex = Regex("^.+@.+\\..+$")
 
     val initValues = uiState.value
-    val allowedSpecialCaracters = "!§$%&/()=?_.€<>|"
 
 
     private fun setLoading(loading: Boolean) {
         uiState.value = uiState.value.copy(isLoading = loading)
     }
+
+    private fun clearPasswords() {
+        uiState.value = uiState.value.copy(
+            password = "",
+            passwordError = null,
+            password2 = "",
+            password2Error = null,
+        )
+    }
+
 
     fun onEmailChange(newValue: String) {
         if (newValue.matches(mailRegex)) {
@@ -96,14 +104,6 @@ class AuthenticationViewModel(application: Application) : AndroidViewModel(appli
         clearPasswords()
     }
 
-    private fun clearPasswords() {
-        uiState.value = uiState.value.copy(
-            password = "",
-            passwordError = null,
-            password2 = "",
-            password2Error = null,
-        )
-    }
 
     fun onAuthenticaion() {
         val credentials = UserCredentials(uiState.value.email, uiState.value.password)
@@ -118,14 +118,11 @@ class AuthenticationViewModel(application: Application) : AndroidViewModel(appli
                     if (response.isSuccessful) {
                         val token = response.body()?.data?.token
                         if (token != null) {
-                            ApiLog("Login erfolgreich")
                             authManager.saveToken(token)
                             _loginSuccessEvent.emit(Unit)
                         } else {
-                            ApiLog("was kapput")
                         }
                     } else {
-                        ApiLog("Kein Token erhalten")
                         when (response.code()) {
                             401 -> SnackbarManager.showMessage(
                                 "Ungültige Anmeldedaten",
@@ -150,7 +147,6 @@ class AuthenticationViewModel(application: Application) : AndroidViewModel(appli
                     if (response.isSuccessful) {
                         val token = response.body()?.data?.token
                         if (token != null) {
-                            ApiLog("Registrierung erfolgreich")
                             SnackbarManager.showMessage(
                                 "Registrierung erfolgreich",
                                 SnackbarType.Info
@@ -158,14 +154,12 @@ class AuthenticationViewModel(application: Application) : AndroidViewModel(appli
                             authManager.saveToken(token)
                             _loginSuccessEvent.emit(Unit)
                         } else {
-                            ApiLog("Registrierung fehlgeschlagen")
                             SnackbarManager.showMessage(
                                 "Registrierung fehlgeschlagen",
                                 SnackbarType.Error
                             )
                         }
                     } else {
-                        ApiLog("Kein Token erhalten")
                         when (response.code()) {
                             401 -> SnackbarManager.showMessage(
                                 message = "Diese E-Mail hat schon ein Konto",

@@ -28,10 +28,10 @@ fun Header(
     ) {
         val maxWidth = maxWidth
 
-        val calculatedSize = (maxWidth.value / 10).sp // Teiler anpassen!
+        val calculatedSize = (maxWidth.value / 10).sp
 
-        var maxSize = 40.sp  // maximale Größe, die du erlauben willst
-        var minSize = 20.sp  // minimale Größe
+        var maxSize = 40.sp
+        var minSize = 20.sp
 
         if (!large) {
             maxSize = 25.sp

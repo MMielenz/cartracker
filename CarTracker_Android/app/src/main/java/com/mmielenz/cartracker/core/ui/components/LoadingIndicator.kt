@@ -10,9 +10,7 @@ import androidx.compose.ui.Modifier
 import com.mmielenz.cartracker.core.ui.theme.Gray
 
 @Composable
-fun LoadingIndicator(
-
-) {
+fun LoadingIndicator() {
     Box(
         modifier = Modifier
             .fillMaxSize()

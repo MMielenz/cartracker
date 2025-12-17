@@ -91,7 +91,7 @@ fun FuelReceiptScreen(
                         contentDescription = "Datum auswählen"
                     )
                 },
-                // Klick abfangen
+                // react to the click of the user
                 interactionSource = remember { MutableInteractionSource() }.also { source ->
                     LaunchedEffect(source) {
                         source.interactions.collect { interaction ->

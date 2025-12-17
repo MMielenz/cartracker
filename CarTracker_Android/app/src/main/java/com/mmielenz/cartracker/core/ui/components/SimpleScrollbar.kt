@@ -67,7 +67,7 @@ fun SimpleScrollbar(
                 targetScrollbarOffsetPx = 0f
             }
 
-            // Animation der Werte
+            // animation of the values
             val scrollbarHeightPx by animateFloatAsState(targetScrollbarHeightPx)
             val scrollbarOffsetPx by animateFloatAsState(targetScrollbarOffsetPx)
 

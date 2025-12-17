@@ -82,7 +82,7 @@ fun BottomNavigationBar(
                                     destination.label?.let { Text(it) }
                                 },
                                 colors = NavigationBarItemDefaults.colors(
-                                    indicatorColor = MaterialTheme.colorScheme.primary // Hintergrundkreis des ausgewählten Icons
+                                    indicatorColor = MaterialTheme.colorScheme.primary // circle if the navigation is selected
                                 )
                             )
                         }

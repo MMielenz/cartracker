@@ -17,46 +17,46 @@ val DarkGreen = Color(red = 0, green = 108, blue = 19, alpha = 255)
 val Red = Color.Red
 
 val DarkColors = darkColorScheme(
-    primary = LightBlue,            // Buttons, aktive Elemente
-    onPrimary = White,              // Text auf Buttons
-    primaryContainer = White,       // Container z. B. für TextFields
+    primary = LightBlue,            // buttons, active elements
+    onPrimary = White,              // text on buttons
+    primaryContainer = White,       // containers for example for TextFields
     onPrimaryContainer = White,
 
-    secondary = LightBlue,          // zweite Akzentfarbe
+    secondary = LightBlue,          // second color
     onSecondary = White,
 
-    background = Black,             // App-Hintergrund
-    onBackground = White,       // Standard-Text
+    background = Black,             // app background
+    onBackground = White,       // default text
 
     surface = Gray,                // Cards, BottomNav
-    onSurface = White,          // Text/Icons auf surface
+    onSurface = White,          // Text/Icons on the surface
 
-    surfaceVariant = LightBlue,// abgesetzte Oberflächen
+    surfaceVariant = LightBlue,
     onSurfaceVariant = White,
 
-    outline = White,            // Rahmen von TextFields, OutlinedButton
+    outline = White,            // outline of TextFields, OutlinedButton
     outlineVariant = LightBlue
 )
 
 val LightColors = lightColorScheme(
-    primary = LightBlue,            // Buttons, aktive Elemente
-    onPrimary = Black,              // Text auf Buttons
-    primaryContainer = Black,       // Container z. B. für TextFields
+    primary = LightBlue,
+    onPrimary = Black,
+    primaryContainer = Black,
     onPrimaryContainer = Black,
 
-    secondary = LightBlue,          // zweite Akzentfarbe
+    secondary = LightBlue,
     onSecondary = Black,
 
-    background = White,             // App-Hintergrund
-    onBackground = Black,       // Standard-Text
+    background = White,
+    onBackground = Black,
 
-    surface = White2,                // Cards, BottomNav
-    onSurface = Black,          // Text/Icons auf surface
+    surface = White2,
+    onSurface = Black,
 
-    surfaceVariant = LightBlue,// abgesetzte Oberflächen
+    surfaceVariant = LightBlue,
     onSurfaceVariant = Black,
 
-    outline = Black,            // Rahmen von TextFields, OutlinedButton
+    outline = Black,
     outlineVariant = LightBlue
 )
 

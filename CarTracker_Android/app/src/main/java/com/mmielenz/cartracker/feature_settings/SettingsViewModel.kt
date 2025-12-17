@@ -9,7 +9,6 @@ import com.mmielenz.cartracker.core.data.AuthManager
 import com.mmielenz.cartracker.core.models.Car
 import com.mmielenz.cartracker.core.models.FuelType
 import com.mmielenz.cartracker.core.network.RetrofitClient
-import com.mmielenz.cartracker.core.util.ApiLog
 import com.mmielenz.cartracker.core.util.JwtUtils
 import com.mmielenz.cartracker.core.util.SnackbarManager
 import com.mmielenz.cartracker.core.util.SnackbarType
@@ -36,7 +35,6 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
     }
 
     private fun postCar(car: Car) {
-        Log.d("Api", "Start Post Car")
         viewModelScope.launch {
             setLoading(true)
             try {
@@ -47,10 +45,8 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
                 } else {
                     SnackbarManager.showMessage("Fehler beim Speichern", SnackbarType.Error)
                 }
-                ApiLog("" + response.body()?.success)
             } catch (e: Exception) {
                 SnackbarManager.showNoServerConnection()
-                ApiLog("" + e.message)
             }
             setLoading(false)
         }
@@ -93,7 +89,6 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
 
             } catch (e: Exception) {
                 SnackbarManager.showNoServerConnection()
-                ApiLog("Fehler: ${e.message}")
             } finally {
                 setLoading(false)
             }

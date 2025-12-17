@@ -7,8 +7,8 @@ import androidx.lifecycle.viewModelScope
 import com.mmielenz.cartracker.core.models.Car
 import com.mmielenz.cartracker.core.models.Receipt
 import com.mmielenz.cartracker.core.network.RetrofitClient
-import com.mmielenz.cartracker.core.util.ApiLog
 import com.mmielenz.cartracker.core.util.SnackbarManager
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 class GraphsViewModel : ViewModel() {
@@ -37,6 +37,7 @@ class GraphsViewModel : ViewModel() {
 
     fun loadData() {
         viewModelScope.launch {
+            setLoading(true)
             try {
                 val receiptsResponse = RetrofitClient.apiService.getReceipts()
                 var receipts: List<Receipt> = listOf()
@@ -59,7 +60,6 @@ class GraphsViewModel : ViewModel() {
                     cars = listOf(defaultCar) + cars
                 )
             } catch (e: Exception) {
-                ApiLog("Fehler: ${e.message}")
                 SnackbarManager.showNoServerConnection()
             } finally {
                 setLoading(false)

@@ -65,7 +65,7 @@ class MainActivity : ComponentActivity() {
                 .start()
         }
 
-        // RetrofitClient initialisieren
+        // init RetrofitClient
         RetrofitClient.init(applicationContext)
 
         setContent {

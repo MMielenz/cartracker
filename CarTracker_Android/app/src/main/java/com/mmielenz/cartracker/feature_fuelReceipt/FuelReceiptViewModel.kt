@@ -1,14 +1,12 @@
 package com.mmielenz.cartracker.feature_fuelReceipt
 
 
-import android.util.Log
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.mmielenz.cartracker.core.models.Car
 import com.mmielenz.cartracker.core.models.Receipt
 import com.mmielenz.cartracker.core.network.RetrofitClient
-import com.mmielenz.cartracker.core.util.ApiLog
 import com.mmielenz.cartracker.core.util.SnackbarManager
 import com.mmielenz.cartracker.core.util.SnackbarType
 import com.mmielenz.cartracker.core.util.formatGerman
@@ -38,7 +36,6 @@ class FuelReceiptViewModel : ViewModel() {
     }
 
     private fun postFuelReceipt(receipt: Receipt) {
-        Log.d("Api", "Start Post Fuel Receipt")
         viewModelScope.launch {
             setLoading(true)
             try {
@@ -48,10 +45,8 @@ class FuelReceiptViewModel : ViewModel() {
                 } else {
                     SnackbarManager.showMessage("Fehler beim speichern", SnackbarType.Error)
                 }
-                ApiLog("" + response.body()?.success)
             } catch (e: Exception) {
                 SnackbarManager.showNoServerConnection()
-                ApiLog("" + e.message)
             } finally {
                 setLoading(false)
             }
@@ -71,7 +66,6 @@ class FuelReceiptViewModel : ViewModel() {
     fun onCostChange(newValue: String) {
         if (newValue.length > 6) return
         val costDouble = newValue.toDoubleLocale()
-        println(costDouble)
         val validInput = newValue.isEmpty() || newValue.toStringLocale().matches(numberRegex)
 
         if (validInput && costDouble != null) {
@@ -165,7 +159,6 @@ class FuelReceiptViewModel : ViewModel() {
                         SnackbarType.Error
                     )
                 }
-                println(response)
 
                 var setCar: Car? = null
                 if (uiState.value.car != null) {
@@ -179,7 +172,6 @@ class FuelReceiptViewModel : ViewModel() {
                 )
             } catch (e: Exception) {
                 SnackbarManager.showNoServerConnection()
-                ApiLog("Fehler: ${e.message}")
             } finally {
                 setLoading(false)
             }

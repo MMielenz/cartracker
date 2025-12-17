@@ -31,6 +31,7 @@ object RetrofitClient {
             .addInterceptor(AuthInterceptor { authManager.getToken() })
             .build()
 
+        // ip of the api is fixed
         Retrofit.Builder()
             .baseUrl("https://10.0.146.53:3001/carTracker/")
             .addConverterFactory(GsonConverterFactory.create(gson))

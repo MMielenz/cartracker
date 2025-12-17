@@ -2,7 +2,6 @@ package com.mmielenz.cartracker.core.navigation
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AutoGraph
-import androidx.compose.material.icons.filled.DirectionsCar
 import androidx.compose.material.icons.filled.LocalGasStation
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -19,12 +18,6 @@ enum class Destination(
         label = "Beleg",
         icon = Icons.Default.LocalGasStation,
         contentDescription = "Fuel Receipt"
-    ),
-    DRIVE_TRACKER(
-        route = "drive_tracker",
-        label = "Fahrt",
-        icon = Icons.Default.DirectionsCar,
-        contentDescription = "Drive Tracker"
     ),
     GRAPHS(
         route = "graphs",

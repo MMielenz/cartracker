@@ -6,7 +6,6 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import com.mmielenz.cartracker.feature_authentication.AuthenticationScreen
-import com.mmielenz.cartracker.feature_driveTracker.DriveTrackerScreen
 import com.mmielenz.cartracker.feature_fuelReceipt.FuelReceiptScreen
 import com.mmielenz.cartracker.feature_graphs.GraphsScreen
 import com.mmielenz.cartracker.feature_oneTimeLogin.OneTimeLoginScreen
@@ -21,10 +20,6 @@ fun AppNavHost(
     NavHost(
         navController,
         startDestination = startDestination.route,
-//        enterTransition = { EnterTransition.None },
-//        exitTransition = { ExitTransition.None },
-//        popEnterTransition = { EnterTransition.None },
-//        popExitTransition = { ExitTransition.None }
     ) {
         Destination.entries.forEach { destination ->
             composable(destination.route) {
@@ -55,7 +50,6 @@ fun AppNavHost(
                         })
 
                     Destination.FUEL_RECEIPT -> FuelReceiptScreen(modifier)
-                    Destination.DRIVE_TRACKER -> DriveTrackerScreen(modifier)
                     Destination.GRAPHS -> GraphsScreen(modifier)
                     Destination.SETTINGS -> SettingsScreen(modifier, onLogout = {
                         navController.navigate(Destination.AUTHENTICATION.route) {

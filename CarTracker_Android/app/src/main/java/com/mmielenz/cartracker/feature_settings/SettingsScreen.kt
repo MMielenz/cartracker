@@ -162,13 +162,6 @@ fun SettingsScreen(
                                         Car(currentEntry, Modifier.fillMaxWidth())
                                     }
                                 }
-//                                SimpleScrollbar(
-//                                    listState = listState,
-//                                    modifier = Modifier
-//                                        .fillMaxHeight()
-//                                        .width(6.dp)
-//                                        .align(Alignment.TopEnd)
-//                                )
                             }
                         }
 
