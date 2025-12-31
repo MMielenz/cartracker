@@ -1,0 +1,97 @@
+extends: default
+
+page:
+  size: A4
+  margin: [2.5cm, 2cm, 2.5cm, 2cm]
+  numbering:
+    start-at: title
+
+title-page:
+  background-color: #FFFFFF
+  text-align: center
+  logo:
+    image: image:./images/logo_edvschule.png[pdfwidth=70%, align=left]
+    # image: image:./images/unbenannt.png[]
+    # align: center
+    # top: 10
+  title:
+    font-family: Helvetica
+    font-size: 32
+    font-style: bold
+    align: center
+    font-color: 003366
+    margin-top: -90
+  
+  subtitle:
+    content: Projektdokumentation
+    font-size: 16
+    margin-top: 20
+    font-style: normal
+ 
+  # authors:
+  #   content: "<b>abc</b>"
+  #     # name_only: "Fachrichtung Anwendungsentwicklung"
+  #     # name_only: 
+  #   delimiter: "<br>"
+  
+  authors:
+    content:
+      name_only: >
+                    *dkaj*
+                    kdjaö
+                    ---
+                    <<<
+                    \r\n
+                    dkjasökdjö
+    delimiter: ""
+    align: center
+
+
+base:
+  font-family: Helvetica
+  font-size: 10
+  line-height: 1.5
+  font-color: 333333
+
+codespan:
+  background-color: f5f5f5
+  font-style: bold
+  font-family: Helvetica
+  font-color: 333333
+  border-offset: 2
+  border-radius: 2
+
+heading:
+  font-family: Helvetica
+  font-color: 003366
+  font-style: bold
+  h2:
+    font-size: 22
+    break-before: avoid
+  h3:
+    break-before: avoid
+
+link:
+  font-family: Helvetica
+  font-color: 0066cc
+
+image:
+  caption:
+    align: inherit
+
+footer:
+  columns: =100%
+  recto:
+    center:
+      content: '{page-number}'
+  verso:
+    center:
+      content: '{page-number}'
+
+code:
+  font-family: Helvetica
+  font-size: 9
+  background-color: f5f5f5
+  border-radius: 1
+  padding: 6
+  
