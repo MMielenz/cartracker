@@ -1,8 +1,41 @@
 == Technologien
 
-// generated example text
-Die Bereitstellung erfolgt über Docker-Container. Das Backend basiert auf einem Node.js-Server, der als Webservice dient. Für die Definition der API-Endpoints wird Express.js benutzt, während Sequelize als ORM zur Datenbankinteraktion mit einer MariaDb verwendet wird. Es werden in der Web-API noch viele weitere Funktionen benötigt, die mit NPM-Packages zur Verfügung gestellt werden. Beispiele hierfür wären `krb5` und `ldapts`, die zur Authentifizierung mit Kerberos und einem LDAP-Server benutzt werden oder `jsonwebtoken` und `express-jwt` zum Erstellen und Überprüfen der <<token, Tokens>>. Diese Funktionalitäten selbst zu schreiben würde viel Aufwand erfordern. Zudem erhalten die bestehenden Pakete weiterhin Support und werden kontinuierlich weiterentwickelt, wodurch sie eine höhere Sicherheit bieten, da viele Personen daran arbeiten.
+=== Programmiersprachen
+Im Backend wird die zentrale Web-Api mit JavaScript geschrieben. Die Wahl dafür ist wegen der vorhanden Expertise, sowie der großen Paketauswahl von <<frameworks, npm>> gefallen.
 
-Das Frontend wurde mit Next.js und React entwickelt, wobei Material-UI als CSS-Framework zum Einsatz kommt. Next.js wird verwendet, da es ein einfaches, dateibasiertes Routing bietet. Material-UI überzeugt durch eine umfangreiche Sammlung an Komponenten und legt den Fokus auf modernes Design, genau das, was in dieser Anwendung erreicht werden soll. Zudem verfügen React, Next.js und Material-UI über sehr große Communities, wodurch eine kontinuierliche Weiterentwicklung und Unterstützung gewährleistet ist.
+Das Frontend wird mit Kotlin umgesetzt, da es die von Android empfohlene Sprache ist, um Android-Apps zu entwickeln. Zusätzliche Gründe waren die modernere Syntax zu Java, was früher der Standard für die App-Entwicklung war.
 
-Als Programmiersprache wird JavaScript verwendet, da dies nur für React möglich ist und das Backend ebefalls mit Node.js auch nur mit JavaScript oder Typescript läuft.
+=== Datenbank
+Als Datenbank wird PostgreSQL verwendet. PostgreSQL ist sehr performant und besitzt eine sehr gute Unterstützung mit <<weitereTechnologien, Docker>>. Darum ist die Entscheidung auf dieses Datenbanksystem gefallen.
+
+[[frameworks]]
+=== Frameworks und Bibliotheken
+Im Backend werden die Paktet durch den Paketmanager `NPM` installiert. Im Frontend ist das Build-System `Gradle` für die Libaries verantwortlich. 
+
+==== Backend
+
+
+// todo Style ändern
+.Installierte Pakete auf dem Web-Service
+|===
+| express           |   Web-Framework für z.B. APIs
+|                   |
+|===
+
+Express bietet als Web-Framework die Möglichkeit einfache und minimalistische Backend-
+Anwendungen zu erstellen.
+
+// weitere Erklärungen
+
+==== Frontend
+
+|===
+| express           |   Web-Framework für z.B. APIs
+|                   |
+|===
+
+
+=== Entwicklungsumgebungen
+Das Backend wurde mit Visual Studio Code entwickelt. VSCode ist kann mit Erweiterungen an die Anforderungen des Projektes angepasst werden und bietet eine dadurch eine hilfreiche Codevervollständigung.
+
+Für die App-Entwicklung kam Android Studio zum Einsatz. Diese IDE ist ausgerichtet für die Entwicklung von Android-Apps und ist eien Kooperation von Android und Jetbrains. Alle nötigen Features sind standardmäßig installiert, dennoch gäbe es trotzdem die Möglichkeit Erweiterungen zu installieren.

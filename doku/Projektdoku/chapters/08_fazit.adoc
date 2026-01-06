@@ -1,3 +1,19 @@
 == Fazit
 
-Das Projekt war super!
+=== Soll-Ist-Vergleich
+.Soll-Ist-Vergleich zwischen geplanter und benötigter Zeit
+|===
+| Projektphase      | Geplant in Stunden      | Benötigt in Stunden
+| Einarbeitung und Planung  | 10 | 7
+| Wirtschaftlichkeitsbetrachtung | 2 | 2
+| Programmierunge und Entwicklung davon: | 60 | 61
+|   Erstellung Web-Service  | 30 | 25
+|   Erstellung Handy-App    | 30 | 36
+| Testen    | 8 | 10
+| Gesamt    | 80 | 80
+|===
+
+Da es bereits Vorkenntnise in JavaScript und Express gab und die Entwicklung mit Jetpack Compose einen leichten Einstieg ermöglichte, war die Einarbeitung und Planung schneller als gedacht. Das Designen der Oberfläche hat mehr Zeit in Anspruch genommen als angenommen. Grund waren hierfür einerseits die fehlende Erfahrung, sowie das Anpassen der eigenen Komponenten. Dennoch konnte alle Anforderungen an das Projekt im Zeitrahmen erfolgreich erfüllt werden.
+
+=== Persönliches Fazit
+Ich bin sehr zufrieden mit dem Projekt, da ich viel lernen konnte und mir besonders der Einblick in die App-Entwicklung gefallen hat. Ebenfalls konnte ich meine Kenntnise in JavaScript weiter vertiefen. Da mich selbst das Thema interessiert, war das Thema natürlich besonders interessant. Außerdem wollte ich generell Kotlin ausprobieren und darum hat sich eine App besonders interesannt angehört. Abgesehen von dem erlernten Fachwissen habe ich als Entwickler wertvolle Erfahrungen gesammt, wie man z.B. ein Projekt umsetzt, auch wenn man sich mit der Technologie noch nicht auskennt.

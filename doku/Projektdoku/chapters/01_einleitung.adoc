@@ -1,5 +1,3 @@
 == Einleitung
 
-=== lorem ipsum
-
-image::./images/example_picture.png[Use_Case, width=400, title='Beispielbild', align=center, caption=""]
+Die EDV-Schulen Plattling bestehen aus einer Fachschule und einer Berufsfachschule, in der unter anderem Fachinformatiker für Anwendungsentwicklung ausgebildet werden. In den breit gefächerten Unterichtsinhalten wird ein großes Spektrum an theoretischem IT-Wissen weitergeben. Zusätzlich wird in der Berufsfachschule im zweiten und dritten Lehrjahr auf praktische Projekte gesetzt, bei denen Schüler eigene Hard- und Softwareprojekte umsetzen. Hier soll nun ein Projekt umgesetzt werden, mit der man einen Überblick über seinen Spritverbrauch bekommt.

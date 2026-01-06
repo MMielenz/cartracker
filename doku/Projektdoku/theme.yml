@@ -10,41 +10,31 @@ title-page:
   background-color: #FFFFFF
   text-align: center
   logo:
-    image: image:./images/logo_edvschule.png[pdfwidth=70%, align=left]
-    # image: image:./images/unbenannt.png[]
-    # align: center
-    # top: 10
+    image: image:./images/logo_edvschule.png[pdfwidth=70%, align=center]
   title:
     font-family: Helvetica
     font-size: 32
     font-style: bold
     align: center
     font-color: 003366
-    margin-top: -90
+    margin-top: -70
   
   subtitle:
-    content: Projektdokumentation
     font-size: 16
     margin-top: 20
     font-style: normal
- 
-  # authors:
-  #   content: "<b>abc</b>"
-  #     # name_only: "Fachrichtung Anwendungsentwicklung"
-  #     # name_only: 
-  #   delimiter: "<br>"
-  
-  authors:
-    content:
-      name_only: >
-                    *dkaj*
-                    kdjaö
-                    ---
-                    <<<
-                    \r\n
-                    dkjasökdjö
-    delimiter: ""
-    align: center
+
+
+# to get a full customized title-page:
+
+# title-page:
+#   # background-image: image:./images/test.png[]
+#   authors:
+#     content: ""
+#   title:
+#     display: none
+#   subtitle:
+#     display: none
 
 
 base:
@@ -52,6 +42,10 @@ base:
   font-size: 10
   line-height: 1.5
   font-color: 333333
+  text-align: left
+
+list:
+  item-spacing: 2
 
 codespan:
   background-color: f5f5f5

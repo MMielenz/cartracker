@@ -1,11 +1,6 @@
 == Projektanalyse
 
- 
-[source,javascript]
-
-----
-// Javascript
-const test = 3
-let a = 2
-
-----
+Beim Tanken entstehen oft hohe Kosten und man verliert den Überblick, wann und wie viel man für Sprit ausgegeben hat.
+Der Großteil der Schüler in der Berufsfachschule werden während ihrer Ausbildung 18 und fahren nun mit dem Auto.
+Da es sehr mühselig ist, alle Tankbelege aufzuheben und immer wieder zu analysieren, haben die meisten Probleme ihre Tankkosten richtig einzuschätzen.
+Daher kam der Wunsch eine Software zu entwickeln, die diesen Schritt digitalisiert und vereinfacht.
