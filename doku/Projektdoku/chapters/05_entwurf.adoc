@@ -3,7 +3,10 @@
 === Vorgehen und Planung
 Die ganze Programmierung wurde mit der agilen Vorgehensweise Scrum umgesetzt und mit GitLab erfasst. Dafür wurden in GitLab Sprints, mit Absprache des Projektbetreuer verfasst. Auf einzelne Issues innerhalb dieser Sprints wurden nicht vom Projektleiter gefordert, da die Arbeitsschritte bereits im Sprint definiert wurden und keinen großen Vorteil boten, da das Projekt nur von einem Entwickler bearbeitet wurde.
 
-image::./images/overview.png[Übersichtsdiagramm, width=400, title='Beispielbild', align=center, caption=""]
+image::./images/overview.png[Übersichtsdiagramm, width=500, title='Beispielbild', align=center, caption=""]
+
+
+
 
 
 [[datenbankEntwurf]]
