@@ -1,18 +1,21 @@
 == Projektplanung
 
-Es soll eine Handy-App für Android entwickelt werden, die es ermöglicht einfach und schnell die Tankbelege des Users zu erfassen. Das ermöglicht es komfortabel von überall die Daten zu pflegen. 
+Es soll eine Handy-App für Android entwickelt werden, die es ermöglicht einfach und schnell die Tankbelege eines Users zu erfassen. Für eine mobile Anwendung wurde sich entschieden, damit man möglichst komfortabel von überall seine Daten pflegen kann. Neben den Tankbelegen soll es für eine bessere Übersicht das Speichern und Zuordnen zu den eigenen Fahrzeugen ermöglicht werden.
 
-
-// Um dies umzusetzen sind Authenfizierung und Übertragung und Speichern der Belege die 
-
-
-
-.Dabei gibt es folgende Eingabefelder für die Tankbelegerfassung: 
+.Dabei gibt es folgende Eingabefelder für die Tankbelegerfassung:
 * Auswahl des betreffenden Fahrzeugs
 * Datum
-* Getanktes Volumen (in Liter)
 * Kosten (in Euro)
+* Getanktes Volumen (in Liter)
 * Kilometerstand
+* Vollgetankt (ja/nein)
 
-Ein weiteres Kern-Feauture ist das hinterlegen der Fahrzeuge des Users.
-Dabei muss mindestens ein Auto von sich hinterlegen, damit er dieses dann in der Tankbelegerfassung auswählen kann.
+Im Hintergrund läuft ein Webservice und eine Datenbank, die für das Projekt auf der `LXC7` des Schülers, einem Linux-Container der Schule, laufen. Das Backend übernimmt alle Aufgaben zur Authentifizierung und Übertragung und Speichern der Datensätze.
+
+
+
+// todo: Zeitplanung
+
+
+
+
