@@ -1,16 +1,60 @@
 == Fazit
 
 === Soll-Ist-Vergleich
+[%footer,cols="3,2,2,1"]
 .Soll-Ist-Vergleich zwischen geplanter und benötigter Zeit
 |===
-| Projektphase                              | Geplant in Stunden    | Benötigt in Stunden
-| Einarbeitung und Planung                  | 10                    | 7
-| Wirtschaftlichkeitsbetrachtung            | 2                     | 2
-| Programmierunge und Entwicklung davon:    | 60                    | 61
-|   Erstellung Web-Service                  | 30                    | 25
-|   Erstellung Handy-App                    | 30                    | 36
-| Testen                                    | 8                     | 10
-| Gesamt                                    | 80                    | 80
+a| [.cent]
+Projektphase                              
+a| [.cent]
+Geplant in Stunden   
+a| [.cent]
+Benötigt in Stunden   
+a| [.cent]
+Differenz
+
+
+| Einarbeitung und Planung                  
+a| [.numb]
+10                   
+a| [.numb]
+7                     
+a| [.numbGood]
+-3
+
+| Wirtschaftlichkeitsbetrachtung            
+a| [.numb]
+2                     
+a| [.numb]
+2                     
+a| [.numb]
+0
+
+
+
+// | Programmierunge und Entwicklung davon:    
+// a| [.numb]
+// 60                    
+// a| [.numb]
+// 61
+
+// |   Erstellung Web-Service                  | 30                    | 25
+// |   Erstellung Handy-App                    | 30                    | 36
+| Testen                                    
+a| [.numb]
+8                     
+a| [.numb]
+10
+a| [.numbBad]
++2
+
+| Gesamt                                    
+a| [.numb]
+80                    
+a| [.numb]
+80
+a| [.numb]
+0
 |===
 
 Da es bereits Vorkenntnise in JavaScript und Express gab und die Entwicklung mit Jetpack Compose einen leichten Einstieg ermöglichte, war die Einarbeitung und Planung schneller als gedacht. Das Designen der Oberfläche hat mehr Zeit in Anspruch genommen als angenommen. Grund waren hierfür einerseits die fehlende Erfahrung, sowie das Anpassen der eigenen Komponenten. Dennoch konnte alle Anforderungen an das Projekt im Zeitrahmen erfolgreich erfüllt werden.

@@ -7,7 +7,7 @@ image::./images/overview.png[Übersichtsdiagramm, width=500, title='Übersichtsd
 
 In dem Diagramm ist der Aufbau des Projekts dargestellt. Ein Nutzer greift über sein Smartphone auf die App zu. In dieser sind alle Funktionen, die der User hat. Die App kommuniziert ausschließlich mit dem Webservice. Dieser speichert alle Daten in einer Datenbank und lädt sie auch von dort.
 
-image::./images/use_case.png[Anwendungsfalldiagramm, width=500, title='Anwendungsfalldiagramm', align=center, caption=""]
+image::./images/use_case.png[Use-Case-Diagramm, width=500, title='Use-Case-Diagramm', align=center, caption=""]
 
 In dem Use-Case-Diagramm sind alle Funktionen des Users beschrieben. Der User muss sich als erstes anmelden, solange er sich nicht schon bereits zuvor angemeldet hat. Falls er keinen Account hat, kann sich ein neuer erstellt werden. Wenn er sein Passwort nicht mehr weiß, kann er ein <<todo, Einmalpasswort>> anfordern und so sich so legimentieren und eine neues Passwort festlegen.
 

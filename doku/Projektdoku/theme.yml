@@ -82,6 +82,7 @@ footer:
     center:
       content: '{page-number}'
 
+
 code:
   font-family: Helvetica
   font-size: 9
@@ -89,3 +90,29 @@ code:
   border-radius: 1
   padding: 6
   
+
+table:
+  align: center
+  caption:
+    align: center
+    end: bottom
+  head:
+    cell-padding: [2, 4]
+  cell:
+    padding: [2, 4]
+
+
+role:
+  cent:
+    text-align: center
+    border-offset: 10
+    font-style: bold
+  numb:
+    text-align: center
+  numbGood:
+    text-align: center
+    font-color: #1c7800
+  numbBad:
+    text-align: center
+    font-color: #c20202
+
