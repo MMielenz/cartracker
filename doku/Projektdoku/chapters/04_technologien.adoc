@@ -24,7 +24,7 @@ Im Backend werden die Paktet durch den Paketmanager `NPM` installiert. Im Fronte
 | https             | Paket für eine HTTPS-Verbindung
 | sequelize         | ORM für JavaScript
 | pg                | PostgreSQL-Client für Zugriff zur Datenbank
-| pg-hstore         | Paket zur Serialisierung und Desirialisierung von JSON zu hstore
+| pg-hstore         | Paket zur Serialisierung und Deserialisierung von JSON zu hstore
 | jsonwebtoken      | Erstellung und Signierung von JWT
 | express-jwt       | Überprüfung von JWT
 | bcrypt            | Hashen von Passwörtern
@@ -48,14 +48,21 @@ Weil die Authentifzierung über JWT umgesetzt wird, sind `jsonwebtoken` und `exp
 
 ==== Frontend
 |===
-| express           |   Web-Framework für z.B. APIs
-|                   |
+| libs.androidx.core.splashscreen   | Definieren von eigenen Splashscreens
+| libs.retrofit                     | HTTP-Client-Bibliothek für Android
+| libs.converter.gson               | JSON-Converter für Serialisierung und Deserialisierung
 |===
+
+`libs.androidx.core.splashscreen` ermöglicht es seinen eigen Splashscreen zu erstellen. Neben den optischen Effekten, kann man auch Code beim Öffnen der App ausführen, in dem z.B. geprüft werden kann, ob der User bereits sich angemeldet hat. Das macht den Start schneller und komfortabler für den Anwender.
+
+Mit `libs.retrofit` kann man HTTP-Requests stellen. Im Projekt wird das für die Kommunikation mit dem Webservice genutzt.
+
+`libs.converter.gson` erweitert Retrofit um einen JSON-Converter. Mit diesem Paket wird ein
 
 
 [[weitereTechnologien]]
 === Weitere Technologien
-DOCKER
+Für die Bereitstellung des Backends wird `Docker` verwendet. Durch ein <<dockerCompose, Docker-Compose-File>> kann über einen einzigen Befehl das Backend deployed werden.
 
 
 === Entwicklungsumgebungen
