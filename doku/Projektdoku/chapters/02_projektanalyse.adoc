@@ -6,3 +6,8 @@ Da es sehr mühselig ist, alle Tankbelege aufzuheben und immer wieder zu analysi
 Daher kam der Wunsch eine Software zu entwickeln, die diesen Schritt digitalisiert und vereinfacht.
 
 Es war noch kein Code oder sonstige Infrastruktur gegeben. Das gesamte Projekt wird von Grund auf neu entwickelt.
+
+
+=== Wirtschaftlichkeitsbetrachtung
+
+Da es sich hier um ein Schulprojekt handelt, gibt es keine Kosten. Die Motivation wurde im Abschnitt oben bereits genannt. Das Projekt lohnt sich deshalb Wirtschaftlich, da es einen Bedarf und keine Kosten gibt.

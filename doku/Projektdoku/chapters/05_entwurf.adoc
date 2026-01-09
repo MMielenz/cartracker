@@ -13,3 +13,8 @@ In dem Use-Case-Diagramm sind alle Funktionen des Users beschrieben. Der User mu
 
 [[datenbankEntwurf]]
 === Datenbankentwurf
+
+image::./images/database.png[Datenbankaufbau, width=500, title='Datenbankaufbau', align=center, caption=""]
+
+Die Datenbank besteht aus den drei Tabellen `Car`, 'FuelReceipt' und 'User'. Auffällig ist die nicht zwingend benötigte Fremdlschüsselbedingung `userId` in `FuelReceipt`, da man den User auch über die Foreign-Key-Beziehung zu 'Car' bekommt. Das hat technische Gründe, da Sequelize die Foreign-Keys automatisch generiert, wenn man die Zugehörigkeiten definiert. Anomalien sind ebenfalls ausgeschlossen, da es niemals die Möglichkeit geben sollte ein Auto einem anderen User zuzuordnen.
+//todo

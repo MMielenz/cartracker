@@ -48,11 +48,15 @@ Weil die Authentifzierung über JWT umgesetzt wird, sind `jsonwebtoken` und `exp
 `swagger-autogen` generiert anhand des Codes eine JSON nach dem Swagger-Standard. `swagger-ui-express` nutzt diese JSON um damit eine Weboberfläche anzugeigen. Die beiden Pakete sind für das <<backendTesten, Testen>> und Dokumentieren der Endpoints.
 
 ==== Frontend
+.Installierte Bibliotheken und Frameworks in der Handy-App
 |===
+| Jetpack Compose                   | UI-Framework für Kotlin
 | libs.androidx.core.splashscreen   | Definieren von eigenen Splashscreens
 | libs.retrofit                     | HTTP-Client-Bibliothek für Android
 | libs.converter.gson               | JSON-Converter für Serialisierung und Deserialisierung
 |===
+
+`Jetpack Compose` ist das von Android empfohlene Framwork für eine native UI-Entwicklung mit Kotlin. Für sich alleine ist es nur für die reine Android-Entwicklung.
 
 `libs.androidx.core.splashscreen` ermöglicht es seinen eigen Splashscreen zu erstellen. Neben den optischen Effekten, kann man auch Code beim Öffnen der App ausführen, in dem z.B. geprüft werden kann, ob der User bereits sich angemeldet hat. Das macht den Start schneller und komfortabler für den Anwender.
 
