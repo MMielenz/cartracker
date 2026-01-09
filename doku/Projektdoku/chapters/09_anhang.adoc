@@ -3,7 +3,6 @@
 === Glossar
 
 |===
-
 | Begriff                           | Beschreibung                                                                      | Quellen, bzw. weitere Informationen
 | Kerberos                          | Ein Protokoll zum Authentifizieren                                                | https://web.mit.edu/kerberos/
 | LDAP                              | Ein Protokoll zur Kommunikation mit Verzeichnisdiensten wie Active Directory      | https://www.redhat.com/de/topics/security/what-is-ldap-authentication

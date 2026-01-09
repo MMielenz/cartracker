@@ -15,6 +15,7 @@ Als Datenbank wird PostgreSQL verwendet. PostgreSQL ist sehr performant und besi
 === Frameworks und Bibliotheken
 Im Backend werden die Paktet durch den Paketmanager `NPM` installiert. Im Frontend ist das Build-System `Gradle` für die Libaries verantwortlich.
 
+[[frameworksBackend]]
 ==== Backend
 // todo Style ändern
 // todo: Darf man pakete auslassen?
@@ -57,7 +58,7 @@ Weil die Authentifzierung über JWT umgesetzt wird, sind `jsonwebtoken` und `exp
 
 Mit `libs.retrofit` kann man HTTP-Requests stellen. Im Projekt wird das für die Kommunikation mit dem Webservice genutzt.
 
-`libs.converter.gson` erweitert Retrofit um einen JSON-Converter. Mit diesem Paket wird ein
+`libs.converter.gson` erweitert Retrofit um einen JSON-Converter. Ohne Gson kann Retrofit keine JSON verarbeiten.
 
 
 [[weitereTechnologien]]

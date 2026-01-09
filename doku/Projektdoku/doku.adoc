@@ -1,11 +1,12 @@
 = Projektdokumentation: Spritverbrauchtracker - Mobile Handy-App für Android zum Erfassen und Auswerten von Autofahrt-Daten
 :doctype: book
 :author: Michael Mielenz
+// :notitle:
 :source-highlighter: rouge
 :rouge-style: github
 :lang: de
 :data-uri:
-:toc: left
+// :toc: left
 :toclevels: 3
 :toc-title: Inhaltsverzeichnis
 :sectnums:
@@ -15,6 +16,30 @@
 :linkcss:
 :figure-caption!:
 :table-caption!:
+
+// custom title site
+<<<
+[align=center]
+[discrete]
+= Projektdokumentation
+
+[big]#Spritverbrauchtracker#
+
+Mobile Android-App zur Erfassung und Auswertung von Autofahrtdaten
+
+'''
+
+Autor: *Michael Mielenz*
+Ausbildungsberuf: Fachinformatiker für Anwendungsentwicklung
+Prüfung: Abschlussprojekt IHK
+Datum: {docdate}
+
+
+<<<
+
+toc::[]
+<<<
+
 
 
 // IMPORTANT
