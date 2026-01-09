@@ -62,7 +62,6 @@ dependencies {
     // own dependencies
     implementation(libs.androidx.material.icons.extended)
     implementation(libs.androidx.core.splashscreen)
-    implementation(libs.play.services.location)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.navigation.compose)
     implementation(libs.kotlinx.serialization.json)
@@ -71,7 +70,4 @@ dependencies {
     // Retrofit
     implementation(libs.retrofit)
     implementation(libs.converter.gson)
-
-    // Charts
-    implementation (libs.compose.charts)
 }
