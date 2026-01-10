@@ -10,4 +10,4 @@ Es war noch kein Code oder sonstige Infrastruktur gegeben. Das gesamte Projekt w
 
 === Wirtschaftlichkeitsbetrachtung
 
-Da es sich hier um ein Schulprojekt handelt, gibt es keine Kosten. Die Motivation wurde im Abschnitt oben bereits genannt. Das Projekt lohnt sich deshalb Wirtschaftlich, da es einen Bedarf und keine Kosten gibt.
+Da es sich hier um ein Schulprojekt handelt, gibt es keine Kosten. Die Motivation wurde im Abschnitt oben bereits genannt. Das Projekt lohnt sich deshalb wirtschaftlich, da es einen Bedarf und keine Kosten gibt.
