@@ -1,10 +1,157 @@
 == Implementierung
 
-=== Foo
+=== Backend
 
-Bar!
+==== Docker
+Das gesamt Backend wird mit Docker Compose deployed. Für die Datenbank wird das Image `postgres:17` genutzt. Dieses war zum Entwicklungszeitpunkt die aktuellste Version.
 
-[[token]]
-=== Tokens
+.Auszug aus der Dockerfile
+[source,dockerfile]
+----
+FROM node:24
 
-Ich beschreibe gerne Tokens.
+WORKDIR /webservice
+COPY . /webservice
+
+RUN npm install
+RUN npm run swagger
+
+EXPOSE 3001
+CMD ["npm", "start"]
+----
+
+Der Webservice basiert auf dem `node:24`-Image. Als Erstes wird der Source-Code in das Image kopiert und die Abhängigkeiten installiert. Dann wird noch die Swagger UI neu generiert und der Port 3001 geöffnet.
+
+.Auszug aus der docker-compose.yaml
+[source,yaml]
+----
+ webservice_service:
+    container_name: webservice
+    build:
+      context: ./CarTracker_Webservice
+      dockerfile: Dockerfile
+    ports:
+      - 3001:3001
+    volumes:
+      - ./CarTracker_Webservice/src:/webservice/src
+    networks:
+      - carTracker_network
+----
+
+Basierend auf diesem Image wird im `docker-compose` ein Container mit Port-Weiterleitung erstellt. Das Volume ist rein für die Entwicklung gedacht, um Code-Änderungen gleich zu übertragen. Um mit der Datenbank zu kommunieren sind die beiden Container im selben Netzwerk.
+
+==== Datenbank
+Auf dem Postgres-Server selbst wird nicht entwickelt, da die Tabellen über Sequelize definiert und erstellt werden.
+
+
+==== Webservice
+Zum erstellen der Datenbanktabelle muss der Befehl `npm run resetDb` ausgeführt werden. Wie der Name vermuten lässt eigent er sich auch um die Datenbank zurückzusetzten, was in der Entwicklung öfters benötigt wird. Auf Produktiv-Systemen sollte dieser Befehl aber nur beim ein mal ausgeführt werden. 
+
+.Auszug aus der Sequelize-Definition
+[source,javascript]
+----
+sequelize.define('Car', {
+      id: {
+        type: Sequelize.UUID,
+        defaultValue: Sequelize.UUIDV4,
+        primaryKey: true,
+        allowNull: false },
+      name: {
+        type: Sequelize.STRING(50),
+        allowNull: false },
+      fuelType: {
+        type: Sequelize.ENUM,
+        values: ['PETROL', 'DIESEL'],
+        allowNull: false },
+    });
+----
+
+Damit Sequelize die Tabellen erstellen kann, müssen diese mit JavaScript-Code definiert werden. Die Datentypen weden entsprechend für das Datenbanksystem angepasst.
+
+.Beispiel für eine Beziehung
+[source,javascript]
+----
+db.car.hasMany(db.fuelReceipt, {
+  foreignKey: 'carId',
+});
+db.fuelReceipt.belongsTo(db.car, {
+  foreignKey: 'carId',
+});
+----
+
+Beziehungen sind über explizite Methode definiert. Über diese kann Sequelize. In diesem Beispiel sind die Tabelle `Car` und `FuelReceipt` in einer 1:n-Beziehung.
+
+.Beispiel für einen Endpoint mit Datebankzugriff
+[source,javascript]
+----
+fuelReceiptRoute.post('/add', async (req, res) => {
+  try {
+    const data = req.body;
+    const result = await db.sequelize.transaction(async (t) => {
+      const newReceipt = await db.fuelReceipt.create({
+          id: data.id,
+          date: data.date,
+          // [...]
+          userId: req.auth.id,
+          carId: data.carId,
+        }, { transaction: t }
+      );
+      return newReceipt;
+    });
+    return res.status(200).send(new ResponseModel(true, 'Entry successfully added', result));
+  } catch (error) {
+    return res.status(400).send(new ErrorResponseModel(error));
+  }
+});
+----
+
+In diesem Code-Beispiel sieht man den Aufbau eine Endpoints mit `DML`. In `req.body` sind die Daten im JSON-Format. Die Transaktion sorgt für einen sicheren Datenbankzugriff zum Erstellen eines neuen Datensatzes. Die `.create()`-Funktion  erwartet ein Objekt mit den geforderten Daten. Hier wird der Primär- und die Fremdschlüssel sowie die restlichen Spalten gesetzt. Zusätzlich übergibt man der Funktion auch die Transaktion. `ResponseModel` und `ErrorResponseModel` sind Hilfsklassen um die Response der API zu standartisieren.
+
+
+'''
+
+Zur Authentifierung wurden JWT-Token verwendet. Diese sind vom Webservice signiert und müssen bei jeder Abfrage mitgeschickt werden. In der Payload wird die E-Mail des Nutzers gespeichert um sicherzustellen, dass ein Token nur für die Daten des jeweiligen Nutzers gilt.
+
+.Middleware zum Prüfen des Tokens
+[source,javascript]
+----
+const checkJwt = expressjwt({
+  secret: process.env.TOKEN_KEY,
+  algorithms: ['HS256'],
+}).unless({
+  path: ['/carTracker/auth/register', '/carTracker/auth/login', '/carTracker/auth/createOneTimeLogin', '/carTracker/auth/oneTimeLogin', /^\/api-docs\/?.*/],
+});
+----
+
+Mit dieser Middleware werden alle Anfragen immer überprüft und authentifiziert. Ausgenommen ist die Swagger UI und die Authentifzierungsrouten, da man zu diesem Zeitpunkt noch keinen Token haben kann.
+
+'''
+
+Das Zurücksetzen des Passworts wird mit einem Einmalpasswort geregelt. Dabei wird auf Wunsch des Users eine E-Mail mit diesem zu ihm geschickt. Damit kann er sich einmalig authentifizieren und ein neues Passwort vergeben.
+
+// todo?
+
+
+=== Frontend
+
+==== Authentifzierung
+Beim Starten der App wird geprüft ob ein Token bereits vorhanden ist. Wenn das der Fall ist, wird der User direkt in die App gebracht. Ist kein Token vorhanden oder schon abgelaufen kommt er zu einer Anmeldungsseite. Sollte er keinen Account haben, kann er sich registrieren.
+
+
+==== Tankbelegerfassung
+[cols="1,2", frame=none, grid=none, valign=middle]
+|===
+a| 
+image::./images/screenshot_tankbelegerfassung.jpeg[title='Screenshot Tankbelegerfassung',align=center,  caption=""]
+.^a|
+Für die Auswahl des Autos kommt eine Choice-Box zum Einsatz. In diesem Fall ist noch kein Fahrzeug hinterlegt worden. Das Datum hat den heutigen Tag als Standartwert. Dies kann über einen Datepicker aber geändert werden. Für die Eingabe der Kosten, der Menge und des Kilometerstandes erscheint eine Zahlentastatur. Zusätzlich werden hier länderspezifische Trennzeichen unterstützt.
+
+'''
+
+Weiterhin sieht man die Navigations-Leiste unten. Beim öffnen der App wird immer automatisch auf die Seite verwiesen, da die Erfassung dem User so einfach wie möglich gemacht werden soll.
+|===
+
+
+==== Snackbar
+Alle Statusmeldungen werden über eine einheitliche Snackbar ausgegeben. Das betrifft hauptsächlich die Kommunikation mit der API. Beispielsweise werden Meldungen über das erfolgreiche Speichern oder Fehlermeldungen bei ausbleibender Verbindung zur API so dem User angezeigt.
+

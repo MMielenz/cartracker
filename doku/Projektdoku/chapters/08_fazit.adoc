@@ -4,60 +4,168 @@
 [%footer,cols="3,2,2,1"]
 .Soll-Ist-Vergleich zwischen geplanter und benötigter Zeit
 |===
-a| [.cent]
+a| [.big]
 Projektphase                              
 a| [.cent]
-Geplant in Stunden   
+Geplant in h  
 a| [.cent]
-Benötigt in Stunden   
+Benötigt in h
 a| [.cent]
 Differenz
 
 
-| Einarbeitung und Planung                  
+| *Einarbeitung und Planung*                  
 a| [.numb]
-10                   
+*10*                  
 a| [.numb]
-7                     
+*7*                   
+a| [.numbGood]
+*-3*
+
+| *Wirtschaftlichkeitsbetrachtung*            
+a| [.numb]
+*2*
+a| [.numb]
+*1*                    
+a| [.numbGood]
+*-1*
+
+
+| *Entwicklung Backend*       
+a| [.numb]
+*30*                     
+a| [.numb]
+*22*                     
+a| [.numbGood]
+*-8*
+
+a| [.text-right]
+_docker-compose für DB und API_      
+a| [.numb]
+6                   
+a| [.numb]
+6                   
+a| [.numb]
+0
+
+a| [.text-right]
+_API Einstiegs-File ausprogrammieren_     
+a| [.numb]
+5                  
+a| [.numb]
+2                     
 a| [.numbGood]
 -3
 
-| Wirtschaftlichkeitsbetrachtung            
+a| [.text-right]
+_Datenbanktabllen definieren_        
 a| [.numb]
-2                     
+4                    
 a| [.numb]
-2                     
+4                   
 a| [.numb]
 0
 
-
-
-// | Programmierunge und Entwicklung davon:    
-// a| [.numb]
-// 60                    
-// a| [.numb]
-// 61
-
-// |   Erstellung Web-Service                  | 30                    | 25
-// |   Erstellung Handy-App                    | 30                    | 36
-| Testen                                    
+a| [.text-right]
+_Authentifizierungs-Routen_
 a| [.numb]
-8                     
+5                    
 a| [.numb]
-10
+4                    
+a| [.numbGood]
+-1
+
+a| [.text-right] 
+_Endpoints für die Messdaten_          
+a| [.numb]
+10                     
+a| [.numb]
+6                    
+a| [.numbGood]
+-4
+
+
+| *Entwicklung Frontend*       
+a| [.numb]
+*30*                     
+a| [.numb]
+*40*                     
+a| [.numbBad]
+*+10*
+
+a| [.text-right]
+_Aufsetzen der App mit API-Anbindung_      
+a| [.numb]
+2                   
+a| [.numb]
+5                   
+a| [.numbBad]
++3
+
+a| [.text-right]
+_Seite für Registrierung/Login_        
+a| [.numb]
+8                  
+a| [.numb]
+10                   
 a| [.numbBad]
 +2
 
-| Gesamt                                    
+a| [.text-right]
+_Navigationsbar_     
 a| [.numb]
-80                    
+5                  
 a| [.numb]
-80
+6                     
+a| [.numbBad]
++1
+
+a| [.text-right]
+_Seite für Tankbelegerfassung_
 a| [.numb]
-0
+5                    
+a| [.numb]
+7                    
+a| [.numbBad]
++2
+
+a| [.text-right] 
+_Seite mit den erfassten Tankbelegen_          
+a| [.numb]
+5                   
+a| [.numb]
+6                    
+a| [.numbBad]
++1
+
+a| [.text-right] 
+_Seite mit Autoerfassung_          
+a| [.numb]
+5                     
+a| [.numb]
+6                    
+a| [.numbBad]
++1
+
+
+| *Testen*                                    
+a| [.numb]
+*8*                     
+a| [.numb]
+*10*
+a| [.numbBad]
+*+2*
+
+| *Gesamt*                                   
+a| [.numb]
+*80*                    
+a| [.numb]
+*80*
+a| [.numb]
+*0*
 |===
 
-Da es bereits Vorkenntnise in JavaScript und Express gab und die Entwicklung mit Jetpack Compose einen leichten Einstieg ermöglichte, war die Einarbeitung und Planung schneller als gedacht. Das Designen der Oberfläche hat mehr Zeit in Anspruch genommen als angenommen. Grund waren hierfür einerseits die fehlende Erfahrung, sowie das Anpassen der eigenen Komponenten. Dennoch konnte alle Anforderungen an das Projekt im Zeitrahmen erfolgreich erfüllt werden.
+Da es bereits Vorkenntnise in JavaScript und Express gab und die Entwicklung mit Jetpack Compose einen leichten Einstieg ermöglichte, war die Einarbeitung und Planung schneller als gedacht. Das Designen der Oberfläche hat mehr Zeit in Anspruch genommen als erwartet. Grund waren hierfür einerseits die fehlende Erfahrung, sowie das Anpassen der eigenen Komponenten. Dennoch konnte alle Anforderungen an das Projekt im Zeitrahmen erfolgreich erfüllt werden.
 
 === Persönliches Fazit
 Ich bin sehr zufrieden mit dem Projekt, da ich viel lernen konnte und mir besonders der Einblick in die App-Entwicklung gefallen hat. Ebenfalls konnte ich meine Kenntnise in JavaScript weiter vertiefen. Da mich selbst das Thema interessiert, war das Thema natürlich besonders interessant. Außerdem wollte ich generell Kotlin ausprobieren und darum hat sich eine App besonders interesannt angehört. Abgesehen von dem erlernten Fachwissen habe ich als Entwickler wertvolle Erfahrungen gesammt, wie man z.B. ein Projekt umsetzt, auch wenn man sich mit der Technologie noch nicht auskennt.

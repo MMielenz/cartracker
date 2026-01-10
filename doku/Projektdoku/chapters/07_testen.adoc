@@ -27,6 +27,5 @@ carRoute.post('/add', async (req, res) => {
 Für eine bessere Übersicht wurden Tags definiert, die man dann den einzelnen Routen zuweisen kann um so eine bessere Übersicht bekommt.
 
 
-
-
 === Frontend
+Im Frontend wurde nur in der Handy-App selbst getestet. Testnutzer durften die Anwendung ausprobieren und versuchen Fehler zu finden. Dadurch konnten einerseits Anzeigefehler wie falsche Positionierung von Elementen gefunden werden. Ebenfalls ist es vorgekommen, dass Elemente aus dem Screen hinausgingen. Es wurden auch gravierende Fehler wie das weiterbestehen von Daten, obwohl sich der User abgemeldet hatte. Dadurch konnte ein anderer Nutzer die Informationen des vorherigen Accounts anschauen.

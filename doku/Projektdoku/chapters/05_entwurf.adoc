@@ -16,5 +16,6 @@ In dem Use-Case-Diagramm sind alle Funktionen des Users beschrieben. Der User mu
 
 image::./images/database.png[Datenbankaufbau, width=500, title='Datenbankaufbau', align=center, caption=""]
 
-Die Datenbank besteht aus den drei Tabellen `Car`, 'FuelReceipt' und 'User'. Auffällig ist die nicht zwingend benötigte Fremdlschüsselbedingung `userId` in `FuelReceipt`, da man den User auch über die Foreign-Key-Beziehung zu 'Car' bekommt. Das hat technische Gründe, da Sequelize die Foreign-Keys automatisch generiert, wenn man die Zugehörigkeiten definiert. Anomalien sind ebenfalls ausgeschlossen, da es niemals die Möglichkeit geben sollte ein Auto einem anderen User zuzuordnen.
-//todo
+Die Datenbank besteht aus den drei Tabellen `Car`, `FuelReceipt` und `User`. Auffällig ist die nicht zwingend benötigte Fremdlschüsselbedingung `userId` in `FuelReceipt`, da man den User auch über die Foreign-Key-Beziehung zu `Car` bekommt. Das hat technische Gründe, da Sequelize die Foreign-Keys automatisch generiert, wenn man die Zugehörigkeiten definiert. Ein weiterer Vorteil ist die dadurch vereinfachte Datenbankabfrage. Anomalien sind ebenfalls ausgeschlossen, da es niemals die Möglichkeit geben sollte ein Auto einem anderen User zuzuordnen.
+
+Der Grund für den Datentyp `uuid` bei den Tankbelegen und Autos ist, dass man lokales speichern von Daten damit leicht umsetzen könnte. Dieses Feature ist zwar weder geplant gewesen noch umgesetzt worden. Trotzdem wurde sich für ein zukunftfähiges System entschieden.
