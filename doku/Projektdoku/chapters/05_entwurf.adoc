@@ -1,21 +1,24 @@
 == Entwurf
 
 === Vorgehen und Planung
-Die ganze Programmierung wurde mit der agilen Vorgehensweise Scrum umgesetzt und mit GitLab erfasst. Dafür wurden in GitLab Sprints, mit Absprache des Projektbetreuer verfasst. Auf einzelne Issues innerhalb dieser Sprints wurden nicht vom Projektleiter gefordert, da die Arbeitsschritte bereits im Sprint definiert wurden und keinen großen Vorteil boten, da das Projekt nur von einem Entwickler bearbeitet wurde.
+Die ganze Programmierung wurde mit der agilen Vorgehensweise Scrum umgesetzt und mit GitLab erfasst. Dafür wurden in GitLab Sprints, mit Absprache des Projektbetreuers verfasst. Auf einzelne Issues innerhalb dieser Sprints wurden nicht vom Projektleiter gefordert, da die Arbeitsschritte bereits im Sprint definiert wurden und keinen großen Vorteil boten, da das Projekt nur von einem Entwickler bearbeitet wurde.
 
-image::./images/overview.png[Übersichtsdiagramm, width=500, title='Übersichtsdiagramm', align=center, caption=""]
+.Übersichtsdiagramm
+image::./images/overview.png[width=500, align=center]
 
 In dem Diagramm ist der Aufbau des Projekts dargestellt. Ein Nutzer greift über sein Smartphone auf die App zu. In dieser sind alle Funktionen, die der User hat. Die App kommuniziert ausschließlich mit dem Webservice. Dieser speichert alle Daten in einer Datenbank und lädt sie auch von dort.
 
-image::./images/use_case.png[Use-Case-Diagramm, width=500, title='Use-Case-Diagramm', align=center, caption=""]
+.Use-Case-Diagramm
+image::./images/use_case.png[width=500, align=center]
 
-In dem Use-Case-Diagramm sind alle Funktionen des Users beschrieben. Der User muss sich als erstes anmelden, solange er sich nicht schon bereits zuvor angemeldet hat. Falls er keinen Account hat, kann sich ein neuer erstellt werden. Wenn er sein Passwort nicht mehr weiß, kann er ein <<todo, Einmalpasswort>> anfordern und so sich so legimentieren und eine neues Passwort festlegen.
+In dem Use-Case-Diagramm sind alle Funktionen des Users beschrieben. Der User muss sich als Erstes anmelden, solange er sich nicht bereits zuvor angemeldet hat. Falls er keinen Account hat, kann sich ein neuer erstellt werden. Wenn er sein Passwort nicht mehr weiß, kann er ein <<einmalpasswort, Einmalpasswort>> anfordern und sich so legimentieren und ein neues Passwort festlegen.
 
 [[datenbankEntwurf]]
 === Datenbankentwurf
 
-image::./images/database.png[Datenbankaufbau, width=500, title='Datenbankaufbau', align=center, caption=""]
+.Datenbankaufbau
+image::./images/database.png[width=500, align=center]
 
-Die Datenbank besteht aus den drei Tabellen `Car`, `FuelReceipt` und `User`. Auffällig ist die nicht zwingend benötigte Fremdlschüsselbedingung `userId` in `FuelReceipt`, da man den User auch über die Foreign-Key-Beziehung zu `Car` bekommt. Das hat technische Gründe, da Sequelize die Foreign-Keys automatisch generiert, wenn man die Zugehörigkeiten definiert. Ein weiterer Vorteil ist die dadurch vereinfachte Datenbankabfrage. Anomalien sind ebenfalls ausgeschlossen, da es niemals die Möglichkeit geben sollte ein Auto einem anderen User zuzuordnen.
+Die Datenbank besteht aus den drei Tabellen `Car`, `FuelReceipt` und `User`. Auffällig ist die nicht zwingend benötigte Fremdschlüsselbedingung `userId` in `FuelReceipt`, da man den User auch über die Foreign-Key-Beziehung zu `Car` bekommt. Das hat technische Gründe, da Sequelize die Foreign-Keys automatisch generiert, wenn man die Zugehörigkeiten definiert. Ein weiterer Vorteil ist die dadurch vereinfachte Datenbankabfrage. Anomalien sind ebenfalls ausgeschlossen, da es niemals die Möglichkeit geben sollte ein Auto einem anderen User zuzuordnen.
 
-Der Grund für den Datentyp `uuid` bei den Tankbelegen und Autos ist, dass man lokales speichern von Daten damit leicht umsetzen könnte. Dieses Feature ist zwar weder geplant gewesen noch umgesetzt worden. Trotzdem wurde sich für ein zukunftfähiges System entschieden.
+Der Grund für den Datentyp `uuid` bei den Tankbelegen und Autos ist, dass man lokales Speichern von Daten damit leicht umsetzen könnte. Dieses Feature ist zwar weder geplant gewesen noch umgesetzt worden. Trotzdem wurde sich für ein zukunftsfähiges System entschieden.

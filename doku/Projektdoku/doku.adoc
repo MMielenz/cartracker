@@ -14,8 +14,9 @@
 :chapter-signifier:
 :docinfo: shared
 :linkcss:
-:figure-caption!:
-:table-caption!:
+// :figure-caption!:
+:figure-caption: Abbildung
+:table-caption: Tabelle
 
 // For the title site you can either write it in adoc or import a pdf
 
@@ -47,7 +48,6 @@ image::./images/titlepage.pdf[]
 // These 2 are for the table of contents
 toc::[]
 <<<
-
 
 
 // IMPORTANT

@@ -1,9 +1,9 @@
 == Technologien
 
 === Programmiersprachen
-Im Backend wird die zentrale Web-Api mit JavaScript geschrieben. Die Wahl dafür ist wegen der vorhanden Expertise, sowie der großen Paketauswahl von <<frameworks, npm>> gefallen.
+Im Backend wird die zentrale Web-API mit JavaScript geschrieben. Die Wahl dafür ist wegen der vorhandenen Expertise, sowie der großen Paketauswahl von <<frameworks, npm>> gefallen.
 
-Das Frontend wird mit Kotlin umgesetzt, da es die von Android empfohlene Sprache ist, um Android-Apps zu entwickeln. Zusätzliche Gründe waren die modernere Syntax zu Java, was früher der Standard für die App-Entwicklung war.
+Das Frontend wird mit Kotlin umgesetzt, da es die von Android empfohlene Sprache ist, um Android-Apps zu entwickeln. Zusätzliche Gründe waren die modernere Syntax als Java, was früher der Standard für die App-Entwicklung war.
 
 
 [[datenbank]]
@@ -13,12 +13,10 @@ Als Datenbank wird PostgreSQL verwendet. PostgreSQL ist sehr performant und besi
 
 [[frameworks]]
 === Frameworks und Bibliotheken
-Im Backend werden die Paktet durch den Paketmanager `NPM` installiert. Im Frontend ist das Build-System `Gradle` für die Libaries verantwortlich.
+Im Backend werden die Pakete durch den Paketmanager `NPM` installiert. Im Frontend ist das Build-System `Gradle` für die Libraries verantwortlich.
 
 [[frameworksBackend]]
 ==== Backend
-// todo Style ändern
-// todo: Darf man pakete auslassen?
 .Installierte Pakete auf dem Web-Service
 |===
 | express           | Web-Framework für z.B. APIs
@@ -37,15 +35,15 @@ Im Backend werden die Paktet durch den Paketmanager `NPM` installiert. Im Fronte
 Express bietet als Web-Framework die Möglichkeit einfache und minimalistische Backend-
 Anwendungen zu erstellen. Das https-Paket ermöglicht eine verschlüsselte Verbindung.
 
-Für die Datenbankzugriffe wird die Bibliothek `Sequelize` verwendet. Für einen `ORM` wurde sich entschieden, weil es viele Verschiedene Datenbankzugriffe und <<datenbankEntwurf, Tabellen mit Relationen>> gibt. Die Unterstützung für <<todo, Transaktionen>> sorgt für sichere Datenmanipulation. `pg` und `pg-hstore` sind notwendig für den Zugriff auf einen <<datenbank, Postgres-Server>>.
+Für die Datenbankzugriffe wird die Bibliothek `Sequelize` verwendet. Für einen `ORM` wurde sich entschieden, weil es viele verschiedene Datenbankzugriffe und <<datenbankEntwurf, Tabellen mit Relationen>> gibt. Die Unterstützung für Transaktionen sorgt für sichere Datenmanipulation. `pg` und `pg-hstore` sind notwendig für den Zugriff auf einen <<datenbank, Postgres-Server>>.
 
-Weil die Authentifzierung über JWT umgesetzt wird, sind `jsonwebtoken` und `express-jwt` notwendig, um einen reibungslosen Ablauf zu gewährleisten.
+Weil die Authentifizierung über JWT umgesetzt wird, sind `jsonwebtoken` und `express-jwt` notwendig, um einen reibungslosen Ablauf zu gewährleisten.
 
-`bcrypt` ist ein Standard zum sicheren hashen von Passwörtern.
+`bcrypt` ist ein Standard zum sicheren Hashen von Passwörtern.
 
 `nodemailer` ist ein Paket zum Verschicken von E-Mails.
 
-`swagger-autogen` generiert anhand des Codes eine JSON nach dem Swagger-Standard. `swagger-ui-express` nutzt diese JSON um damit eine Weboberfläche anzugeigen. Die beiden Pakete sind für das <<backendTesten, Testen>> und Dokumentieren der Endpoints.
+`swagger-autogen` generiert anhand des Codes eine JSON nach dem Swagger-Standard. `swagger-ui-express` nutzt diese JSON-File, um damit eine Web-Oberfläche anzuzeigen. Die beiden Pakete sind für das <<backendTesten, Testen>> und Dokumentieren der Endpoints.
 
 ==== Frontend
 .Installierte Bibliotheken und Frameworks in der Handy-App
@@ -71,6 +69,11 @@ Für die Bereitstellung des Backends wird `Docker` verwendet. Durch ein <<docker
 
 
 === Entwicklungsumgebungen
-Das Backend wurde mit Visual Studio Code entwickelt. VSCode ist kann mit Erweiterungen an die Anforderungen des Projektes angepasst werden und bietet eine dadurch eine hilfreiche Codevervollständigung.
+Das Backend wurde mit Visual Studio Code entwickelt. VSCode kann mit Erweiterungen an die Anforderungen des Projektes angepasst werden und bietet dadurch eine hilfreiche Code-Vervollständigung.
 
-Für die App-Entwicklung kam Android Studio zum Einsatz. Diese IDE ist ausgerichtet für die Entwicklung von Android-Apps und ist eien Kooperation von Android und Jetbrains. Alle nötigen Features sind standardmäßig installiert, dennoch gäbe es trotzdem die Möglichkeit Erweiterungen zu installieren.
+.Installierte Extensions
+- npm Intellisense: Vervollständigung für npm-Pakete
+- Prettier: Code-Formatierung
+
+
+Für die App-Entwicklung kam Android Studio zum Einsatz. Diese IDE ist ausgerichtet für die Entwicklung von Android-Apps und ist eine Kooperation von Android und Jetbrains. Alle nötigen Features sind standardmäßig installiert, dennoch gäbe es trotzdem die Möglichkeit Erweiterungen zu installieren.

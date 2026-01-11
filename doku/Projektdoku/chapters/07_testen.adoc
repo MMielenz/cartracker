@@ -5,9 +5,9 @@
 Das Backend wurde ausschließlich mit der Swagger UI getestet. Das Paket <<frameworksBackend, swagger-autogen>> braucht nur eine allgemeine Konfiguration und kann sonst durch optionale Meta-Daten im Code bei den einzelnen Routen präzisiert werden.
 
 .Ausschnitt aus der allgemeinen Konfiguration
-[source,javascript]
+[source,javascript,Linenums]
 ----
-const doc {
+const doc = {
     tags: [
     { name: 'Authentication', description: 'Authentication endpoints' },
     { name: 'Car', description: 'Car related endpoints' },
@@ -17,14 +17,14 @@ const doc {
 ----
 
 .Beispiel für die Zuweisung eines Tags
-[source,javascript]
+[source,javascript,Linenums]
 ----
 carRoute.post('/add', async (req, res) => {
   // #swagger.tags = ['Car']
 }
 ----
 
-Für eine bessere Übersicht wurden Tags definiert, die man dann den einzelnen Routen zuweisen kann um so eine bessere Übersicht bekommt.
+Für eine bessere Übersicht wurden Tags definiert, die man dann den einzelnen Routen zuweisen kann. Dadurch werden die Endpoints nach Thema grupiert.
 
 
 === Frontend

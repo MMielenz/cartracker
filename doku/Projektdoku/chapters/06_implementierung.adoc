@@ -2,20 +2,18 @@
 
 === Backend
 
+[[dockerCompose]]
 ==== Docker
-Das gesamt Backend wird mit Docker Compose deployed. Für die Datenbank wird das Image `postgres:17` genutzt. Dieses war zum Entwicklungszeitpunkt die aktuellste Version.
+Das gesamte Backend wird mit Docker Compose deployed. Für die Datenbank wird das Image `postgres:17` genutzt. Dieses war zum Entwicklungszeitpunkt die aktuellste Version.
 
 .Auszug aus der Dockerfile
-[source,dockerfile]
+[source,dockerfile,Linenums]
 ----
 FROM node:24
-
 WORKDIR /webservice
 COPY . /webservice
-
 RUN npm install
 RUN npm run swagger
-
 EXPOSE 3001
 CMD ["npm", "start"]
 ----
@@ -23,7 +21,7 @@ CMD ["npm", "start"]
 Der Webservice basiert auf dem `node:24`-Image. Als Erstes wird der Source-Code in das Image kopiert und die Abhängigkeiten installiert. Dann wird noch die Swagger UI neu generiert und der Port 3001 geöffnet.
 
 .Auszug aus der docker-compose.yaml
-[source,yaml]
+[source,yaml,Linenums]
 ----
  webservice_service:
     container_name: webservice
@@ -38,17 +36,17 @@ Der Webservice basiert auf dem `node:24`-Image. Als Erstes wird der Source-Code 
       - carTracker_network
 ----
 
-Basierend auf diesem Image wird im `docker-compose` ein Container mit Port-Weiterleitung erstellt. Das Volume ist rein für die Entwicklung gedacht, um Code-Änderungen gleich zu übertragen. Um mit der Datenbank zu kommunieren sind die beiden Container im selben Netzwerk.
+Basierend auf diesem Image wird im `docker-compose` ein Container mit Port-Weiterleitung erstellt. Das Volume ist rein für die Entwicklung gedacht, um Code-Änderungen gleich zu übertragen. Um mit der Datenbank zu kommunizieren sind die beiden Container im selben Netzwerk.
 
 ==== Datenbank
-Auf dem Postgres-Server selbst wird nicht entwickelt, da die Tabellen über Sequelize definiert und erstellt werden.
+Auf dem Postgres-Server selbst wurde nicht entwickelt, da die Tabellen über Sequelize definiert und erstellt wurden.
 
 
 ==== Webservice
-Zum erstellen der Datenbanktabelle muss der Befehl `npm run resetDb` ausgeführt werden. Wie der Name vermuten lässt eigent er sich auch um die Datenbank zurückzusetzten, was in der Entwicklung öfters benötigt wird. Auf Produktiv-Systemen sollte dieser Befehl aber nur beim ein mal ausgeführt werden. 
+Zum Erstellen der Datenbanktabelle muss der Befehl `npm run resetDb` ausgeführt werden. Wie der Name vermuten lässt eignet er sich auch um die Datenbank zurückzusetzen, was in der Entwicklung öfters benötigt wird. Auf Produktiv-Systemen sollte dieser Befehl aber nur beim ersten Starten ausgeführt werden. 
 
 .Auszug aus der Sequelize-Definition
-[source,javascript]
+[source,javascript,Linenums]
 ----
 sequelize.define('Car', {
       id: {
@@ -66,10 +64,10 @@ sequelize.define('Car', {
     });
 ----
 
-Damit Sequelize die Tabellen erstellen kann, müssen diese mit JavaScript-Code definiert werden. Die Datentypen weden entsprechend für das Datenbanksystem angepasst.
+Damit Sequelize die Tabellen erstellen kann, müssen diese mit JavaScript-Code definiert werden. Die Datentypen werden entsprechend für das Datenbanksystem angepasst.
 
 .Beispiel für eine Beziehung
-[source,javascript]
+[source,javascript,Linenums]
 ----
 db.car.hasMany(db.fuelReceipt, {
   foreignKey: 'carId',
@@ -79,18 +77,16 @@ db.fuelReceipt.belongsTo(db.car, {
 });
 ----
 
-Beziehungen sind über explizite Methode definiert. Über diese kann Sequelize. In diesem Beispiel sind die Tabelle `Car` und `FuelReceipt` in einer 1:n-Beziehung.
+Beziehungen sind über explizite Methode definiert. Über diese kann Sequelize die Beziehungen aufbauen. In diesem Beispiel sind die Tabelle `Car` und `FuelReceipt` in einer 1:n-Beziehung.
 
-.Beispiel für einen Endpoint mit Datebankzugriff
-[source,javascript]
+.Beispiel für einen Endpoint mit Datenbankzugriff
+[source,javascript,Linenums]
 ----
 fuelReceiptRoute.post('/add', async (req, res) => {
-  try {
     const data = req.body;
     const result = await db.sequelize.transaction(async (t) => {
       const newReceipt = await db.fuelReceipt.create({
           id: data.id,
-          date: data.date,
           // [...]
           userId: req.auth.id,
           carId: data.carId,
@@ -99,21 +95,18 @@ fuelReceiptRoute.post('/add', async (req, res) => {
       return newReceipt;
     });
     return res.status(200).send(new ResponseModel(true, 'Entry successfully added', result));
-  } catch (error) {
-    return res.status(400).send(new ErrorResponseModel(error));
-  }
 });
 ----
 
-In diesem Code-Beispiel sieht man den Aufbau eine Endpoints mit `DML`. In `req.body` sind die Daten im JSON-Format. Die Transaktion sorgt für einen sicheren Datenbankzugriff zum Erstellen eines neuen Datensatzes. Die `.create()`-Funktion  erwartet ein Objekt mit den geforderten Daten. Hier wird der Primär- und die Fremdschlüssel sowie die restlichen Spalten gesetzt. Zusätzlich übergibt man der Funktion auch die Transaktion. `ResponseModel` und `ErrorResponseModel` sind Hilfsklassen um die Response der API zu standartisieren.
+In diesem Code-Beispiel sieht man den Aufbau eines Endpoints mit `DML`. In `req.body` sind die Daten im JSON-Format. Die Transaktion sorgt für einen sicheren Datenbankzugriff zum Erstellen eines neuen Datensatzes. Die `.create()`-Funktion  erwartet ein Objekt mit den geforderten Daten. Hier wird der Primär- und die Fremdschlüssel sowie die restlichen Spalten gesetzt. Zusätzlich übergibt man der Funktion auch die Transaktion. `ResponseModel` ist eine Hilfsklassen um die Response der API zu standardisieren.
 
 
 '''
 
-Zur Authentifierung wurden JWT-Token verwendet. Diese sind vom Webservice signiert und müssen bei jeder Abfrage mitgeschickt werden. In der Payload wird die E-Mail des Nutzers gespeichert um sicherzustellen, dass ein Token nur für die Daten des jeweiligen Nutzers gilt.
+Zur Authentifizierung wurden JWT-Token verwendet. Diese sind vom Webservice signiert und müssen bei jeder Abfrage mitgeschickt werden. In der Payload wird die E-Mail des Nutzers gespeichert um sicherzustellen, dass ein Token nur für die Daten des jeweiligen Nutzers gilt.
 
 .Middleware zum Prüfen des Tokens
-[source,javascript]
+[source,javascript,Linenums]
 ----
 const checkJwt = expressjwt({
   secret: process.env.TOKEN_KEY,
@@ -123,32 +116,82 @@ const checkJwt = expressjwt({
 });
 ----
 
-Mit dieser Middleware werden alle Anfragen immer überprüft und authentifiziert. Ausgenommen ist die Swagger UI und die Authentifzierungsrouten, da man zu diesem Zeitpunkt noch keinen Token haben kann.
+Mit dieser Middleware werden alle Anfragen immer überprüft und authentifiziert. Ausgenommen ist die Swagger UI und die Authentifizierungsrouten, da man zu diesem Zeitpunkt noch keinen Token haben kann.
 
 '''
 
-Das Zurücksetzen des Passworts wird mit einem Einmalpasswort geregelt. Dabei wird auf Wunsch des Users eine E-Mail mit diesem zu ihm geschickt. Damit kann er sich einmalig authentifizieren und ein neues Passwort vergeben.
-
-// todo?
+Das Zurücksetzen des Passworts wird mit einem Einmalpasswort geregelt. Wenn der User ein Einmalpasswort anfordert, wird ein zufälliger Code generiert und gehashed in der Datenbank gespeichert. Damit kann er sich einmalig authentifizieren und so ein neues Passwort für seinen Account vergeben.
 
 
 === Frontend
 
-==== Authentifzierung
+==== Authentifizierung
+[cols="2,3", frame=none, grid=none, valign=middle]
+|===
+a|
+.Screenshot Login
+image::./images/screenshot_login.jpeg[align=center]
+
+.^a|
 Beim Starten der App wird geprüft ob ein Token bereits vorhanden ist. Wenn das der Fall ist, wird der User direkt in die App gebracht. Ist kein Token vorhanden oder schon abgelaufen kommt er zu einer Anmeldungsseite. Sollte er keinen Account haben, kann er sich registrieren.
+|===
 
 
 ==== Tankbelegerfassung
-[cols="1,2", frame=none, grid=none, valign=middle]
+[cols="3,7", frame=none, grid=none, valign=middle]
 |===
-a| 
-image::./images/screenshot_tankbelegerfassung.jpeg[title='Screenshot Tankbelegerfassung',align=center,  caption=""]
+a|
+.Screenshot Tankbelegerfassung
+image::./images/screenshot_tankbelegerfassung.jpeg[align=center]
+
 .^a|
-Für die Auswahl des Autos kommt eine Choice-Box zum Einsatz. In diesem Fall ist noch kein Fahrzeug hinterlegt worden. Das Datum hat den heutigen Tag als Standartwert. Dies kann über einen Datepicker aber geändert werden. Für die Eingabe der Kosten, der Menge und des Kilometerstandes erscheint eine Zahlentastatur. Zusätzlich werden hier länderspezifische Trennzeichen unterstützt.
+Für die Auswahl des Autos kommt eine Choice-Box zum Einsatz. In diesem Fall ist noch kein Fahrzeug hinterlegt worden. Das Datum hat den heutigen Tag als Standardwert. Dies kann über einen Datepicker aber geändert werden. Für die Eingabe der Kosten, der Menge und des Kilometerstandes erscheint eine Zahlentastatur. Zusätzlich werden hier länderspezifische Trennzeichen unterstützt.
 
 '''
 
-Weiterhin sieht man die Navigations-Leiste unten. Beim öffnen der App wird immer automatisch auf die Seite verwiesen, da die Erfassung dem User so einfach wie möglich gemacht werden soll.
+Weiterhin sieht man die Navigations-Leiste unten. Beim Öffnen der App wird immer automatisch auf diese Seite verwiesen, da die Erfassung dem User so einfach wie möglich gemacht werden soll.
+
+a|
+.Screenshot Tankbelegerfassung
+image::./images/screenshot_tankbelegerfassung.jpeg[align=center]
+
+//todo
+
+
+
+
+
+.^a| 
+Die Tankbelege werden in eine Liste geladen und nach Datum sortiert angezeigt. Zusätzlich gibt es die Möglichkeit nach einem Fahrzeug zu filtern.
+
+|===
+
+
+==== Autoerfassung
+[cols="2,3", frame=none, grid=none, valign=middle]
+|===
+a|
+.Screenshot Autoerfassung
+image::./images/screenshot_auto_anlegen.jpeg[align=center]
+
+
+.^a|
+Das Anlegen von Autos ist im Reiter `Einstellungen`. Wenn man dort auf den Button `Neues Auto anlegen` klickt öffnet sich das Fenster, welches man links sieht. Die Wahl des Kraftstoffes funktioniert über eine ChoiceBox.
+|===
+
+
+[[einmalpasswort]]
+==== Einmalpasswort
+[cols="2,3", frame=none, grid=none, valign=middle]
+|===
+a|
+.Screenshot Einmalpasswort
+image::./images/screenshot_einmalpasswort.jpeg[align=center]
+
+//todo
+
+.^a|
+Nach der Überprüfung des Einmalpassworts muss ein neues Passwort vergeben werden.
 |===
 
 

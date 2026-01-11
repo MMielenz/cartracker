@@ -1,6 +1,6 @@
 == Projektplanung
 
-Es soll eine Handy-App für Android entwickelt werden, die es ermöglicht einfach und schnell die Tankbelege eines Users zu erfassen. Für eine mobile Anwendung wurde sich entschieden, damit man möglichst komfortabel von überall seine Daten pflegen kann. Neben den Tankbelegen soll es für eine bessere Übersicht das Speichern und Zuordnen zu den eigenen Fahrzeugen ermöglicht werden.
+Es soll eine Handy-App für Android entwickelt werden, die es ermöglicht, einfach und schnell die Tankbelege eines Users zu erfassen. Für eine mobile Anwendung wurde sich entschieden, damit man möglichst komfortabel von überall seine Daten pflegen kann. Neben den Tankbelegen soll auch das Speichern der eigenen Fahrzeuge ermöglicht werden. Jeder Tankbeleg soll einem Fahrzeug zugeordnet sein.
 
 .Dabei gibt es folgende Eingabefelder für die Tankbelegerfassung:
 * Auswahl des betreffenden Fahrzeugs
@@ -10,7 +10,7 @@ Es soll eine Handy-App für Android entwickelt werden, die es ermöglicht einfac
 * Kilometerstand
 * Vollgetankt (ja/nein)
 
-Im Hintergrund läuft ein Webservice und eine Datenbank, die für das Projekt auf der `LXC7` des Schülers, einem Linux-Container der Schule, laufen. Das Backend übernimmt alle Aufgaben zur Authentifizierung sowie Übertragung und Speichern der Datensätze.
+Im Hintergrund läuft ein Webservice und eine Datenbank, die für das Projekt auf der `LXC7` des Schülers, einem Linux-Container der Schule, laufen. Das Backend übernimmt alle Aufgaben zur Authentifizierung sowie die Übertragung und Speicherung der Datensätze.
 
 
 [%footer,cols="1,1"]
@@ -45,7 +45,7 @@ a| [.numb]
 5                  
 
 a| [.text-right]
-_Datenbanktabllen definieren_        
+_Datenbanktabellen definieren_        
 a| [.numb]
 4                    
 
