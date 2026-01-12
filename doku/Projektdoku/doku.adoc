@@ -1,4 +1,4 @@
-= Projektdokumentation: Spritverbrauchtracker - Mobile Handy-App für Android zum Erfassen und Auswerten von Autofahrt-Daten
+= Projektdokumentation Spritverbrauchtracker
 :doctype: book
 :author: Michael Mielenz
 :notitle:

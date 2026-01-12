@@ -60,7 +60,7 @@ Weil die Authentifizierung über JWT umgesetzt wird, sind `jsonwebtoken` und `ex
 
 Mit `libs.retrofit` kann man HTTP-Requests stellen. Im Projekt wird das für die Kommunikation mit dem Webservice genutzt.
 
-`libs.converter.gson` erweitert Retrofit um einen JSON-Converter. Ohne Gson kann Retrofit keine JSON verarbeiten.
+`libs.converter.gson` erweitert Retrofit um einen JSON-Converter. Ohne Gson kann Retrofit keine JSON-Objekte verarbeiten.
 
 
 [[weitereTechnologien]]

@@ -150,21 +150,45 @@ Für die Auswahl des Autos kommt eine Choice-Box zum Einsatz. In diesem Fall ist
 '''
 
 Weiterhin sieht man die Navigations-Leiste unten. Beim Öffnen der App wird immer automatisch auf diese Seite verwiesen, da die Erfassung dem User so einfach wie möglich gemacht werden soll.
+|===
 
+
+[cols="2,3", frame=none, grid=none, valign=middle]
+|===
 a|
-.Screenshot Tankbelegerfassung
-image::./images/screenshot_tankbelegerfassung.jpeg[align=center]
-
-//todo
-
-
-
+.Screenshot erfasste Tankbelege
+image::./images/screenshot_erfasste_tankbelege.jpeg[align=center]
 
 
 .^a| 
 Die Tankbelege werden in eine Liste geladen und nach Datum sortiert angezeigt. Zusätzlich gibt es die Möglichkeit nach einem Fahrzeug zu filtern.
 
+
+
+
+
 |===
+
+.Gekürzter Ausschnitt der FuelReceipt-Komponente
+[source,kotlin,Linenums]
+----
+@Composable
+fun FuelReceipt(receipt: Receipt) {
+    Column() {
+        Row() {
+            Text(
+                text = "${receipt.date} - ${receipt.Car?.name}",
+            )
+            if (receipt.hasRefueledFully) {
+                Text("Vollgetankt")
+            }
+        }
+        // [...]
+    }
+}
+----
+
+Dieser Code ist ein Auschnitt der Komponente für den Tankbeleg, den man im Screenshot oben sieht. Auf diesen UI-Bausteinen basiert Jetpack Compose. Durch die `@Composable`-Annotation wird eine Funktion zu einem UI-Element. In dem gezeigten Composable werden andere Komponenten weiter verschachtelt. Elemente die an Bedingungen geknüpft sind, werden mit einem normalen `if` umgesetzt.
 
 
 ==== Autoerfassung

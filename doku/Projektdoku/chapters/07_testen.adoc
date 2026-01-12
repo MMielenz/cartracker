@@ -24,7 +24,7 @@ carRoute.post('/add', async (req, res) => {
 }
 ----
 
-Für eine bessere Übersicht wurden Tags definiert, die man dann den einzelnen Routen zuweisen kann. Dadurch werden die Endpoints nach Thema grupiert.
+Für eine bessere Übersicht wurden Tags definiert, die man dann den einzelnen Routen zuweisen kann. Dadurch werden die Endpoints nach Thema gruppiert.
 
 
 === Frontend

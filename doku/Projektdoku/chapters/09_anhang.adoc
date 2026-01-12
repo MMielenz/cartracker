@@ -2,8 +2,26 @@
 
 === Glossar
 
+[cols="1,1"]
 |===
-| Begriff                           | Beschreibung                                                                      
+a| [.big]
+Begriff                          
+a| [.big]
+Beschreibung
+
+
+| Jetpack Compose           
+| UI-Framework für das erstellen einer Android-App
+       
+| Splashscreen
+| Der Ladebildschirm bei Apps, der sich öffnet, wenn man die Anwendung startet.
+
+| LXC7
+| Linux-Container innerhalb der EDV-Schule, wo wiederum Container für Schüler zur verfügung gestellt werden.
+
+| Messdaten
+| Steht für die Business-Daten, also die Tankbelege und die erfassten Fahrzeuge
+
 |===
 
 

@@ -10,7 +10,10 @@ Es soll eine Handy-App für Android entwickelt werden, die es ermöglicht, einfa
 * Kilometerstand
 * Vollgetankt (ja/nein)
 
-Im Hintergrund läuft ein Webservice und eine Datenbank, die für das Projekt auf der `LXC7` des Schülers, einem Linux-Container der Schule, laufen. Das Backend übernimmt alle Aufgaben zur Authentifizierung sowie die Übertragung und Speicherung der Datensätze.
+Im Hintergrund läuft ein Webservice und eine Datenbank, die für das Projekt auf der `LXC7, einem Linux-Container der Schule, laufen. Das Backend übernimmt alle Aufgaben zur Authentifizierung sowie die Übertragung und Speicherung der Datensätze.
+
+Die App läuft auf den Android-Geräten der Schüler.
+Da es sich um ein Schulprojekt handelt, wurde auf einen Release im Google Play Store verzichtet.
 
 
 [%footer,cols="1,1"]

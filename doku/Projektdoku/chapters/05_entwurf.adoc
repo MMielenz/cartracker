@@ -6,12 +6,16 @@ Die ganze Programmierung wurde mit der agilen Vorgehensweise Scrum umgesetzt und
 .Übersichtsdiagramm
 image::./images/overview.png[width=500, align=center]
 
-In dem Diagramm ist der Aufbau des Projekts dargestellt. Ein Nutzer greift über sein Smartphone auf die App zu. In dieser sind alle Funktionen, die der User hat. Die App kommuniziert ausschließlich mit dem Webservice. Dieser speichert alle Daten in einer Datenbank und lädt sie auch von dort.
+In dem Diagramm ist der Aufbau des Projekts dargestellt. Ein Nutzer greift über sein Smartphone auf die App zu. In dieser sind alle Funktionen für den User. Dabei kommunieziert die Anwendung mit dem Webservice, der alle Daten in der Datenbank speichert und sie von dort auch wieder lädt.
+
+//  Die App kommuniziert ausschließlich mit dem Webservice. Dieser speichert alle Daten in einer Datenbank und lädt sie auch von dort.
 
 .Use-Case-Diagramm
 image::./images/use_case.png[width=500, align=center]
 
 In dem Use-Case-Diagramm sind alle Funktionen des Users beschrieben. Der User muss sich als Erstes anmelden, solange er sich nicht bereits zuvor angemeldet hat. Falls er keinen Account hat, kann sich ein neuer erstellt werden. Wenn er sein Passwort nicht mehr weiß, kann er ein <<einmalpasswort, Einmalpasswort>> anfordern und sich so legimentieren und ein neues Passwort festlegen.
+
+Für die Übersichtlichkeit, wurde die Authentifizierung aus dem Diagramm entfernt.
 
 [[datenbankEntwurf]]
 === Datenbankentwurf
