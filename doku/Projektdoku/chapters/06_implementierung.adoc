@@ -43,7 +43,7 @@ Auf dem Postgres-Server selbst wurde nicht entwickelt, da die Tabellen über Seq
 
 
 ==== Webservice
-Zum Erstellen der Datenbanktabelle muss der Befehl `npm run resetDb` ausgeführt werden. Wie der Name vermuten lässt eignet er sich auch um die Datenbank zurückzusetzen, was in der Entwicklung öfters benötigt wird. Auf Produktiv-Systemen sollte dieser Befehl aber nur beim ersten Starten ausgeführt werden. 
+Zum Erstellen der Datenbanktabelle muss der Befehl `npm run resetDb` ausgeführt werden. Wie der Name vermuten lässt eignet er sich auch um die Datenbank zurückzusetzen, was in der Entwicklung öfters benötigt wird. Auf Produktiv-Systemen sollte dieser Befehl aber nur beim ersten Starten ausgeführt werden.
 
 .Auszug aus der Sequelize-Definition
 [source,javascript,Linenums]
@@ -160,12 +160,8 @@ a|
 image::./images/screenshot_erfasste_tankbelege.jpeg[align=center]
 
 
-.^a| 
+.^a|
 Die Tankbelege werden in eine Liste geladen und nach Datum sortiert angezeigt. Zusätzlich gibt es die Möglichkeit nach einem Fahrzeug zu filtern.
-
-
-
-
 
 |===
 
@@ -210,7 +206,7 @@ Das Anlegen von Autos ist im Reiter `Einstellungen`. Wenn man dort auf den Butto
 |===
 a|
 .Screenshot Einmalpasswort
-image::./images/screenshot_einmalpasswort.jpeg[align=center]
+image::./images/screenshot_oneTimePassword.jpeg[align=center]
 
 //todo
 
@@ -220,5 +216,15 @@ Nach der Überprüfung des Einmalpassworts muss ein neues Passwort vergeben werd
 
 
 ==== Snackbar
+[cols="2,3", frame=none, grid=none, valign=middle]
+|===
+a|
+.Screenshot Erfolg
+image::./images/screenshot_snackbar_success.jpeg[align=center]
+
+a|
+.Screenshot keine Verbindung
+image::./images/screenshot_snackbar_noConnection.jpeg[align=center]
+|===
 Alle Statusmeldungen werden über eine einheitliche Snackbar ausgegeben. Das betrifft hauptsächlich die Kommunikation mit der API. Beispielsweise werden Meldungen über das erfolgreiche Speichern oder Fehlermeldungen bei ausbleibender Verbindung zur API so dem User angezeigt.
 

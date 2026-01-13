@@ -1,7 +1,7 @@
 == Technologien
 
 === Programmiersprachen
-Im Backend wird die zentrale Web-API mit JavaScript geschrieben. Die Wahl dafür ist wegen der vorhandenen Expertise, sowie der großen Paketauswahl von <<frameworks, npm>> gefallen.
+Im Backend wird die zentrale Web-API mit JavaScript geschrieben. Die Wahl dafür ist wegen der vorhandenen Expertise, sowie der großen <<frameworksBackend, Paketauswahl>> von `NPM` gefallen.
 
 Das Frontend wird mit Kotlin umgesetzt, da es die von Android empfohlene Sprache ist, um Android-Apps zu entwickeln. Zusätzliche Gründe waren die modernere Syntax als Java, was früher der Standard für die App-Entwicklung war.
 
@@ -35,7 +35,7 @@ Im Backend werden die Pakete durch den Paketmanager `NPM` installiert. Im Fronte
 Express bietet als Web-Framework die Möglichkeit einfache und minimalistische Backend-
 Anwendungen zu erstellen. Das https-Paket ermöglicht eine verschlüsselte Verbindung.
 
-Für die Datenbankzugriffe wird die Bibliothek `Sequelize` verwendet. Für einen `ORM` wurde sich entschieden, weil es viele verschiedene Datenbankzugriffe und <<datenbankEntwurf, Tabellen mit Relationen>> gibt. Die Unterstützung für Transaktionen sorgt für sichere Datenmanipulation. `pg` und `pg-hstore` sind notwendig für den Zugriff auf einen <<datenbank, Postgres-Server>>.
+Für die Datenbankzugriffe wird die Bibliothek `Sequelize` verwendet. Für einen `ORM` wurde sich entschieden, weil es viele verschiedene Datenbankzugriffe und <<datenbankEntwurf, Tabellen mit Relationen>> gibt. Sequelize vereinfacht diese Zugriffe, da man dadurch keine SQL-Statements schreiben muss. Die Unterstützung für Transaktionen sorgt für sichere Datenmanipulation. `pg` und `pg-hstore` sind notwendig für den Zugriff auf einen <<datenbank, Postgres-Server>>.
 
 Weil die Authentifizierung über JWT umgesetzt wird, sind `jsonwebtoken` und `express-jwt` notwendig, um einen reibungslosen Ablauf zu gewährleisten.
 
