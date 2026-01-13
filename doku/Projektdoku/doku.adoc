@@ -14,35 +14,12 @@
 :chapter-signifier:
 :docinfo: shared
 :linkcss:
-// :figure-caption!:
 :figure-caption: Abbildung
 :table-caption: Tabelle
 
 // For the title site you can either write it in adoc or import a pdf
 
 image::./images/titlepage.pdf[]
-
-
-// <<<
-
-// image::./images/logo_edvschule.png[Use_Case, width=400, title='', align=left, caption=""]
-// // [.text-center]
-// [discrete]
-// = Projektdokumentation
-
-// [big]#Spritverbrauchtracker#
-
-// Mobile Android-App zur Erfassung und Auswertung von Autofahrtdaten
-
-// '''
-
-// Autor: *Michael Mielenz*
-// Ausbildungsberuf: Fachinformatiker für Anwendungsentwicklung
-// Prüfung: Abschlussprojekt IHK
-// Datum: {docdate}
-
-// <<<
-
 
 
 // These 2 are for the table of contents

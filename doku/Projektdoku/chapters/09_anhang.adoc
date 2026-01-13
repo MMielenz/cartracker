@@ -17,7 +17,7 @@ Beschreibung
 | Der Ladebildschirm bei Apps, der sich öffnet, wenn man die Anwendung startet.
 
 | LXC7
-| Linux-Container innerhalb der EDV-Schule, wo wiederum Container für Schüler zur verfügung gestellt werden.
+| Linux-Container innerhalb der EDV-Schule, wo wiederum Container für Schüler zur Verfügung gestellt werden.
 
 | Messdaten
 | Steht für die Business-Daten, also die Tankbelege und die erfassten Fahrzeuge
@@ -37,12 +37,22 @@ list-of::table[]
 === Bilder
 
 image::./images/logo.png[]
+Icon der App
 
-Das Icon der App
+'''
+
+image::./images/screenshot_swagger_all.png[]
+Überblick über alle Endpoints
+
+'''
 
 image::./images/screenshot_swagger.png[]
+Beispiel Screenshot aus der Swagger UI
 
-image::./images/screenshot_settings.png[]
+'''
+
+image::./images/screenshot_settings.jpg[width=200]
+Gesamtüberblick der Autoerfassungs- bzw. Einstellungsseite
 
 
 === Quellen

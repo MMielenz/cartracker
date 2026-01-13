@@ -4,8 +4,10 @@ page:
   size: A4
   margin: [2.5cm, 2cm, 2.5cm, 2cm]
   numbering:
-    start-at: title
+    start-at: 1
 
+running-content:
+  start-at: after-toc    
 
 base:
   font-family: Helvetica
@@ -47,10 +49,10 @@ footer:
   columns: =100%
   recto:
     center:
-      content: '{page-number}'
+      content: 'Seite {page-number} von {page-count}'
   verso:
     center:
-      content: '{page-number}'
+      content: 'Seite {page-number} von {page-count}'
 
 
 code:

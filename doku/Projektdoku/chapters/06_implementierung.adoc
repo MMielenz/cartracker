@@ -18,7 +18,7 @@ EXPOSE 3001
 CMD ["npm", "start"]
 ----
 
-Der Webservice basiert auf dem `node:24`-Image. Als Erstes wird der Source-Code in das Image kopiert und die Abhängigkeiten installiert. Dann wird noch die Swagger UI neu generiert und der Port 3001 geöffnet.
+Für den Webservice wird ein eigenes Image gebaut, das auf dem `node:24`-Image basiert. Als Erstes wird der Source-Code in das Image kopiert und die Abhängigkeiten installiert. Dann wird noch die Swagger UI neu generiert und der Port 3001 geöffnet.
 
 .Auszug aus der docker-compose.yaml
 [source,yaml,Linenums]
@@ -64,7 +64,7 @@ sequelize.define('Car', {
     });
 ----
 
-Damit Sequelize die Tabellen erstellen kann, müssen diese mit JavaScript-Code definiert werden. Die Datentypen werden entsprechend für das Datenbanksystem angepasst.
+Damit Sequelize die Tabellen erstellen kann, müssen diese mit JavaScript-Code definiert werden. In diesem Beipspiel handelt es sich um die Tabelle `Car`, die bereits im Datenbankmodell gezeigt wurde. Die Datentypen von Sequelize werden entsprechend für das Datenbanksystem angepasst.
 
 .Beispiel für eine Beziehung
 [source,javascript,Linenums]
@@ -103,7 +103,7 @@ In diesem Code-Beispiel sieht man den Aufbau eines Endpoints mit `DML`. In `req.
 
 '''
 
-Zur Authentifizierung wurden JWT-Token verwendet. Diese sind vom Webservice signiert und müssen bei jeder Abfrage mitgeschickt werden. In der Payload wird die E-Mail des Nutzers gespeichert um sicherzustellen, dass ein Token nur für die Daten des jeweiligen Nutzers gilt.
+Zur Authentifizierung wurden JWT verwendet. Diese sind vom Webservice signiert und müssen bei jeder Abfrage mitgeschickt werden. In der Payload wird die E-Mail des Nutzers gespeichert um sicherzustellen, dass ein Token nur für die Daten des jeweiligen Nutzers gilt.
 
 .Middleware zum Prüfen des Tokens
 [source,javascript,Linenums]
@@ -120,7 +120,26 @@ Mit dieser Middleware werden alle Anfragen immer überprüft und authentifiziert
 
 '''
 
-Das Zurücksetzen des Passworts wird mit einem Einmalpasswort geregelt. Wenn der User ein Einmalpasswort anfordert, wird ein zufälliger Code generiert und gehashed in der Datenbank gespeichert. Damit kann er sich einmalig authentifizieren und so ein neues Passwort für seinen Account vergeben.
+.Auschnitt aus der Erstellung des Einmalpasswortes
+[source,javascript,Linenums]
+----
+authRoute.post('/createOneTimeLogin', async (req, res) => {
+    const oneTimePassword = crypto.randomBytes(6).toString('hex');
+    const hashedOneTimePassword = await bcrypt.hash(oneTimePassword, 10);
+     
+    const result = await db.sequelize.transaction(async (t) => {
+       // speichern des Hasehs in der Datenbank
+    });
+
+     const subject = 'Einmalpasswort';
+    const text = oneTimePasswordText(data.email, oneTimePassword);
+    await sendMail(data.email, subject, text);
+
+    return res.status(200).send(new ResponseModel(true, 'Password generated and send', {}));
+});
+----
+
+Das Zurücksetzen des Passworts wird mit einem Einmalpasswort geregelt. Wenn der User ein Einmalpasswort anfordert, wird ein zufälliger Code generiert und gehashed in der Datenbank gespeichert. Der Code wird dem Nutzer über E-Mail geschickt. Dabei wird durch `nodemailer` eine automatisierte Nachricht zugesendet. Bisher unterstützt das Projekt nur E-Mails innerhalb des Schulnetzwerkes. Anschließend kann der Nutzer sich einmalig mit diesem Code authentifizieren und so ein neues Passwort für seinen Account vergeben. Ist dies erfolgreich, wird das Einmalpasswort aus der Datenbank gelöscht.
 
 
 === Frontend
@@ -161,7 +180,7 @@ image::./images/screenshot_erfasste_tankbelege.jpeg[align=center]
 
 
 .^a|
-Die Tankbelege werden in eine Liste geladen und nach Datum sortiert angezeigt. Zusätzlich gibt es die Möglichkeit nach einem Fahrzeug zu filtern.
+Die gespeicherten Tankbelege werden in eine Liste geladen und nach Datum sortiert angezeigt. Zusätzlich gibt es die Möglichkeit nach einem Fahrzeug zu filtern. Neben den selbst eingegeben Daten wird auch der Literpreis berechnet und die Kraftstoffart ausgegeben.
 
 |===
 
@@ -186,6 +205,8 @@ fun FuelReceipt(receipt: Receipt) {
 
 Dieser Code ist ein Auschnitt der Komponente für den Tankbeleg, den man im Screenshot oben sieht. Auf diesen UI-Bausteinen basiert Jetpack Compose. Durch die `@Composable`-Annotation wird eine Funktion zu einem UI-Element. In dem gezeigten Composable werden andere Komponenten weiter verschachtelt. Elemente die an Bedingungen geknüpft sind, werden mit einem normalen `if` umgesetzt.
 
+// damit Überschrift und Text zusammen sind
+<<<
 
 ==== Autoerfassung
 [cols="2,3", frame=none, grid=none, valign=middle]
@@ -206,25 +227,25 @@ Das Anlegen von Autos ist im Reiter `Einstellungen`. Wenn man dort auf den Butto
 |===
 a|
 .Screenshot Einmalpasswort
-image::./images/screenshot_oneTimePassword.jpeg[align=center]
+image::./images/screenshot_oneTimePassword.jpg[align=center]
 
-//todo
 
 .^a|
-Nach der Überprüfung des Einmalpassworts muss ein neues Passwort vergeben werden.
+Durch die Eingabe seiner E-Mail bekommt man auf diese auch eine E-Mail mit dem Einmalpasswort zugeschickt. Nach der Überprüfung des Einmalpassworts muss ein neues Passwort vergeben werden. Danach wird man automatisch angemeldet.
 |===
 
 
 ==== Snackbar
-[cols="2,3", frame=none, grid=none, valign=middle]
+[cols="1,1", frame=none, grid=none, valign=middle]
 |===
 a|
 .Screenshot Erfolg
-image::./images/screenshot_snackbar_success.jpeg[align=center]
+image::./images/screenshot_snackbar_success.jpg[align=center]
 
 a|
 .Screenshot keine Verbindung
-image::./images/screenshot_snackbar_noConnection.jpeg[align=center]
+image::./images/screenshot_snackbar_noConnection.jpg[align=center]
 |===
+
 Alle Statusmeldungen werden über eine einheitliche Snackbar ausgegeben. Das betrifft hauptsächlich die Kommunikation mit der API. Beispielsweise werden Meldungen über das erfolgreiche Speichern oder Fehlermeldungen bei ausbleibender Verbindung zur API so dem User angezeigt.
 

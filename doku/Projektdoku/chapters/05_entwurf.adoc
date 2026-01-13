@@ -11,9 +11,9 @@ In dem Diagramm ist der Aufbau des Projekts dargestellt. Ein Nutzer greift über
 .Use-Case-Diagramm
 image::./images/use_case.png[width=500, align=center]
 
-In dem Use-Case-Diagramm sind alle Funktionen des Users beschrieben. Der User muss sich als Erstes anmelden, solange er sich nicht bereits zuvor angemeldet hat. Falls er keinen Account hat, kann sich ein neuer erstellt werden. Wenn er sein Passwort nicht mehr weiß, kann er ein Einmalpasswort anfordern, um sich zu authentifizieren und ein neues Passwort festzulegen.
+In dem Use-Case-Diagramm sind alle Funktionen des Users beschrieben. Der User muss sich als Erstes anmelden. Sollte er sich bereits vorher angemeldet haben, entfällt dieser Schritt, da der Token lokal gespeichert wird. Falls er keinen Account hat, kann sich ein neuer erstellt werden. Wenn er sein Passwort nicht mehr weiß, kann er ein Einmalpasswort anfordern, um sich zu authentifizieren und ein neues Passwort festzulegen.
 
-Für die Übersichtlichkeit, wurde die Authentifizierung aus dem Diagramm entfernt.
+Für die Übersichtlichkeit wurde die Authentifizierung aus dem Diagramm entfernt.
 
 [[datenbankEntwurf]]
 === Datenbankentwurf
