@@ -7,7 +7,8 @@ const doc = {
   },
   host: `${process.env.IP_HOST ?? 'localhost'}:${3001}`,
   schemes: ['https'],
-  basePath: '/carTracker',
+  basePath: '/',
+  // basePath: '/carTracker', // zeigt zwar die swagger schöner an, aber macht fehler
 
   tags: [
     { name: 'Authentication', description: 'Authentication endpoints' },
